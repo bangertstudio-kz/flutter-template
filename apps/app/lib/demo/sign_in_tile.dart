@@ -4,7 +4,8 @@ import 'package:app/generated/app_localizations.dart';
 import 'package:kit_auth/kit_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One button per wired sign-in provider; the token prefix goes to the log.
+/// One button per wired sign-in provider; the outcome goes to the log (never
+/// the token itself).
 class SignInTile extends StatelessWidget {
   /// Creates the tile.
   const SignInTile({super.key});
@@ -15,7 +16,7 @@ class SignInTile extends StatelessWidget {
     final c = context.services;
     final result = switch (await p.signIn()) {
       SignInSuccess(:final idToken) =>
-        'token ${idToken.length > 12 ? '${idToken.substring(0, 12)}…' : idToken}',
+        'signed in, token ${idToken.length} chars',
       SignInCancelled() => 'cancelled',
       SignInFailed(:final message) => 'failed: $message',
     };

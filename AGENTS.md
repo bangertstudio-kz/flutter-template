@@ -30,6 +30,8 @@ next to a `README.md` for people. Read the package's `CLAUDE.md` before using or
 - Every user-visible string in a widget comes from `AppLocalizations` (`apps/app/lib/l10n/*.arb`,
   then `flutter gen-l10n`); `markup_analyzer` fails the build on a raw string. Package names and
   other identifiers go in a `static const`.
+- No personal data to analytics or crash reporting: users are an opaque `userId` (never an email,
+  phone or name), event params and user attributes identify no one, no tokens in logs.
 - `kit_app_info` and `kit_firebase_init` have no interface: there is one library for each job.
 
 ## Naming

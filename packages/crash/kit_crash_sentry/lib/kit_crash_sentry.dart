@@ -26,6 +26,8 @@ final class SentryCrashReporter implements CrashReporter {
   Future<void> initialize() => SentryFlutter.init((options) {
     options
       ..dsn = dsn
+      // No IP address, cookies or request headers with the events.
+      ..sendDefaultPii = false
       ..tracesSampleRate = tracesSampleRate;
     options.integrations.removeWhere(
       (i) => i is OnErrorIntegration || i is FlutterErrorIntegration,
@@ -51,7 +53,7 @@ final class SentryCrashReporter implements CrashReporter {
   @override
   Future<void> setUser(CrashUser user) async {
     await Sentry.configureScope(
-      (scope) => scope.setUser(SentryUser(id: user.userId, email: user.email)),
+      (scope) => scope.setUser(SentryUser(id: user.userId)),
     );
   }
 

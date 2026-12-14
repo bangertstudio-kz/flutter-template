@@ -46,7 +46,7 @@ analytics: MultiAnalytics([LoggerAnalytics(log), ?w.wire(...), ...], logger: log
 ```dart
 final c = context.services;
 await c.analytics.logEvent('purchase_done', {'plan': 'year'});
-await c.analytics.setUser(const AnalyticsUser(userId: '42', email: 'a@b.c'));
+await c.analytics.setUser(const AnalyticsUser(userId: '42', attributes: {'plan': 'pro'}));
 await c.analytics.logout();
 ```
 

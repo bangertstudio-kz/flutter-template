@@ -27,12 +27,16 @@ final class AmplitudeAnalytics implements Analytics {
   Future<void> logEvent(String name, [Map<String, Object>? params]) =>
       _amplitude.track(BaseEvent(name, eventProperties: params));
 
-  /// Sets the user id, and the email as a user property.
+  /// Sets the user id, and the attributes as user properties.
   @override
   Future<void> setUser(AnalyticsUser user) async {
     await _amplitude.setUserId(user.userId);
-    if (user.email case final email?) {
-      await _amplitude.identify(Identify()..set('email', email));
+    if (user.attributes case final attributes?) {
+      final identify = Identify();
+      for (final MapEntry(:key, :value) in attributes.entries) {
+        identify.set(key, value);
+      }
+      await _amplitude.identify(identify);
     }
   }
 

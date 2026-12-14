@@ -18,5 +18,5 @@ if (firebase) const FirebaseAnalytics(),  // inside MultiAnalytics([...])
 ## Rules
 
 - Wire it only when `initFirebase(...)` (kit_firebase_init) returned true: its first call reads `FirebaseAnalytics.instance`, which throws without Firebase.
-- Sends the user id and `attributes`, never the email (Firebase forbids personal data).
+- Sends the user id and `attributes` (Firebase forbids personal data: neither may identify a person).
 - Never call it directly: use `c.analytics`.

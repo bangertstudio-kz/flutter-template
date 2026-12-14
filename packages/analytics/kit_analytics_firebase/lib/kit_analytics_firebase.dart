@@ -24,8 +24,7 @@ final class FirebaseAnalytics implements Analytics {
         parameters: params?.map((k, v) => MapEntry(k, v is num ? v : '$v')),
       );
 
-  /// Sets the user id and the attributes as user properties. The email is
-  /// not sent: Firebase's terms forbid personal data in Analytics.
+  /// Sets the user id and the attributes as user properties.
   @override
   Future<void> setUser(AnalyticsUser user) async {
     await _analytics.setUserId(id: user.userId);

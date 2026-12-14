@@ -1,15 +1,14 @@
 /// Who the events belong to, sent to every provider on sign-in.
 final class AnalyticsUser {
   /// Creates a user; only [userId] is required.
-  const AnalyticsUser({required this.userId, this.email, this.attributes});
+  const AnalyticsUser({required this.userId, this.attributes});
 
-  /// The app's own id for the user.
+  /// The app's own opaque id for the user (a database id or UUID), never an
+  /// email, phone number or name: analytics gets no personal data.
   final String userId;
 
-  /// The user's email; providers that may not store personal data skip it.
-  final String? email;
-
-  /// Extra user properties, such as the plan or the sign-up source.
+  /// Extra user properties, such as the plan or the sign-up source; nothing
+  /// that identifies a person.
   final Map<String, String>? attributes;
 }
 

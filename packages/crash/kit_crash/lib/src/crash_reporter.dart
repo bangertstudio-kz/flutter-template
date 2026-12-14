@@ -2,14 +2,12 @@ import 'dart:async';
 
 /// Who the crashes belong to, sent to every provider on sign-in.
 final class CrashUser {
-  /// Creates a user; only [userId] is required.
-  const CrashUser({required this.userId, this.email});
+  /// Creates a user from its [userId].
+  const CrashUser({required this.userId});
 
-  /// The app's own id for the user.
+  /// The app's own opaque id for the user (a database id or UUID), never an
+  /// email, phone number or name: look the person up in your own backend.
   final String userId;
-
-  /// The user's email, for providers that show it next to a crash.
-  final String? email;
 }
 
 /// One crash reporting provider. Each `kit_crash_<provider>` package
