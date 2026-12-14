@@ -1,6 +1,7 @@
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kit_analytics/kit_analytics.dart';
+import 'package:kit_biometrics/kit_biometrics.dart';
 import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
 import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
 import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
@@ -10,10 +11,14 @@ import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_firebase/kit_crash_firebase.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_firebase_init/kit_firebase_init.dart';
+import 'package:kit_geo/kit_geo.dart';
 import 'package:kit_http/kit_http.dart';
 import 'package:kit_logger/kit_logger.dart';
+import 'package:kit_media_picker/kit_media_picker.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:kit_push_fcm/kit_push_fcm.dart';
+import 'package:kit_review/kit_review.dart';
+import 'package:kit_share/kit_share.dart';
 import 'package:kit_socket/kit_socket.dart';
 import 'package:kit_storage/kit_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -33,6 +38,11 @@ class AppContainer extends DependencyContainer {
     required this.push,
     required this.http,
     required this.socket,
+    required this.review,
+    required this.share,
+    required this.biometrics,
+    required this.geo,
+    required this.mediaPicker,
   });
 
   final AppLogger logger;
@@ -43,6 +53,11 @@ class AppContainer extends DependencyContainer {
   final PushService push;
   final AppHttpClient http;
   final SocketService socket;
+  final ReviewService review;
+  final ShareService share;
+  final Biometrics biometrics;
+  final GeoService geo;
+  final MediaPicker mediaPicker;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -129,15 +144,22 @@ Future<AppContainer> buildAppContainer(
     if (firebase) FirebaseCrash(),
   ], logger: log);
 
+  final storage = SharedKeyValueStorage(await SharedPreferences.getInstance());
+
   return AppContainer(
     logger: log,
     analytics: analytics,
     crash: crash,
-    storage: SharedKeyValueStorage(await SharedPreferences.getInstance()),
+    storage: storage,
     secureStorage: SecureKeyValueStorage(),
     push: firebase ? FcmPush() : const NoopPush(),
     http: DioHttpClient(baseUrl: env.apiBaseUrl)
       ..addInterceptor(LoggingInterceptor(log)),
     socket: const WebSocketService(),
+    review: ReviewService(storage),
+    share: ShareService.forPlatform(),
+    biometrics: LocalAuthBiometrics(),
+    geo: const GeolocatorGeoService(),
+    mediaPicker: ImagePickerMediaPicker(),
   );
 }

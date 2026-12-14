@@ -5,6 +5,11 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/media/kit_media_picker
+  - packages/geo/kit_geo
+  - packages/biometrics/kit_biometrics
+  - packages/share/kit_share
+  - packages/review/kit_review
   - packages/socket/kit_socket
   - packages/http/kit_http
   - packages/push/kit_push_fcm

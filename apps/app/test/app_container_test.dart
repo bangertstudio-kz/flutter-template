@@ -11,6 +11,8 @@ import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_http/kit_http.dart';
 import 'package:kit_logger/kit_logger.dart';
+import 'package:kit_review/kit_review.dart';
+import 'package:kit_share/kit_share.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -48,6 +50,8 @@ void main() {
       expect(logger.entries.where((e) => e.level == 'error'), isEmpty);
       expect(c.push, isA<NoopPush>());
       expect(c.http, isA<DioHttpClient>());
+      expect(c.review, isA<ReviewService>());
+      expect(c.share, isA<SystemShareService>());
     },
   );
 

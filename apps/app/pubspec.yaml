@@ -47,6 +47,16 @@ dependencies:
     path: ../../packages/http/kit_http
   kit_socket:
     path: ../../packages/socket/kit_socket
+  kit_review:
+    path: ../../packages/review/kit_review
+  kit_share:
+    path: ../../packages/share/kit_share
+  kit_biometrics:
+    path: ../../packages/biometrics/kit_biometrics
+  kit_geo:
+    path: ../../packages/geo/kit_geo
+  kit_media_picker:
+    path: ../../packages/media/kit_media_picker
   kit_state:
     path: ../../packages/state/kit_state
 

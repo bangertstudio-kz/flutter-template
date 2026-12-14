@@ -82,5 +82,16 @@
 			</array>
 		</dict>
 	</array>
+	<!-- TODO(template): kit_biometrics. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Unlock the app with Face ID.</string>
+	<!-- TODO(template): kit_geo. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your location is used to show what is near you.</string>
+	<!-- TODO(template): kit_media_picker. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos to attach.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to attach.</string>
 </dict>
 </plist>

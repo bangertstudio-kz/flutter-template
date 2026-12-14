@@ -1,0 +1,13 @@
+name: kit_media_picker
+description: Pick photos from the gallery or camera over image_picker.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.2.1

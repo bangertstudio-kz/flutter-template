@@ -1,6 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'analytics_tile.dart';
+import 'share_tile.dart';
+import 'review_tile.dart';
+import 'biometrics_tile.dart';
+import 'geo_tile.dart';
+import 'media_tile.dart';
 import 'crash_tile.dart';
 import 'http_tile.dart';
 import 'logger_tile.dart';
@@ -16,6 +21,11 @@ const demoTiles = <Widget>[
   StateTile(),
   PushTile(),
   HttpTile(),
+  ShareTile(),
+  ReviewTile(),
+  BiometricsTile(),
+  GeoTile(),
+  MediaTile(),
 ];
 
 class DemoScreen extends StatelessWidget {

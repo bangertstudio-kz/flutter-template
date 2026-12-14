@@ -1,0 +1,13 @@
+name: kit_geo
+description: Location permission and current position over geolocator.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  geolocator: ^14.0.2
