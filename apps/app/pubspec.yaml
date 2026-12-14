@@ -12,11 +12,23 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  depend: ^5.5.0
+  talker: ^5.3.0
+  shared_preferences: ^2.5.4
+  kit_logger:
+    path: ../../packages/logger/kit_logger
+  kit_storage:
+    path: ../../packages/storage/kit_storage
+  kit_analytics:
+    path: ../../packages/analytics/kit_analytics
+  kit_crash:
+    path: ../../packages/crash/kit_crash
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_secure_storage: ^11.2.0
 
 flutter:
   uses-material-design: true

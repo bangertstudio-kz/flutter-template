@@ -129,6 +129,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.8"
+  depend:
+    dependency: transitive
+    description:
+      name: depend
+      sha256: c44149a56e7da442255736438690765a5b46511b6394815eab94495f1a6c516a
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.5.1"
   fake_async:
     dependency: transitive
     description:

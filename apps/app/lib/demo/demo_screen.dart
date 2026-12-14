@@ -1,0 +1,45 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'analytics_tile.dart';
+import 'crash_tile.dart';
+import 'logger_tile.dart';
+
+/// One tile per kit_ package. Removing a package: delete its tile file and
+/// its line here.
+const demoTiles = <Widget>[LoggerTile(), AnalyticsTile(), CrashTile()];
+
+class DemoScreen extends StatelessWidget {
+  const DemoScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Template')),
+    body: ListView(children: demoTiles),
+  );
+}
+
+/// A row with a title, a subtitle and one action button.
+class DemoTile extends StatelessWidget {
+  const DemoTile({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.action,
+    required this.onPressed,
+  });
+
+  final String title;
+  final String subtitle;
+  final String action;
+  final void Function(BuildContext context) onPressed;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    title: Text(title),
+    subtitle: Text(subtitle),
+    trailing: FilledButton(
+      onPressed: () => onPressed(context),
+      child: Text(action),
+    ),
+  );
+}
