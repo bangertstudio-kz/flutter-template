@@ -14,3 +14,29 @@ Remove:
 4. Delete `ThemeTile` in `apps/app/lib/demo/settings_tiles.dart` and its line in `demo_screen.dart`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_theme_mode:
+    path: ../../packages/settings/kit_theme_mode
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+themeMode: ThemeModeController(storage),
+```
+
+Use:
+
+```dart
+// MaterialApp: themeMode: c.themeMode.value (inside a ListenableBuilder on c.themeMode)
+ThemeModeTile(controller: c.themeMode, title: 'Theme', labels: {ThemeMode.light: 'Light'})
+```
+
+Rules:
+
+- `load()` runs in `initServices`.

@@ -13,3 +13,32 @@ Remove (only together with its providers):
    `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_review:
+    path: ../../packages/review/kit_review
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+review: ReviewService(storage, store: const InAppStoreReview()),
+```
+
+Use:
+
+```dart
+final c = DependencyProvider.of<AppContainer>(context, listen: false);
+await c.review.maybeAsk();       // after a happy moment; at most once per cooldown
+await c.review.openStore(appStoreId: '123'); // a 'Rate us' row
+```
+
+Rules:
+
+- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
+- Never call it on app start or after an error.
+- Tests: a fake `StoreReview` plus `MockKeyValueStorage`, and `now:` to move the clock.

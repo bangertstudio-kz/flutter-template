@@ -12,3 +12,26 @@ Remove:
 2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_navigation:
+    path: ../../packages/navigation/kit_navigation
+```
+
+Use:
+
+```dart
+abstract interface class ProfileLocations { void openSettings(); }   // in the feature
+// app implements it with its router and provides it:
+LocationsScope<ProfileLocations>(locations: AppProfileLocations(router), child: ...)
+// feature:
+LocationsScope.of<ProfileLocations>(context).openSettings();
+```
+
+Rules:
+
+- Features never import the router or another feature: they get a `*Locations` interface through `LocationsScope`.

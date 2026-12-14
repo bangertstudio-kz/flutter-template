@@ -10,3 +10,24 @@ Remove:
 3. Remove its line in `buildAppContainer` (`apps/app/lib/di/app_container.dart`), and `facebookEnabled` from `AppEnv` and `env/example.json`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_analytics_facebook:
+    path: ../../packages/analytics/kit_analytics_facebook
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+?wire('FacebookAnalytics', env.facebookEnabled ? 'on' : '', FacebookAnalytics.new, mobileOnly: true),
+```
+
+Rules:
+
+- Switch: `FACEBOOK_ENABLED`. The App ID / client token are native (Info.plist, strings.xml), not Dart.
+- Mobile-only.
+- Never call it directly: use `c.analytics`.

@@ -15,3 +15,23 @@ Remove:
    `GOOGLE_*` keys and the URL scheme.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_auth_google:
+    path: ../../packages/auth/kit_auth_google
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+?wire('GoogleSignInProvider', env.googleServerClientId, () => GoogleSignInProvider(clientId: env.googleIosClientId, serverClientId: env.googleServerClientId), mobileOnly: true),
+```
+
+Rules:
+
+- Keys: `GOOGLE_SERVER_CLIENT_ID` (required: Android gives no idToken without it), `GOOGLE_IOS_CLIENT_ID`.
+- iOS: replace the `com.googleusercontent.apps.TODO-template` URL scheme in Info.plist or the first sign-in crashes.

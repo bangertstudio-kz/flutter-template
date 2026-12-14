@@ -13,3 +13,23 @@ Remove:
 3. In `apps/app/lib/di/app_container.dart` replace `StorePurchases()` with `const NoopPurchases()`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_purchases_store:
+    path: ../../packages/purchases/kit_purchases_store
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+StorePurchases(consumableIds: {"coins_100"})
+```
+
+Rules:
+
+- Everything not in `consumableIds` is bought as non-consumable / subscription.
+- Validate receipts on your backend for anything valuable.

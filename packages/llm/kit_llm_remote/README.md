@@ -17,3 +17,24 @@ Remove:
    `LLM_MODEL` from `AppEnv` and `env/example.json`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_llm_remote:
+    path: ../../packages/llm/kit_llm_remote
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+RemoteLlm(http: DioHttpClient(baseUrl: env.llmBaseUrl)..addInterceptor(LoggingInterceptor(log)), apiKey: env.llmApiKey, model: env.llmModel)
+```
+
+Rules:
+
+- Give it its own `AppHttpClient` (dio or http), never the backend client: auth interceptors would leak tokens to the LLM API.
+- Keys: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. Any OpenAI-compatible endpoint.
+- Never ship a real API key in a client app for production: proxy through your backend.

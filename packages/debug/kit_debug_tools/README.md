@@ -13,3 +13,23 @@ Remove:
    `app_container.dart` if nothing else uses it).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_debug_tools:
+    path: ../../packages/debug/kit_debug_tools
+```
+
+Use:
+
+```dart
+AppBar(actions: [if (c.talker != null) DebugButton(talker: c.talker!)])
+```
+
+Rules:
+
+- Visible in debug builds only unless `enabled: true`.
+- Talker-specific: goes together with `kit_logger_talker`.

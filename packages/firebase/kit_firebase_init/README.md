@@ -10,3 +10,23 @@ Remove:
 3. Remove the three Firebase adapters first, then the `firebase` block in `buildAppContainer` and the `FIREBASE_*` keys in `AppEnv` and `env/example.json`. With all four packages gone, the Firebase SDK leaves the build.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_firebase_init:
+    path: ../../packages/firebase/kit_firebase_init
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+final firebase = isMobile && firebaseEnv.isComplete && await optional('firebase', () => initFirebase(firebaseEnv), logger: log) == true;
+```
+
+Rules:
+
+- Pass `firebase` to the Firebase adapters (`if (firebase) FirebaseCrash()` ...): none may be built without it.
+- Keys: `FIREBASE_*` (per platform). Returns false without calling Firebase when incomplete.

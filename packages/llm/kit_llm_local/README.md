@@ -13,3 +13,24 @@ Remove:
    `LLM_LOCAL_MODEL_URL` from `AppEnv` and `env/example.json`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_llm_local:
+    path: ../../packages/llm/kit_llm_local
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+LocalLlm(modelUrl: Uri.parse(env.llmLocalModelUrl))
+```
+
+Rules:
+
+- `await localLlm.load(onProgress: ...)` downloads (once, cached) and loads the GGUF model; `generate` calls it too.
+- Large download: ask the user first. Not on web.
+- `dispose()` frees native memory.

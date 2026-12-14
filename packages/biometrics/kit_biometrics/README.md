@@ -13,3 +13,33 @@ Remove (only together with its providers):
    `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_biometrics:
+    path: ../../packages/biometrics/kit_biometrics
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+biometrics: LocalAuthBiometrics(),
+```
+
+Use:
+
+```dart
+final c = DependencyProvider.of<AppContainer>(context, listen: false);
+if (await c.biometrics.isAvailable()) {
+  final ok = await c.biometrics.authenticate('Unlock your notes', devicePasscode: true);
+}
+```
+
+Rules:
+
+- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
+- Every failure reads as `false`: never throws.
+- Show the biometric option only when `isAvailable()` is true.

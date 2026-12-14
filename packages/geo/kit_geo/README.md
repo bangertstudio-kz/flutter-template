@@ -13,3 +13,36 @@ Remove (only together with its providers):
    `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_geo:
+    path: ../../packages/geo/kit_geo
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+geo: const GeolocatorGeoService(),
+```
+
+Use:
+
+```dart
+final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final point = await c.geo.current();  // asks permission if undecided
+if (point == null) {
+  // no permission or location off: offer c.geo.openSettings()
+} else {
+  print('${point.latitude}, ${point.longitude}');
+}
+```
+
+Rules:
+
+- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
+- `current()` returns null instead of throwing.
+- Ask behind a user action, not on app start.

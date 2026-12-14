@@ -12,3 +12,22 @@ Remove:
 3. Remove the `const AppleSignIn()` entry in `apps/app/lib/di/app_container.dart` and the capability.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+
+## Connect (for AI agents)
+
+Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+
+```yaml
+  kit_auth_apple:
+    path: ../../packages/auth/kit_auth_apple
+```
+
+Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+
+```dart
+if (isMobile && defaultTargetPlatform == TargetPlatform.iOS) const AppleSignIn(),
+```
+
+Rules:
+
+- Needs the "Sign in with Apple" capability in Xcode.
