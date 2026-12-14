@@ -8,3 +8,5 @@ Remove:
 1. Delete `packages/push/kit_push_fcm`.
 2. Drop `kit_push_fcm` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 3. In `apps/app/lib/di/app_container.dart` replace `firebase ? FcmPush() : const NoopPush()` with `const NoopPush()`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

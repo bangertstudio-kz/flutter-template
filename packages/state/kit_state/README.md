@@ -9,3 +9,5 @@ Native setup: none.
 
 Remove: delete `packages/state/kit_state`, drop it from the root `workspace:` and
 `apps/app/pubspec.yaml`, delete `apps/app/lib/demo/state_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

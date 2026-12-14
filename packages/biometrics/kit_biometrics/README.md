@@ -10,3 +10,5 @@ Remove:
 3. Remove the `biometrics` field in `apps/app/lib/di/app_container.dart`.
 4. Delete `apps/app/lib/demo/biometrics_tile.dart` and its line in `demo_screen.dart`.
 5. Delete `NSFaceIDUsageDescription` and `USE_BIOMETRIC`; `MainActivity` may go back to `FlutterActivity`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

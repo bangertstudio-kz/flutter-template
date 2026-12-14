@@ -12,3 +12,5 @@ Remove (only together with every kit_crash_* package and `kit_state`, which repo
 3. Remove the `crash` field and its wiring in `apps/app/lib/di/app_container.dart`, and the
    `crash.record` calls in `apps/app/lib/main.dart`.
 4. Delete `apps/app/lib/demo/crash_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

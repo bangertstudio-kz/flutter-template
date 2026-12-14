@@ -10,3 +10,5 @@ Native setup: deep links (Associated Domains / intent filters) belong to your ro
 Remove:
 1. Delete `packages/navigation/kit_navigation`.
 2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

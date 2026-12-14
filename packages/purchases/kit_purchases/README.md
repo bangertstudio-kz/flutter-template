@@ -14,3 +14,5 @@ Remove (only with both providers):
 3. Remove the `purchases` field and its `optional('purchases', …)` in `main.dart`, and `APPHUD_KEY` /
    `PRODUCT_IDS` from `AppEnv` and `env/example.json`.
 4. Delete `apps/app/lib/demo/purchases_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

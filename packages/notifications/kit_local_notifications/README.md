@@ -16,3 +16,5 @@ Remove:
 3. Remove the `notifications` field in `apps/app/lib/di/app_container.dart` and its `optional('notifications', …)` in `main.dart`.
 4. Delete `apps/app/lib/demo/notifications_tile.dart` and its line in `demo_screen.dart`.
 5. Delete the receivers, `RECEIVE_BOOT_COMPLETED` and the desugaring lines (unless another plugin needs them).
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

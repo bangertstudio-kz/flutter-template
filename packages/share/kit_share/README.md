@@ -9,3 +9,5 @@ Remove:
 2. Drop `kit_share` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 3. Remove the `share` field in `apps/app/lib/di/app_container.dart`.
 4. Delete `apps/app/lib/demo/share_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

@@ -8,3 +8,5 @@ Remove:
 1. Delete `packages/firebase/kit_firebase_init`.
 2. Drop `kit_firebase_init` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 3. Remove the three Firebase adapters first, then the `firebase` block in `buildAppContainer` and the `FIREBASE_*` keys in `AppEnv` and `env/example.json`. With all four packages gone, the Firebase SDK leaves the build.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

@@ -1,5 +1,7 @@
 # Template workspace: design
 
+> **Update 2026-12-14 (during implementation):** packages are named `kit_<name>` (plain `http`, `logger`, `share` clash with pub.dev packages). `ui_kit` was dropped at the user's request; the app uses `ThemeData(colorSchemeSeed:)`.
+
 ## Intent
 
 A Flutter starter template that brings together the best infrastructure from four work projects (attractor, emot, alltracker, client-app). New apps start from it. Each concern, and each provider inside a concern, is a separate package. Someone who does not need, say, Amplitude deletes that package's folder and one wiring line, and the Amplitude native SDK leaves the build.

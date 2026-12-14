@@ -14,3 +14,5 @@ Remove:
 3. Remove the `locale` field in `apps/app/lib/di/app_container.dart`, its `load()` in `main.dart`
    and `locale:` / the listenable in `App`.
 4. Delete `LanguageTile` in `apps/app/lib/demo/settings_tiles.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
