@@ -85,7 +85,7 @@ Concerns with a single provider (logger, storage, http, …) are one package hol
 - Keys come from `--dart-define-from-file=env/dev.json`. `env/example.json` with empty values is committed. An adapter with an empty key is skipped and logs a warning.
 - The example screen shows each wired service with a button that calls it (send event, schedule notification, pick photo, …), so you can check everything on a device.
 - **The app must launch on a device with no real keys.** Firebase: no google-services Gradle plugin and no plist; `firebase_init` builds `FirebaseOptions` from dart-defines and skips init (adapters fall back to Noop) when they are empty, so deleting the three firebase adapters plus `firebase_init` removes the SDK. Facebook: a placeholder App ID / client token in Info.plist and AndroidManifest so the native SDK does not crash.
-- Platforms: the existing android, ios, macos, web and windows folders stay. Adapters whose SDK is mobile-only (AppMetrica, Apphud, Facebook, local_auth, llamadart) become Noop on other platforms.
+- Platforms: only macos is kept (user decision 2026-12-14; android, ios, web and windows removed — `flutter create --platforms=<p> .` in apps/app brings one back, then redo the native setup each package README lists). Adapters whose SDK is mobile-only (AppMetrica, Apphud, Facebook, local_auth, llamadart) become Noop on other platforms.
 - Demo screen: one tile file per package in `apps/app/lib/demo/<pkg>_tile.dart`, listed in `demo_screen.dart`.
 - Native config placeholders (Facebook App ID, Google sign-in URL scheme, location / Face ID / photo usage strings) live in the app's Info.plist and AndroidManifest, marked `TODO(template)`.
 

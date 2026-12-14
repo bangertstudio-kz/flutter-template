@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- TODO(template): kit_analytics_facebook. Replace with your Facebook app's values. -->
-    <string name="facebook_app_id">0000000000</string>
-    <string name="facebook_client_token">TODO_template</string>
-</resources>
