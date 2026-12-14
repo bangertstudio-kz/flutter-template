@@ -17,6 +17,7 @@ LocalLlmEngine(modelUrl: Uri.parse(env.llmLocalModelUrl))
 
 ## Rules
 
-- `await localLlm.load(onProgress: ...)` downloads (once, cached) and loads the GGUF model; `generate` calls it too.
+- `await localLlm.prepare(onProgress: (f) => ...)` downloads (once, cached) and loads the GGUF model; `generate` before it fails with `StateError`.
+- Only the first caller's `onProgress` is used while a `prepare` is running.
 - Large download: ask the user first. Not on web.
 - `dispose()` frees native memory.

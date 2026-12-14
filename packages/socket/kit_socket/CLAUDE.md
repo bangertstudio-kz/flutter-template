@@ -31,4 +31,5 @@ await conn.close();
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
 - `connect` throws when the handshake fails: catch it and retry with backoff in the feature.
+- `messages` is single-subscription (listen once); `send` takes a `String` (text frame) or `List<int>` (binary).
 - Tests: `MockSocketService()`; `connections.single.add(msg)` delivers, `.sent` records.

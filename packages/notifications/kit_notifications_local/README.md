@@ -6,7 +6,7 @@ flutter_local_notifications as the `LocalNotifications` of `kit_notifications`.
 
 ## Features 🚀
 
-- **Device time zone:** detected and loaded in `init()`.
+- **Device time zone:** detected and loaded in `initialize()`.
 - **No exact-alarm permission:** Android scheduling is inexact, so no Play review needed.
 - **Android 13+ permission** handled.
 

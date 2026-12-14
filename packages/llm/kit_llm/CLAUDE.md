@@ -21,6 +21,7 @@ llm: RemoteLlmEngine(...)  // LlmEngine?, null when no key
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
 final llm = c.llm;
 if (llm != null) {
+  await llm.prepare(onProgress: (f) => setState(() => progress = f));  // a local model downloads here
   final buffer = StringBuffer();
   await for (final chunk in llm.generate('Summarize: $text', system: 'Be brief')) {
     buffer.write(chunk);  // update UI per chunk

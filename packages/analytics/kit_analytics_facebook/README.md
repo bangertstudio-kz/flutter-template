@@ -50,7 +50,9 @@ Call it as `c.<field>` through the interface: see the usage in [`kit_analytics`]
 
 ## Platform setup
 
-the App ID and client token are native, not Dart. Replace the `TODO(template)` placeholders: iOS `FacebookAppID`, `FacebookClientToken`, `FacebookDisplayName` and the `fb<APP_ID>` URL scheme in `ios/Runner/Info.plist`; Android `facebook_app_id` / `facebook_client_token` in `android/app/src/main/res/values/strings.xml` and the two `com.facebook.sdk.*` `<meta-data>` entries in `AndroidManifest.xml`. When removing the package, delete those too.
+The App ID and client token are native, not Dart. Replace the `TODO(template)` placeholders: iOS `FacebookAppID`, `FacebookClientToken`, `FacebookDisplayName` and the `fb<APP_ID>` URL scheme in `ios/Runner/Info.plist`; Android `facebook_app_id` / `facebook_client_token` in `android/app/src/main/res/values/strings.xml` and the two `com.facebook.sdk.*` `<meta-data>` entries in `AndroidManifest.xml`. When removing the package, delete those too.
+
+Automatic app events (installs, launches) are on by default in the Facebook SDK. To turn them off, set `FacebookAutoLogAppEventsEnabled` to false in `Info.plist` and `com.facebook.sdk.AutoLogAppEventsEnabled` to false in `AndroidManifest.xml`; the package does not change them.
 
 ---
 

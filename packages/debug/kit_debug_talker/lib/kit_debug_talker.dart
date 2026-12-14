@@ -3,11 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// The "Logs" row: Talker's log screen, with everything the app wrote
-/// through `kit_logger_talker` (HTTP via LoggingInterceptor, analytics,
-/// crashes, your own lines).
-class TalkerDebugTool implements DebugTool {
+/// through `kit_logger_talker`.
+final class TalkerDebugTool implements DebugTool {
+  /// Creates the row for [talker].
   const TalkerDebugTool(this.talker, {this.title = 'Logs'});
 
+  /// The Talker instance whose log is shown.
   final Talker talker;
 
   @override
@@ -20,7 +21,10 @@ class TalkerDebugTool implements DebugTool {
   String? get subtitle => 'Talker';
 
   @override
-  Future<void> open(BuildContext context) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => TalkerScreen(talker: talker)));
+  Future<void> open(BuildContext context) {
+    final route = MaterialPageRoute<void>(
+      builder: (_) => TalkerScreen(talker: talker),
+    );
+    return Navigator.of(context).push(route);
+  }
 }

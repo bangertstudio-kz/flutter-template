@@ -2,28 +2,31 @@ import 'package:appmetrica_plugin/appmetrica_plugin.dart';
 import 'package:kit_crash/kit_crash.dart';
 
 /// [CrashReporter] over AppMetrica. iOS and Android only.
-///
-/// Activates AppMetrica itself, so it works without kit_analytics_appmetrica;
-/// a second activation with the same key is harmless.
-class AppMetricaCrashReporter extends CrashReporter {
-  AppMetricaCrashReporter({required this.apiKey});
+final class AppMetricaCrashReporter implements CrashReporter {
+  /// Creates the provider for the AppMetrica [apiKey].
+  const AppMetricaCrashReporter({required this.apiKey});
 
+  /// The AppMetrica API key.
   final String apiKey;
 
+  /// Activates AppMetrica, so this works without `kit_analytics_appmetrica`;
+  /// activating it again with the same key is harmless.
   @override
   Future<void> initialize() =>
       AppMetrica.activate(AppMetricaConfig(apiKey, locationTracking: false));
 
+  /// Records [error]; [params] are not sent. Without a [stack] the report
+  /// carries an empty one.
   @override
   Future<void> record(
     Object error,
     StackTrace? stack, [
-    Map<String, Object?>? params,
+    Map<String, Object>? params,
   ]) => AppMetrica.reportError(
     message: error.toString(),
     errorDescription: AppMetricaErrorDescription.fromObjectAndStackTrace(
       error,
-      stack ?? StackTrace.current,
+      stack ?? StackTrace.empty,
     ),
   );
 

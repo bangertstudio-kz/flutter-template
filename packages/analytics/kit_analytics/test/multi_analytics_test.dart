@@ -2,41 +2,48 @@ import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:test/test.dart';
 
-class _Recording extends Analytics {
-  final events = <String>[];
+final class _Throwing implements Analytics {
   @override
-  void initialize() {}
-  @override
-  void logEvent(String name, [Map<String, Object?>? params]) =>
-      events.add(name);
-  @override
-  void setUser(AnalyticsUser user) {}
-  @override
-  void logout() {}
-}
+  Future<void> initialize() async {}
 
-class _Throwing extends _Recording {
   @override
-  void logEvent(String name, [Map<String, Object?>? params]) =>
-      throw StateError('provider down');
+  Future<void> logEvent(String name, [Map<String, Object>? params]) =>
+      Future.error(StateError('provider down'));
+
+  @override
+  Future<void> setUser(AnalyticsUser user) async {}
+
+  @override
+  Future<void> logout() async {}
 }
 
 void main() {
-  test('MultiAnalytics forwards logEvent to every child', () async {
-    final a = _Recording(), b = _Recording();
-    await MultiAnalytics([a, b]).logEvent('open');
-    expect(a.events, ['open']);
-    expect(b.events, ['open']);
-  });
+  group('MultiAnalytics', () {
+    test('forwards logEvent to every child', () async {
+      final a = MockAnalytics(), b = MockAnalytics();
+      await MultiAnalytics([
+        a,
+        b,
+      ], logger: MockLogger()).logEvent('open', {'from': 'push'});
+      expect(a.events.single.name, 'open');
+      expect(a.events.single.params, {'from': 'push'});
+      expect(b.events.single.name, 'open');
+    });
 
-  test(
-    'MultiAnalytics: a throwing child does not stop others or propagate',
-    () async {
+    test('logs a failing child and still reaches the others', () async {
       final logger = MockLogger();
-      final ok = _Recording();
+      final ok = MockAnalytics();
       await MultiAnalytics([_Throwing(), ok], logger: logger).logEvent('open');
-      expect(ok.events, ['open']);
-      expect(logger.entries.where((e) => e.level == 'error'), hasLength(1));
-    },
-  );
+      expect(ok.events.single.name, 'open');
+      expect(
+        logger.entries.where((e) => e.level == LogLevel.error),
+        hasLength(1),
+      );
+    });
+
+    test('keeps its children unmodifiable', () {
+      final multi = MultiAnalytics([MockAnalytics()], logger: MockLogger());
+      expect(() => multi.children.add(MockAnalytics()), throwsUnsupportedError);
+    });
+  });
 }

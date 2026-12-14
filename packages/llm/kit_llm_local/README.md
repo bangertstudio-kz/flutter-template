@@ -7,7 +7,7 @@ An on-device model (GGUF via llama.cpp / llamadart) as an `LlmEngine`.
 ## Features 🚀
 
 - **Download once:** the model is cached.
-- **Progress:** `load(onProgress:)`.
+- **Progress:** `prepare(onProgress:)` reports a fraction from 0 to 1.
 - **Offline** after the first download.
 
 ---

@@ -11,9 +11,5 @@ dependencies:
   flutter:
     sdk: flutter
   kit_share:
-    path: ../../share/kit_share
+    path: ../kit_share
   share_plus: ^13.3.1
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter

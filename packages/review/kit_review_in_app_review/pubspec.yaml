@@ -11,9 +11,5 @@ dependencies:
   flutter:
     sdk: flutter
   kit_review:
-    path: ../../review/kit_review
+    path: ../kit_review
   in_app_review: ^2.0.11
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter

@@ -38,7 +38,7 @@ It implements the interface from [`kit_analytics`](../../analytics/kit_analytics
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-if (firebase) FirebaseAnalytics(),  // inside MultiAnalytics([...])
+if (firebase) const FirebaseAnalytics(),  // inside MultiAnalytics([...])
 ```
 
 ### Step 2: Use it through the interface
@@ -57,6 +57,6 @@ none beyond `kit_firebase_init`.
 
 1. Delete `packages/analytics/kit_analytics_firebase`.
 2. Drop `kit_analytics_firebase` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove its `if (firebase) FirebaseAnalytics()` line in `apps/app/lib/di/app_container.dart`.
+3. Remove its `if (firebase) const FirebaseAnalytics()` line in `apps/app/lib/di/app_container.dart`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

@@ -1,117 +1,132 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:kit_crash/kit_crash.dart';
-import 'package:kit_state/src/params.dart';
-import 'package:kit_state/src/request_notifier.dart';
+import 'package:kit_state/src/failure_message.dart';
+import 'package:kit_state/src/list_params.dart';
 
-/// The state of a paginated list. [ListLoading] carries the page that was on
-/// screen before the load started, so a list keeps painting the old items.
+/// The state of a paginated list.
 sealed class ListState<T> {
   const ListState();
 }
 
+/// No page has been requested yet.
 class ListInitial<T> extends ListState<T> {
+  /// Creates the initial state.
   const ListInitial();
 }
 
+/// The first page is loading; [data] is what was on screen before, if any.
 class ListLoading<T> extends ListState<T> {
+  /// Creates a loading state that keeps the previous [data].
   const ListLoading(this.data);
 
+  /// The pages shown before the load started, or null.
   final ListData<T>? data;
 }
 
+/// The pages loaded so far.
 class ListSuccess<T> extends ListState<T> {
+  /// Creates a success holding [data].
   const ListSuccess(this.data, {this.loadingMore = false});
 
+  /// The pages loaded so far.
   final ListData<T> data;
 
-  /// A next page is being appended below the items already shown.
+  /// Whether the next page is being appended.
   final bool loadingMore;
-
-  ListSuccess<T> copyWith({ListData<T>? data, bool? loadingMore}) =>
-      ListSuccess<T>(
-        data ?? this.data,
-        loadingMore: loadingMore ?? this.loadingMore,
-      );
 }
 
+/// The first page failed to load.
 class ListError<T> extends ListState<T> {
+  /// Creates an error with the user-facing [message] and the [exception].
   const ListError(this.message, [this.exception]);
 
+  /// The sentence to show the user.
   final String message;
+
+  /// What was thrown.
   final Object? exception;
 }
 
-/// A [ValueNotifier] that loads a list one page at a time.
+/// A [ValueNotifier] that loads a list one page of [limit] items at a time.
 ///
-/// Drive it with [request] (a new query from the first page), [refresh]
-/// (reload the current query) and [loadMore] (append the next page).
-abstract class PaginatedListNotifier<T, P extends Params>
-    extends ValueNotifier<ListState<T>> {
-  PaginatedListNotifier({this.limit = 20, this._crash})
-    : super(ListInitial<T>());
+/// [request] starts a new query from the first page, [refresh] reloads the
+/// current one, and [loadMore] appends the next page.
+abstract class PaginatedListNotifier<T, P> extends ValueNotifier<ListState<T>> {
+  /// Creates a notifier in [ListInitial].
+  ///
+  /// [crash] receives every failure, and [failureMessage] turns a failure
+  /// into [ListError.message].
+  PaginatedListNotifier({
+    this.limit = 20,
+    this._crash,
+    this._failureMessage = defaultFailureMessage,
+  }) : super(ListInitial<T>());
 
-  /// Where a failed page is reported.
-  final CrashReporter? _crash;
-
+  /// The page size.
   final int limit;
 
-  ListParams<P>? _params;
+  final CrashReporter? _crash;
+  final FailureMessage _failureMessage;
 
-  P? get currentParams => _params?.params;
+  /// The first page of the current query; null before any [request].
+  ListParams<P>? _firstPage;
 
+  /// Bumped by every first-page load: a result whose load is no longer the
+  /// latest is dropped, and so is a [loadMore] that started before it.
+  var _generation = 0;
+
+  /// The arguments of the current query; null before any [request].
+  P? get currentParams => _firstPage?.params;
+
+  /// Loads the page that [page] describes. The subclass calls its repository
+  /// here.
   @protected
-  Future<ListData<T>> fetchPage(ListParams<P> params);
+  Future<ListData<T>> fetchPage(ListParams<P> page);
 
-  /// Notifies synchronously: from `initState` call it in a post-frame
-  /// callback.
+  /// Starts a new query for [params] from the first page.
+  ///
+  /// Notifies synchronously: from `initState`, call it after the first frame.
+  /// Supersedes any load in flight. Never throws; a failure becomes
+  /// [ListError].
   Future<void> request(P params) {
-    _params = ListParams<P>(offset: 0, limit: limit, params: params);
+    _firstPage = ListParams<P>(offset: 0, limit: limit, params: params);
     return _load();
   }
 
-  /// Reloads the current query from the first page. A no-op before any
+  /// Reloads the current query from the first page; does nothing before any
   /// [request].
   Future<void> refresh() async {
-    final params = _params;
-    if (params == null) return;
-    _params = ListParams<P>(offset: 0, limit: limit, params: params.params);
+    if (_firstPage == null) return;
     return _load();
   }
 
-  Future<void> _load() async {
-    final current = value;
-    value = ListLoading<T>(switch (current) {
-      ListSuccess<T>(:final data) => data,
-      ListLoading<T>(:final data) => data,
-      _ => null,
-    });
-    try {
-      value = ListSuccess<T>(await fetchPage(_params!));
-    } on Object catch (error, stackTrace) {
-      _crash?.record(error, stackTrace);
-      value = ListError<T>(failureMessage(error), error);
-    }
-  }
-
-  /// Appends the next page. A no-op unless the list is loaded, has more, and
-  /// is not already paging. A failure quietly drops the flag.
+  /// Appends the next page.
+  ///
+  /// Does nothing unless the list is loaded, has a next page and is not
+  /// already loading one. A failure is reported to the crash reporter and
+  /// leaves the list as it was.
   Future<void> loadMore() async {
-    final params = _params;
+    final firstPage = _firstPage;
     final current = value;
-    if (params == null ||
+    if (firstPage == null ||
         current is! ListSuccess<T> ||
         !current.data.hasNextPage ||
         current.loadingMore) {
       return;
     }
-    value = current.copyWith(loadingMore: true);
-    _params = ListParams<P>(
-      offset: current.data.items.length,
-      limit: limit,
-      params: params.params,
-    );
+    final generation = _generation;
+    value = ListSuccess<T>(current.data, loadingMore: true);
     try {
-      final next = await fetchPage(_params!);
+      final next = await fetchPage(
+        ListParams<P>(
+          offset: current.data.items.length,
+          limit: limit,
+          params: firstPage.params,
+        ),
+      );
+      if (generation != _generation) return;
       value = ListSuccess<T>(
         ListData<T>(
           items: [...current.data.items, ...next.items],
@@ -119,8 +134,26 @@ abstract class PaginatedListNotifier<T, P extends Params>
           maxCount: next.maxCount,
         ),
       );
-    } on Object {
-      value = current.copyWith(loadingMore: false);
+    } on Object catch (error, stackTrace) {
+      if (generation != _generation) return;
+      unawaited(Future.value(_crash?.record(error, stackTrace)));
+      value = current;
+    }
+  }
+
+  Future<void> _load() async {
+    final generation = ++_generation;
+    value = ListLoading<T>(switch (value) {
+      ListSuccess<T>(:final data) || ListLoading<T>(:final data?) => data,
+      _ => null,
+    });
+    try {
+      final page = await fetchPage(_firstPage!);
+      if (generation == _generation) value = ListSuccess<T>(page);
+    } on Object catch (error, stackTrace) {
+      if (generation != _generation) return;
+      unawaited(Future.value(_crash?.record(error, stackTrace)));
+      value = ListError<T>(_failureMessage(error), error);
     }
   }
 }

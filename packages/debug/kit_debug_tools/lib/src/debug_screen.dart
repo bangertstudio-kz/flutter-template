@@ -3,9 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// What the debug button opens: a row per [DebugTool].
 class DebugScreen extends StatelessWidget {
+  /// Creates the screen listing [tools].
   const DebugScreen({required this.tools, this.title = 'Debug', super.key});
 
+  /// One row each, in order.
   final List<DebugTool> tools;
+
+  /// The app bar title.
   final String title;
 
   @override

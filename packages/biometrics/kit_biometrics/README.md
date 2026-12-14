@@ -8,7 +8,7 @@ Face ID, Touch ID and fingerprint behind one interface.
 
 - **Two calls:** `isAvailable()` and `authenticate(reason)`.
 - **Never throws:** any failure reads as `false`.
-- **Passcode fallback:** opt in with `devicePasscode: true`.
+- **Passcode fallback:** opt in with `allowDevicePasscode: true`.
 
 ---
 
@@ -45,7 +45,7 @@ biometrics: LocalAuthBiometrics(),
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
 if (await c.biometrics.isAvailable()) {
-  final ok = await c.biometrics.authenticate('Unlock your notes', devicePasscode: true);
+  final ok = await c.biometrics.authenticate('Unlock the app', allowDevicePasscode: true);
 }
 ```
 

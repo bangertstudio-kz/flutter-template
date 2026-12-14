@@ -12,10 +12,11 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-if (firebase) FirebaseAnalytics(),  // inside MultiAnalytics([...])
+if (firebase) const FirebaseAnalytics(),  // inside MultiAnalytics([...])
 ```
 
 ## Rules
 
-- Only when `initFirebase(...)` (kit_firebase_init) returned true; constructing it without Firebase throws.
+- Wire it only when `initFirebase(...)` (kit_firebase_init) returned true: its first call reads `FirebaseAnalytics.instance`, which throws without Firebase.
+- Sends the user id and `attributes`, never the email (Firebase forbids personal data).
 - Never call it directly: use `c.analytics`.

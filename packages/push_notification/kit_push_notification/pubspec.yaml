@@ -1,13 +1,8 @@
 name: kit_push_notification
-description: Push notification interface with a Noop implementation. Providers live in kit_push_* packages.
+description: Push notification interface with a Noop implementation. Providers live in kit_<provider>_push_notification packages.
 publish_to: none
 
 environment:
   sdk: ^3.14.2
 
 resolution: workspace
-
-
-
-dev_dependencies:
-  test: ^1.26.0

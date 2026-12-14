@@ -1,25 +1,22 @@
 import 'package:kit_storage/src/key_value_storage.dart';
 
-/// In-memory [KeyValueStorage] for tests and the mock container.
-final class MockKeyValueStorage extends KeyValueStorage {
-  final _strings = <String, String>{};
-  final _bools = <String, bool>{};
+/// An in-memory [KeyValueStorage] for tests and the mock container.
+final class MockKeyValueStorage implements KeyValueStorage {
+  final _values = <String, Object>{};
 
   @override
-  String? getString(String key) => _strings[key];
+  Future<String?> getString(String key) async => _values[key] as String?;
 
   @override
-  void setString(String key, String value) => _strings[key] = value;
+  Future<void> setString(String key, String value) async =>
+      _values[key] = value;
 
   @override
-  bool? getBool(String key) => _bools[key];
+  Future<bool?> getBool(String key) async => _values[key] as bool?;
 
   @override
-  void setBool(String key, bool value) => _bools[key] = value;
+  Future<void> setBool(String key, bool value) async => _values[key] = value;
 
   @override
-  void remove(String key) {
-    _strings.remove(key);
-    _bools.remove(key);
-  }
+  Future<void> remove(String key) async => _values.remove(key);
 }

@@ -29,4 +29,4 @@ c.logger.debug('GET /me', channel: net);
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
 - Never `print`/`debugPrint` in features: use `Logger`.
-- Tests: `MockLogger().entries` (records of level, message, channel).
+- Tests: `MockLogger().entries` (records of `LogLevel` level, message, channel key, error).

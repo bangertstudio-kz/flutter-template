@@ -1,6 +1,8 @@
-/// Logging: [Logger] interface plus Noop and Mock; providers live in `kit_logger_<provider>`.
+/// Logging: the [Logger] interface with [NoopLogger] and [MockLogger].
+///
+/// Providers live in `kit_logger_<provider>`.
 library;
 
-export 'src/app_logger.dart';
-export 'src/mock_app_logger.dart';
-export 'src/noop_app_logger.dart';
+export 'src/logger.dart';
+export 'src/mock_logger.dart';
+export 'src/noop_logger.dart';

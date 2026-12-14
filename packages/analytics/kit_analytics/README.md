@@ -9,7 +9,7 @@ Product analytics behind one interface: log events and users once, send them to 
 - **One call, every provider:** `MultiAnalytics` fans each event out to all connected services.
 - **Failure isolation:** a provider that throws is logged and skipped; the others still get the event.
 - **No SDK inside:** pure Dart. Providers live in `kit_analytics_<provider>`.
-- **Built-ins:** `LoggerAnalytics` (events to the log), `NoopAnalytics`.
+- **Built-ins:** `LoggerAnalytics` (events to the log), `NoopAnalytics`, `MockAnalytics` (records calls, for tests).
 
 ---
 

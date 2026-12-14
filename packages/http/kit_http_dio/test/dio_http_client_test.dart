@@ -6,45 +6,48 @@ import 'package:kit_http/kit_http.dart';
 import 'package:kit_http_dio/kit_http_dio.dart';
 import 'package:test/test.dart';
 
-class _Stub implements HttpClientAdapter {
-  _Stub(this.answer);
-  final Future<ResponseBody> Function(RequestOptions) answer;
+/// Answers every request with [answer] instead of the network.
+class _StubAdapter implements HttpClientAdapter {
+  _StubAdapter(this.answer);
+
+  final Future<ResponseBody> Function(RequestOptions options) answer;
+
   @override
   Future<ResponseBody> fetch(
-    RequestOptions o,
-    Stream<Uint8List>? body,
-    Future<void>? cancel,
-  ) => answer(o);
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) => answer(options);
+
   @override
   void close({bool force = false}) {}
 }
 
-void main() {
-  test('DioHttpClient maps a 401 to HttpFailure(badResponse, 401)', () async {
-    final client = DioHttpClient(
+DioHttpClient _client(Future<ResponseBody> Function(RequestOptions) answer) =>
+    DioHttpClient(
       baseUrl: 'https://example.com',
-      adapter: _Stub((_) async => ResponseBody.fromString('{}', 401)),
+      adapter: _StubAdapter(answer),
     );
-    await expectLater(
-      client.get<Object?>('/me'),
-      throwsA(
-        isA<HttpFailure>()
-            .having((f) => f.kind, 'kind', HttpFailureKind.badResponse)
-            .having((f) => f.statusCode, 'statusCode', 401),
-      ),
-    );
-  });
 
-  test(
-    'DioHttpClient maps a connection timeout to HttpFailure(timeout)',
-    () async {
-      final client = DioHttpClient(
-        baseUrl: 'https://example.com',
-        adapter: _Stub(
-          (o) => throw DioException.connectionTimeout(
-            timeout: const Duration(seconds: 1),
-            requestOptions: o,
-          ),
+void main() {
+  group('DioHttpClient', () {
+    test('maps a 401 to a badResponse failure', () async {
+      final client = _client((_) async => ResponseBody.fromString('{}', 401));
+      await expectLater(
+        client.get<Object?>('/me'),
+        throwsA(
+          isA<HttpFailure>()
+              .having((f) => f.kind, 'kind', HttpFailureKind.badResponse)
+              .having((f) => f.statusCode, 'statusCode', 401),
+        ),
+      );
+    });
+
+    test('maps a connection timeout to a timeout failure', () async {
+      final client = _client(
+        (o) => throw DioException.connectionTimeout(
+          timeout: const Duration(seconds: 1),
+          requestOptions: o,
         ),
       );
       await expectLater(
@@ -57,24 +60,46 @@ void main() {
           ),
         ),
       );
-    },
-  );
+    });
 
-  test(
-    'DioHttpClient: responseType stream hands back the body unread',
-    () async {
-      final client = DioHttpClient(
-        baseUrl: 'https://example.com',
-        adapter: _Stub((_) async => ResponseBody.fromString('ab', 200)),
+    test('hands back a stream body unread', () async {
+      final client = _client((_) async => ResponseBody.fromString('ab', 200));
+      final response = await client.get<Stream<List<int>>>(
+        '/s',
+        responseType: HttpResponseType.stream,
       );
-      final res = await client.send<Stream<List<int>>>(
-        HttpRequest(
-          method: 'GET',
-          path: '/s',
-          responseType: HttpResponseType.stream,
+      expect(await response.data!.transform(utf8.decoder).join(), 'ab');
+    });
+
+    test('a failed stream request carries no body', () async {
+      final client = _client((_) async => ResponseBody.fromString('no', 500));
+      await expectLater(
+        client.get<Object?>('/s', responseType: HttpResponseType.stream),
+        throwsA(
+          isA<HttpFailure>()
+              .having((f) => f.statusCode, 'statusCode', 500)
+              .having((f) => f.data, 'data', isNull),
         ),
       );
-      expect(await res.data!.transform(utf8.decoder).join(), 'ab');
-    },
-  );
+    });
+
+    test('a multipart file that cannot be read is an HttpFailure', () async {
+      final client = _client((_) async => ResponseBody.fromString('{}', 200));
+      await expectLater(
+        client.post<Object?>(
+          '/upload',
+          data: const HttpMultipart(
+            files: [HttpPathFile('file', '/no/such/file')],
+          ),
+        ),
+        throwsA(
+          isA<HttpFailure>().having(
+            (f) => f.kind,
+            'kind',
+            HttpFailureKind.unknown,
+          ),
+        ),
+      );
+    });
+  });
 }

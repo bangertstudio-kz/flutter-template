@@ -38,7 +38,7 @@ It implements the interface from [`kit_storage`](../../storage/kit_storage), so 
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-secureStorage: SecureKeyValueStorage(),
+secureStorage: const SecureKeyValueStorage(),
 ```
 
 ### Step 2: Use it through the interface

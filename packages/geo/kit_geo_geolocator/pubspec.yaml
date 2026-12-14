@@ -8,9 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  flutter:
+    sdk: flutter
   kit_geo:
-    path: ../../geo/kit_geo
+    path: ../kit_geo
   geolocator: ^14.0.2
-
-dev_dependencies:
-  test: ^1.26.0

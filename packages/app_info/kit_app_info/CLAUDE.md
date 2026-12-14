@@ -19,4 +19,4 @@ if (AppFlavor.current == AppFlavor.dev) ...
 
 ## Rules
 
-- Flavor comes from `--dart-define=FLAVOR=dev|prod` (dev by default).
+- Flavor comes from `--dart-define=FLAVOR=dev|prod`; missing or misspelled means prod in release builds, dev otherwise.

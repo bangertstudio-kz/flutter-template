@@ -51,7 +51,9 @@ switch (await c.purchases.buy(products.first.id)) {
   case PurchaseFailed(:final message): showError(message);
 }
 final premium = await c.purchases.hasPremium();
-await c.purchases.restore();  // a 'Restore purchases' button (App Store requires it)
+// A 'Restore purchases' button (App Store requires it); ownership may arrive
+// after restore() returns, so read hasPremium() afterwards.
+if (!await c.purchases.restore()) showError('Restore failed');
 ```
 
 ---

@@ -1,10 +1,9 @@
-import 'package:kit_logger/src/app_logger.dart';
+import 'package:kit_logger/src/logger.dart';
 
-/// An [Logger] that silently ignores all log entries.
-///
-/// Used in release builds so that no log messages are processed,
-/// stored in memory, or printed.
+/// A [Logger] that drops every entry: for tests that do not check logs, and
+/// for opting out of logging.
 final class NoopLogger implements Logger {
+  /// Creates a logger that writes nothing.
   const NoopLogger();
 
   @override

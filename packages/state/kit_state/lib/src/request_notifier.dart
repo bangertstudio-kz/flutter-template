@@ -1,48 +1,60 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_crash/kit_crash.dart';
-import 'package:kit_state/src/params.dart';
+import 'package:kit_state/src/failure_message.dart';
 
-/// The state of a single request. [RequestSuccess] always carries data;
-/// [RequestLoading] carries whatever was there before the run started, so a
-/// screen can keep painting the old answer instead of a blank while a refresh
-/// is in flight.
+/// The state of one request.
 sealed class RequestState<T> {
   const RequestState();
 }
 
-/// Before the first request runs.
+/// No request has run yet.
 class RequestInitial<T> extends RequestState<T> {
+  /// Creates the initial state.
   const RequestInitial();
 }
 
-/// A run is in flight. [data] is the previous result, or null when there was
-/// none. Screens paint it in the same arm as success:
+/// A request is in flight; [data] is the previous result, if any.
+///
+/// Paint it in the same arm as success to keep the old data on screen:
 ///
 /// ```dart
 /// RequestSuccess(:final data) || RequestLoading(data: final data?) => …
 /// ```
 class RequestLoading<T> extends RequestState<T> {
+  /// Creates a loading state that keeps the previous [data].
   const RequestLoading(this.data);
 
+  /// The previous result, or null when there was none.
   final T? data;
 }
 
+/// The request succeeded with [data].
 class RequestSuccess<T> extends RequestState<T> {
+  /// Creates a success holding [data].
   const RequestSuccess(this.data);
+
+  /// The result.
   final T data;
 }
 
-/// The request failed: the sentence to show, and what was thrown.
+/// The request failed.
 class RequestError<T> extends RequestState<T> {
+  /// Creates an error with the user-facing [message] and the [exception].
   const RequestError(this.message, [this.exception]);
 
+  /// The sentence to show the user.
   final String message;
+
+  /// What was thrown.
   final Object? exception;
 }
 
+/// Reads the data out of any [RequestState].
 extension RequestStateData<T> on RequestState<T> {
-  /// The answer to paint: the success, or what a reload still carries.
+  /// The data of a success, or the previous data of a loading state.
   T? get dataOrNull => switch (this) {
     RequestSuccess(:final data) => data,
     RequestLoading(:final data) => data,
@@ -50,55 +62,59 @@ extension RequestStateData<T> on RequestState<T> {
   };
 }
 
-/// A [ValueNotifier] that runs one request and holds its result.
+/// A [ValueNotifier] that runs one request at a time and holds its result.
 ///
-/// [P] is the query-specific arguments - use `Null` for a request that takes
-/// none and drive it with `request(null)`.
-abstract class RequestNotifier<T, P extends Params?>
-    extends ValueNotifier<RequestState<T>> {
-  RequestNotifier({this._analytics, this._crash}) : super(RequestInitial<T>());
+/// [P] is the request's arguments; use `Null` and `request(null)` for a
+/// request that takes none.
+abstract class RequestNotifier<T, P> extends ValueNotifier<RequestState<T>> {
+  /// Creates a notifier in [RequestInitial].
+  ///
+  /// [analytics] receives [analyticsEvent], [crash] every failure, and
+  /// [failureMessage] turns a failure into [RequestError.message].
+  RequestNotifier({
+    this._analytics,
+    this._crash,
+    this._failureMessage = defaultFailureMessage,
+  }) : super(RequestInitial<T>());
 
-  /// Where [analyticsEvent] is reported. Null for requests nobody tracks.
   final Analytics? _analytics;
-
-  /// Where a failed [fetch] is reported.
   final CrashReporter? _crash;
+  final FailureMessage _failureMessage;
 
-  /// The event every [request] reports, or null to report nothing. Only the
-  /// requests that matter name one.
+  /// Bumped by every [request]: a result whose run is no longer the latest
+  /// is dropped.
+  var _generation = 0;
+
+  /// The event each [request] logs, or null to log nothing.
   @protected
   String? get analyticsEvent => null;
 
-  /// What of [params] travels with [analyticsEvent]. Strings and numbers
-  /// only, and nothing personal: never a note's text.
+  /// The parameters logged with [analyticsEvent]; nothing personal.
   @protected
-  Map<String, Object?>? analyticsParameters(P params) => null;
+  Map<String, Object>? analyticsParameters(P params) => null;
 
-  /// Runs the request. The subclass forwards it to its repository.
+  /// Loads the data for [params]. The subclass calls its repository here.
   @protected
   Future<T> fetch(P params);
 
-  /// Runs [fetch] with [params] and publishes the outcome. A no-op while a
-  /// previous run is still in flight.
+  /// Runs [fetch] with [params] and publishes the outcome.
+  ///
+  /// A call while another is in flight supersedes it: only the latest
+  /// call's result is published. Never throws; a failure becomes
+  /// [RequestError].
   Future<void> request(P params) async {
-    final current = value;
-    if (current is RequestLoading) return;
+    final generation = ++_generation;
     if ((analyticsEvent, _analytics) case (final event?, final analytics?)) {
-      analytics.logEvent(event, analyticsParameters(params));
+      unawaited(analytics.logEvent(event, analyticsParameters(params)));
     }
-    value = RequestLoading<T>(
-      current is RequestSuccess<T> ? current.data : null,
-    );
+    value = RequestLoading<T>(value.dataOrNull);
     try {
-      value = RequestSuccess<T>(await fetch(params));
-    } catch (error, stackTrace) {
-      _crash?.record(error, stackTrace);
-      value = RequestError<T>(failureMessage(error), error);
+      final data = await fetch(params);
+      if (generation == _generation) value = RequestSuccess<T>(data);
+    } on Object catch (error, stackTrace) {
+      if (generation != _generation) return;
+      unawaited(Future.value(_crash?.record(error, stackTrace)));
+      value = RequestError<T>(_failureMessage(error), error);
     }
   }
 }
-
-/// The sentence a failure is shown as. Apps replace it at startup to map
-/// their own errors (e.g. `HttpFailure`) to localized text.
-String Function(Object error) failureMessage = (_) =>
-    'Something went wrong. Try again.';

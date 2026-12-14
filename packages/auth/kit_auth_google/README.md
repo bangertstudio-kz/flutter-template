@@ -7,6 +7,7 @@ Google Sign-In for `kit_auth`.
 ## Features 🚀
 
 - **id token for your backend** (needs the server client id).
+- **iOS, Android, macOS.** Web needs Google's own button, so `signIn()` returns `SignInFailed` there.
 
 ---
 

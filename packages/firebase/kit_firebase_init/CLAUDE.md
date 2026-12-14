@@ -17,5 +17,5 @@ final firebase = isMobile && firebaseEnv.isComplete && await optional('firebase'
 
 ## Rules
 
-- Pass `firebase` to the Firebase adapters (`if (firebase) FirebaseCrashReporter()` ...): none may be built without it.
+- Pass `firebase` to the Firebase adapters (`if (firebase) const FirebaseCrashReporter()` ...): none may be used without it: their first call reads the Firebase instance.
 - Keys: `FIREBASE_*` (per platform). Returns false without calling Firebase when incomplete.

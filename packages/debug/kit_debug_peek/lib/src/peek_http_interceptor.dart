@@ -3,8 +3,7 @@ import 'dart:typed_data';
 import 'package:kit_http/kit_http.dart';
 import 'package:peek/core.dart';
 
-/// Reports every request, answer and failure of a `kit_http` client to Peek
-/// (ported from attractor).
+/// Reports every request, answer and failure of a `kit_http` client to Peek.
 ///
 /// An interceptor on the app's own client rather than Peek's Dio adapter, so
 /// it works with any provider (dio, package:http...) and sees what the app's
@@ -14,13 +13,19 @@ import 'package:peek/core.dart';
 /// A request is reported when this interceptor's turn comes on its way out,
 /// so it carries what the interceptors added before it, not after: add it
 /// last.
-class PeekHttpInterceptor extends HttpInterceptor {
-  PeekHttpInterceptor(this._sink, {this.baseUrl = ''});
+final class PeekHttpInterceptor extends HttpInterceptor {
+  /// Creates an interceptor reporting to a Peek sink; a relative request path is
+  /// shown under [baseUrl], as the client sends it.
+  PeekHttpInterceptor(this._sink, {String baseUrl = ''})
+    : _baseUrl = Uri.parse(baseUrl.endsWith('/') ? baseUrl : '$baseUrl/');
 
   final PeekSink _sink;
 
-  /// Put in front of a relative path, so Peek shows the whole address.
-  final String baseUrl;
+  /// The client's base URL, with a trailing slash so [Uri.resolve] keeps its
+  /// path.
+  final Uri _baseUrl;
+
+  static final _leadingSlashes = RegExp('^/+');
 
   /// The Peek id of the call, kept on the request between its hooks.
   static const _id = 'kit_debug_peek.id';
@@ -105,12 +110,12 @@ class PeekHttpInterceptor extends HttpInterceptor {
     }
   }
 
+  /// An absolute path as is, anything else under the base URL.
   Uri _uri(HttpRequest request) {
-    final uri = Uri.parse(
-      request.path.startsWith(RegExp('https?://'))
-          ? request.path
-          : '$baseUrl${request.path}',
-    );
+    final path = Uri.parse(request.path);
+    final uri = path.hasScheme
+        ? path
+        : _baseUrl.resolve(request.path.replaceFirst(_leadingSlashes, ''));
     final query = request.queryParameters;
     if (query == null || query.isEmpty) return uri;
     return uri.replace(
@@ -132,7 +137,10 @@ class PeekHttpInterceptor extends HttpInterceptor {
           PeekFormFile(
             file.field,
             filename: file.filename,
-            size: file.bytes?.length,
+            size: switch (file) {
+              HttpBytesFile(:final bytes) => bytes.length,
+              HttpPathFile() => null,
+            },
           ),
       ],
       contentType: PeekMediaType.multipartFormData,

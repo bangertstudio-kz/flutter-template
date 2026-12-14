@@ -6,7 +6,7 @@ Location permission and the current position behind one interface.
 
 ## Features 🚀
 
-- **One call:** `current()` asks permission if needed and returns a point or null.
+- **One call:** `currentPosition()` asks permission if needed and returns a point or null.
 - **Settings link:** for a permission denied for good.
 
 ---
@@ -43,7 +43,7 @@ geo: const GeolocatorGeoService(),
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
-final point = await c.geo.current();  // asks permission if undecided
+final point = await c.geo.currentPosition();  // asks permission if undecided
 if (point == null) {
   // no permission or location off: offer c.geo.openSettings()
 } else {

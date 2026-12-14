@@ -4,9 +4,11 @@ import 'package:peek/peek.dart';
 
 /// The "Network" row: every call Peek recorded, with headers, bodies,
 /// timings, and export as cURL / HAR.
-class PeekDebugTool implements DebugTool {
+final class PeekDebugTool implements DebugTool {
+  /// Creates the row for [peek].
   const PeekDebugTool(this.peek, {this.title = 'Network'});
 
+  /// The Peek instance whose calls are shown.
   final Peek peek;
 
   @override

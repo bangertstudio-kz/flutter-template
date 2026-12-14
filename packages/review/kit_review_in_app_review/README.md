@@ -37,7 +37,7 @@ It implements the interface from [`kit_review`](../../review/kit_review), so add
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-review: ReviewService(storage, store: const InAppReviewStoreReview()),
+review: ReviewService(storage: storage, store: const InAppReviewStoreReview()),
 ```
 
 ### Step 2: Use it through the interface

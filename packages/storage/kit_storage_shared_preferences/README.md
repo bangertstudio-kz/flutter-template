@@ -7,7 +7,7 @@ shared_preferences as a `KeyValueStorage`.
 ## Features 🚀
 
 - **One-line setup:** `await SharedPreferencesKeyValueStorage.create()`.
-- **Fast synchronous reads.**
+- **Fast reads:** served from an in-memory cache.
 - **Not encrypted:** never store secrets here.
 
 ---

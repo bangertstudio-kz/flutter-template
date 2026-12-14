@@ -19,4 +19,5 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 
 - Switch: `FACEBOOK_ENABLED`. The App ID / client token are native (Info.plist, strings.xml), not Dart.
 - Mobile-only.
+- Automatic app events follow the native `AutoLogAppEventsEnabled` flag; the package does not set it.
 - Never call it directly: use `c.analytics`.

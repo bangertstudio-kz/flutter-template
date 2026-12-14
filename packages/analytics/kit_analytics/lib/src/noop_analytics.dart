@@ -1,13 +1,19 @@
-import 'package:kit_analytics/src/base_analytics.dart';
+import 'package:kit_analytics/src/analytics.dart';
 
-/// Analytics that does nothing: the fallback when no provider is wired.
-class NoopAnalytics extends Analytics {
+/// [Analytics] that does nothing: the fallback when no provider is wired.
+final class NoopAnalytics implements Analytics {
+  /// Creates analytics that does nothing.
+  const NoopAnalytics();
+
   @override
-  void initialize() {}
+  Future<void> initialize() async {}
+
   @override
-  void logEvent(String name, [Map<String, Object?>? params]) {}
+  Future<void> logEvent(String name, [Map<String, Object>? params]) async {}
+
   @override
-  void setUser(AnalyticsUser user) {}
+  Future<void> setUser(AnalyticsUser user) async {}
+
   @override
-  void logout() {}
+  Future<void> logout() async {}
 }

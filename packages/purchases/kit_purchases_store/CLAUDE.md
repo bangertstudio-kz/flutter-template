@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-StorePurchasesService(consumableIds: {"coins_100"})
+StorePurchasesService(consumableIds: {'coins_100'})
 ```
 
 ## Rules

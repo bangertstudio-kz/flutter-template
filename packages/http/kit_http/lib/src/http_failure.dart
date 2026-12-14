@@ -1,32 +1,29 @@
-import 'package:kit_http/src/app_http_client.dart';
+import 'package:kit_http/src/http_request.dart';
 
-/// What went wrong with a request — the part a reader is told about.
+/// What kind of failure an [HttpFailure] is.
 enum HttpFailureKind {
-  /// Took too long: to connect, to send, or to answer.
+  /// Connecting, sending or waiting for the response took too long.
   timeout,
 
-  /// No connection to be had.
+  /// No connection could be made.
   connection,
 
-  /// The server's certificate was refused.
+  /// The server's certificate was rejected.
   certificate,
 
-  /// An answer came, with a status the request did not accept.
+  /// The server answered with a status the request does not accept.
   badResponse,
 
-  /// The app called it off.
+  /// The request was cancelled.
   cancelled,
 
-  /// Anything else. [HttpFailure.cause] says what.
+  /// Anything else; [HttpFailure.cause] holds what was thrown.
   unknown,
 }
 
-/// A request that did not get the answer it asked for.
-///
-/// The app's own, whatever package sent the request: what was asked, what
-/// kind of failure it was, and — when the server did answer — its status and
-/// body.
+/// A request that failed, whatever library sent it.
 class HttpFailure implements Exception {
+  /// Creates a failure of [request].
   const HttpFailure({
     required this.kind,
     required this.request,
@@ -36,40 +33,41 @@ class HttpFailure implements Exception {
     this.stackTrace,
   });
 
+  /// What kind of failure this is.
   final HttpFailureKind kind;
+
+  /// The request that failed.
   final HttpRequest request;
 
-  /// The status, when there was an answer.
+  /// The response status, when the server answered.
   final int? statusCode;
 
-  /// The answer's body, when there was one.
+  /// The decoded response body, when the server answered with one.
   final Object? data;
 
-  /// What the package underneath threw, when that is the real answer.
+  /// What the underlying library threw, if anything.
   final Object? cause;
+
+  /// The stack trace of [cause].
   final StackTrace? stackTrace;
 
-  /// The backend's error envelope, when the answer carried one:
+  /// The backend's error envelope, when the body has one:
   ///
   /// ```json
-  /// {"error": {"code": "otp.cooldown", "message": "…", "retry_after_ms": 57622}}
+  /// {"error": {"code": "otp.cooldown", "message": "…"}}
   /// ```
-  Map<dynamic, dynamic>? get envelope {
-    final body = data;
-    if (body is! Map) return null;
-    final error = body['error'];
-    return error is Map ? error : null;
-  }
+  Map<Object?, Object?>? get envelope => switch (data) {
+    {'error': final Map<Object?, Object?> error} => error,
+    _ => null,
+  };
 
-  /// The envelope's stable half, which a refusal is matched on — never the
-  /// sentence, which is retranslated per request.
+  /// The envelope's stable error code, to match failures on.
   String? get code => switch (envelope?['code']) {
     final String code => code,
     _ => null,
   };
 
-  /// The sentence the backend wrote for the reader, already in their
-  /// language.
+  /// The envelope's message for the user, already localized by the backend.
   String? get message => switch (envelope?['message']) {
     final String message when message.isNotEmpty => message,
     _ => null,

@@ -1,25 +1,29 @@
+/// [KeyValueStorage] over shared_preferences.
+library;
+
 import 'package:kit_storage/kit_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// [KeyValueStorage] over [SharedPreferences]: plain, unencrypted values.
-final class SharedPreferencesKeyValueStorage extends KeyValueStorage {
-  SharedPreferencesKeyValueStorage(this._prefs);
+/// A [KeyValueStorage] over [SharedPreferences]: plain, unencrypted values.
+final class SharedPreferencesKeyValueStorage implements KeyValueStorage {
+  /// Creates a storage over [_prefs].
+  const SharedPreferencesKeyValueStorage(this._prefs);
 
-  /// Over the app's [SharedPreferences] instance.
+  /// Creates a storage over the app's [SharedPreferences] instance.
   static Future<SharedPreferencesKeyValueStorage> create() async =>
       SharedPreferencesKeyValueStorage(await SharedPreferences.getInstance());
 
   final SharedPreferences _prefs;
 
   @override
-  String? getString(String key) => _prefs.getString(key);
+  Future<String?> getString(String key) async => _prefs.getString(key);
 
   @override
   Future<void> setString(String key, String value) =>
       _prefs.setString(key, value);
 
   @override
-  bool? getBool(String key) => _prefs.getBool(key);
+  Future<bool?> getBool(String key) async => _prefs.getBool(key);
 
   @override
   Future<void> setBool(String key, bool value) => _prefs.setBool(key, value);

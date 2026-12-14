@@ -30,5 +30,7 @@ try {
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
 - `main.dart` already routes zone errors, `FlutterError.onError` and `PlatformDispatcher.onError` to `crash.record`: record only errors you catch yourself.
-- `record` may be async; do not await it in hot paths. `MultiCrashReporter` swallows sync and async child failures.
+- `record` returns `FutureOr<void>` (the zone handler calls it synchronously); do not await it in hot paths. `MultiCrashReporter` logs sync and async child failures and never throws.
+- `params` is `Map<String, Object>`: no null values.
+- New provider = new package `kit_crash_<name>` with `final class X implements CrashReporter`.
 - Tests: `MockCrashReporter().errors`.

@@ -38,7 +38,7 @@ In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 storage: await SharedPreferencesKeyValueStorage.create(),
-secureStorage: SecureKeyValueStorage(),
+secureStorage: const SecureKeyValueStorage(),
 ```
 
 ### Step 2: Use it

@@ -19,7 +19,7 @@ geo: const GeolocatorGeoService(),
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
-final point = await c.geo.current();  // asks permission if undecided
+final point = await c.geo.currentPosition();  // asks permission if undecided
 if (point == null) {
   // no permission or location off: offer c.geo.openSettings()
 } else {
@@ -30,5 +30,5 @@ if (point == null) {
 ## Rules
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `current()` returns null instead of throwing.
+- `currentPosition()` returns null instead of throwing.
 - Ask behind a user action, not on app start.

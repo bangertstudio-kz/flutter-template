@@ -12,6 +12,4 @@ dependencies:
     sdk: flutter
   kit_analytics:
     path: ../kit_analytics
-  kit_firebase_init:
-    path: ../../firebase/kit_firebase_init
   firebase_analytics: ^12.0.4

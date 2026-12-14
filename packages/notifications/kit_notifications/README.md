@@ -8,6 +8,7 @@ Local notifications behind one interface: permission, schedule, cancel.
 
 - **Schedule by `DateTime`:** time zones are handled by the provider.
 - **Tap payloads:** know which notification opened the app.
+- **`NoopLocalNotifications`:** for web and platforms without a provider.
 
 ---
 
@@ -36,7 +37,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-notifications: FlutterLocalNotifications(onTap: (payload) => ...),
+notifications: kIsWeb ? const NoopLocalNotifications() : FlutterLocalNotifications(onTap: (payload) => ...),
 ```
 
 ### Step 2: Use it

@@ -12,6 +12,4 @@ dependencies:
     sdk: flutter
   kit_crash:
     path: ../kit_crash
-  kit_firebase_init:
-    path: ../../firebase/kit_firebase_init
   firebase_crashlytics: ^5.0.5

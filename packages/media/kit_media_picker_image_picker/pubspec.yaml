@@ -8,9 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  flutter:
+    sdk: flutter
   kit_media_picker:
-    path: ../../media/kit_media_picker
+    path: ../kit_media_picker
   image_picker: ^1.2.1
-
-dev_dependencies:
-  test: ^1.26.0

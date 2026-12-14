@@ -20,7 +20,7 @@ biometrics: LocalAuthBiometrics(),
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
 if (await c.biometrics.isAvailable()) {
-  final ok = await c.biometrics.authenticate('Unlock your notes', devicePasscode: true);
+  final ok = await c.biometrics.authenticate('Unlock the app', allowDevicePasscode: true);
 }
 ```
 

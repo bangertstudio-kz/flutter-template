@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:huawei_push/huawei_push.dart';
 import 'package:kit_push_notification/kit_push_notification.dart';
 
@@ -10,8 +11,9 @@ import 'package:kit_push_notification/kit_push_notification.dart';
 /// Push Kit has no permission prompt of its own: on Android 13+ the
 /// POST_NOTIFICATIONS prompt is the OS's (`kit_notifications_local` asks
 /// it). So [requestPermission] turns Push Kit on and reports [permission].
-class HmsPushService implements PushService {
-  HmsPushService({this.tokenTimeout = const Duration(seconds: 10)});
+final class HmsPushService implements PushService {
+  /// Creates the service; [token] waits up to [tokenTimeout].
+  const HmsPushService({this.tokenTimeout = const Duration(seconds: 10)});
 
   /// How long [token] waits for Push Kit to answer.
   final Duration tokenTimeout;
@@ -19,53 +21,69 @@ class HmsPushService implements PushService {
   @override
   PushProvider get provider => PushProvider.hms;
 
-  @override
-  Future<void> initialize() async {}
-
-  // ponytail: Push Kit reports no permission state; "granted" once it is
-  // turned on. Read the OS setting via a permission plugin if that matters.
+  /// Always [PushPermission.granted].
+  ///
+  /// Limitation: Push Kit reports no permission state, and the OS setting is
+  /// not read; use a permission plugin if the real state matters.
   @override
   Future<PushPermission> permission() async => PushPermission.granted;
 
+  /// Turns Push Kit on and returns [permission]. Throws the
+  /// [PlatformException] of Push Kit when it fails.
   @override
   Future<PushPermission> requestPermission() async {
     await Push.turnOnPush();
     return permission();
   }
 
-  /// Push Kit answers `getToken` on a stream, not as a return value.
+  /// Requests a token and waits for it on Push Kit's token stream. Null
+  /// without HMS Core or AppGallery config, or after [tokenTimeout].
   @override
   Future<String?> token() async {
+    final next = Push.getTokenStream.first.timeout(tokenTimeout);
+    Push.getToken('');
+    final String token;
     try {
-      final next = Push.getTokenStream.first.timeout(tokenTimeout);
-      Push.getToken('');
-      final token = await next;
-      return token.isEmpty ? null : token;
-    } on Object {
-      // No HMS Core on the device, no AppGallery config, or a timeout.
+      token = await next;
+    } on TimeoutException {
+      return null;
+    } on PlatformException {
       return null;
     }
+    return token.isEmpty ? null : token;
   }
 
+  /// New tokens; Push Kit errors on the stream are dropped.
   @override
-  Stream<String> get onTokenRefresh =>
-      Push.getTokenStream.handleError((Object _) {});
+  Stream<String> get onTokenRefresh => Push.getTokenStream.handleError(
+    (_) {},
+    test: (e) => e is PlatformException,
+  );
 
+  /// Payloads of tapped notifications, see [hmsPayload]; Push Kit errors and
+  /// unreadable events are dropped.
   @override
   Stream<Map<String, String>> get onNotificationTap => Push
       .onNotificationOpenedApp
-      .handleError((Object _) {})
+      .handleError(
+        (_) {},
+        test: (e) => e is PlatformException || e is FormatException,
+      )
       .map(hmsPayload)
       .where((p) => p != null)
       .cast<Map<String, String>>();
 
+  /// The payload that launched the app, or null when there is none or Push
+  /// Kit fails.
   @override
   Future<Map<String, String>?> initialNotification() async {
+    final Object? event;
     try {
-      return hmsPayload(await Push.getInitialNotification());
-    } on Object {
+      event = await Push.getInitialNotification();
+    } on PlatformException {
       return null;
     }
+    return hmsPayload(event);
   }
 }
 
@@ -75,18 +93,16 @@ class HmsPushService implements PushService {
 Map<String, String>? hmsPayload(Object? event) {
   if (event is! Map) return null;
   final out = <String, String>{};
-  if (event['extras'] case final Map extras) {
-    for (final MapEntry(:key, :value) in extras.entries) {
+  void addAll(Map<Object?, Object?> map) {
+    for (final MapEntry(:key, :value) in map.entries) {
       if (value != null) out['$key'] = '$value';
     }
   }
+
+  if (event['extras'] case final Map<Object?, Object?> extras) addAll(extras);
   if (event['remoteMessage'] case {'data': final String data}) {
     try {
-      if (jsonDecode(data) case final Map map) {
-        for (final MapEntry(:key, :value) in map.entries) {
-          if (value != null) out['$key'] = '$value';
-        }
-      }
+      if (jsonDecode(data) case final Map<Object?, Object?> map) addAll(map);
     } on FormatException {
       // Not JSON: nothing to route on.
     }

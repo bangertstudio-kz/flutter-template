@@ -1,12 +1,18 @@
-import 'package:kit_http/src/app_http_client.dart';
+import 'package:kit_http/src/http_failure.dart';
+import 'package:kit_http/src/http_interceptor.dart';
+import 'package:kit_http/src/http_request.dart';
+import 'package:kit_http/src/http_response.dart';
 import 'package:kit_logger/kit_logger.dart';
 
-/// Writes every request, response and failure to an [Logger].
+/// Writes every request, response and failure to a [Logger].
 class LoggingInterceptor extends HttpInterceptor {
+  /// Creates an interceptor that writes to [logger].
   const LoggingInterceptor(this.logger);
 
-  final Logger logger;
   static const _channel = LogChannel('http', title: 'HTTP');
+
+  /// Where entries are written.
+  final Logger logger;
 
   @override
   void onRequest(HttpRequest request) =>

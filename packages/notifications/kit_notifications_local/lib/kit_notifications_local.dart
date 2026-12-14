@@ -7,7 +7,9 @@ import 'package:timezone/timezone.dart' as tz;
 
 /// [LocalNotifications] over flutter_local_notifications, in the device
 /// time zone.
-class FlutterLocalNotifications implements LocalNotifications {
+final class FlutterLocalNotifications implements LocalNotifications {
+  /// Creates the provider; [plugin] and the time zone `location` are for
+  /// tests.
   FlutterLocalNotifications({
     FlutterLocalNotificationsPlugin? plugin,
     this._location,
@@ -16,66 +18,71 @@ class FlutterLocalNotifications implements LocalNotifications {
     this.onTap,
   }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
-  final FlutterLocalNotificationsPlugin _plugin;
-  tz.Location? _location;
+  /// The Android channel every notification goes to.
   final String androidChannelId;
+
+  /// The channel name the user sees in Android settings.
   final String androidChannelName;
 
   /// Called with the payload of a notification the user tapped.
   final void Function(String? payload)? onTap;
 
+  final FlutterLocalNotificationsPlugin _plugin;
+  tz.Location? _location;
+  Future<void>? _init;
+
   /// Loads time zones, finds the device's, and initializes the plugin.
   @override
-  Future<void> init() async {
-    if (_location == null) {
-      tzdata.initializeTimeZones();
-      final zone = await FlutterTimezone.getLocalTimezone();
-      _location = tz.getLocation(zone.identifier);
+  Future<void> initialize() => _init ??= _initialize();
+
+  Future<void> _initialize() async {
+    try {
+      if (_location == null) {
+        tzdata.initializeTimeZones();
+        final zone = await FlutterTimezone.getLocalTimezone();
+        _location = tz.getLocation(zone.identifier);
+      }
+      const darwin = DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
+      );
+      await _plugin.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          iOS: darwin,
+          macOS: darwin,
+        ),
+        onDidReceiveNotificationResponse: (r) => onTap?.call(r.payload),
+      );
+    } on Exception {
+      _init = null; // let the next call retry
+      rethrow;
     }
-    tz.setLocalLocation(_location!);
-    const darwin = DarwinInitializationSettings(
-      requestAlertPermission: false,
-      requestBadgePermission: false,
-      requestSoundPermission: false,
-    );
-    await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: darwin,
-        macOS: darwin,
-      ),
-      onDidReceiveNotificationResponse: (r) => onTap?.call(r.payload),
-    );
   }
 
-  /// Shows the system prompt where there is one; whether notifications may
-  /// be shown now.
   @override
   Future<bool> requestPermission() async {
-    final ios = _plugin
-        .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin
-        >();
-    final macos = _plugin
-        .resolvePlatformSpecificImplementation<
-          MacOSFlutterLocalNotificationsPlugin
-        >();
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    return await ios?.requestPermissions(
-          alert: true,
-          badge: true,
-          sound: true,
-        ) ??
-        await macos?.requestPermissions(
-          alert: true,
-          badge: true,
-          sound: true,
-        ) ??
-        await android?.requestNotificationsPermission() ??
-        false;
+    if (_impl<IOSFlutterLocalNotificationsPlugin>() case final ios?) {
+      return await ios.requestPermissions(
+            alert: true,
+            badge: true,
+            sound: true,
+          ) ??
+          false;
+    }
+    if (_impl<MacOSFlutterLocalNotificationsPlugin>() case final macos?) {
+      return await macos.requestPermissions(
+            alert: true,
+            badge: true,
+            sound: true,
+          ) ??
+          false;
+    }
+    if (_impl<AndroidFlutterLocalNotificationsPlugin>() case final android?) {
+      return await android.requestNotificationsPermission() ?? false;
+    }
+    return false;
   }
 
   /// Shows [title]/[body] at [at] (local time). Inexact on Android: exact
@@ -107,8 +114,12 @@ class FlutterLocalNotifications implements LocalNotifications {
   @override
   Future<void> cancelAll() => _plugin.cancelAll();
 
-  /// [at] as the same instant in the device time zone.
+  /// Returns [at] as the same instant in the device time zone (UTC before
+  /// [initialize]).
   @visibleForTesting
   tz.TZDateTime toZoned(DateTime at) =>
-      tz.TZDateTime.from(at, _location ?? tz.local);
+      tz.TZDateTime.from(at, _location ?? tz.UTC);
+
+  T? _impl<T extends FlutterLocalNotificationsPlatform>() =>
+      _plugin.resolvePlatformSpecificImplementation<T>();
 }

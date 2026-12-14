@@ -1,42 +1,37 @@
-import 'package:kit_logger/kit_logger.dart';
+/// [Logger] over Talker.
+library;
+
+import 'package:kit_logger/kit_logger.dart' hide LogLevel;
 import 'package:talker/talker.dart' hide TalkerLogger;
 
 // The debug log screen needs the Talker itself.
 export 'package:talker/talker.dart' show Talker, TalkerSettings;
 
-/// [Logger] over Talker.
+/// A [Logger] that writes to a [Talker].
 ///
 /// An entry on a [LogChannel] goes under the channel's key and title, so a
-/// viewer can show the channel on its own.
+/// viewer can filter on it.
 final class TalkerLogger implements Logger {
+  /// Creates a logger that writes to [talker].
   TalkerLogger(this.talker);
 
+  /// The Talker every entry goes to.
   final Talker talker;
 
-  /// The channels already told to Talker.
+  /// Keys of the channels already registered with Talker.
   final _channels = <String>{};
-
-  /// Tells Talker about a channel the first time it is written to: its title
-  /// - Talker labels an entry with the title it holds for the key, whatever
-  /// the entry itself says - and its key, which the viewer's filter lists.
-  void _register(LogChannel channel) {
-    if (!_channels.add(channel.key)) return;
-    talker.settings
-      ..titles[channel.key] = channel.title
-      ..registerKeys([channel.key]);
-  }
 
   @override
   void debug(String message, {LogChannel? channel}) =>
-      _write(message, LogLevel.debug, channel);
+      _write(LogLevel.debug, message, channel: channel);
 
   @override
   void info(String message, {LogChannel? channel}) =>
-      _write(message, LogLevel.info, channel);
+      _write(LogLevel.info, message, channel: channel);
 
   @override
   void warning(String message, {LogChannel? channel}) =>
-      _write(message, LogLevel.warning, channel);
+      _write(LogLevel.warning, message, channel: channel);
 
   @override
   void error(
@@ -44,38 +39,49 @@ final class TalkerLogger implements Logger {
     Object? error,
     StackTrace? stackTrace,
     LogChannel? channel,
-  }) => _write(message, LogLevel.error, channel, error, stackTrace);
+  }) => _write(
+    LogLevel.error,
+    message,
+    channel: channel,
+    error: error,
+    stackTrace: stackTrace,
+  );
 
   void _write(
-    String message,
     LogLevel level,
-    LogChannel? channel, [
+    String message, {
+    LogChannel? channel,
     Object? error,
     StackTrace? stackTrace,
-  ]) {
-    if (channel != null) {
-      _register(channel);
-      talker.logCustom(
-        TalkerLog(
-          message,
-          key: channel.key,
-          title: channel.title,
-          logLevel: level,
-          exception: error,
-          stackTrace: stackTrace,
-        ),
+  }) {
+    if (channel == null) {
+      talker.log(
+        message,
+        logLevel: level,
+        exception: error,
+        stackTrace: stackTrace,
       );
       return;
     }
-    switch (level) {
-      case LogLevel.debug || LogLevel.verbose:
-        talker.debug(message);
-      case LogLevel.info:
-        talker.info(message);
-      case LogLevel.warning:
-        talker.warning(message);
-      case LogLevel.error || LogLevel.critical:
-        talker.error(message, error, stackTrace);
-    }
+    _register(channel);
+    talker.logCustom(
+      TalkerLog(
+        message,
+        key: channel.key,
+        title: channel.title,
+        logLevel: level,
+        exception: error,
+        stackTrace: stackTrace,
+      ),
+    );
+  }
+
+  /// Registers [channel] with Talker on first use: Talker labels an entry
+  /// with the title it holds for the key, and its viewer filters by key.
+  void _register(LogChannel channel) {
+    if (!_channels.add(channel.key)) return;
+    talker.settings
+      ..titles[channel.key] = channel.title
+      ..registerKeys([channel.key]);
   }
 }

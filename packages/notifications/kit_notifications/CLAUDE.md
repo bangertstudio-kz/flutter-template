@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-notifications: FlutterLocalNotifications(onTap: (payload) => ...),
+notifications: kIsWeb ? const NoopLocalNotifications() : FlutterLocalNotifications(onTap: (payload) => ...),
 ```
 
 ## Use
@@ -29,6 +29,6 @@ await c.notifications.cancel(1);
 ## Rules
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `init()` runs in `initServices`; do not call it again.
+- `initialize()` runs in `initServices` (a second call is a no-op).
 - Ask permission behind a button, not on start.
 - Use stable ids per reminder so you can cancel/replace it.

@@ -2,7 +2,8 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:kit_review/kit_review.dart';
 
 /// [StoreReview] over in_app_review.
-class InAppReviewStoreReview implements StoreReview {
+final class InAppReviewStoreReview implements StoreReview {
+  /// Creates the provider.
   const InAppReviewStoreReview();
 
   @override

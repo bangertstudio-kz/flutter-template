@@ -29,4 +29,6 @@ await c.analytics.logout();
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
 - Always fan out through `MultiAnalytics`: a failing child is logged, never thrown.
 - `initialize()` runs in `initServices` (`apps/app/lib/bootstrap.dart`); do not call it again.
-- New provider = new package `kit_analytics_<name>` with `class X extends Analytics`, added to the `MultiAnalytics` list via `?wire(...)`.
+- New provider = new package `kit_analytics_<name>` with `final class X implements Analytics`, added to the `MultiAnalytics` list via `?wire(...)`.
+- Event params are `Map<String, Object>`: no null values.
+- Tests: `MockAnalytics()` keeps `events` and `user`.

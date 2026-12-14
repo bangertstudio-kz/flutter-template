@@ -18,5 +18,5 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Rules
 
 - Key: `SENTRY_DSN`.
-- Sentry's own FlutterError/OnError hooks are removed on purpose (the app's hooks already report): do not re-enable them or every error is sent twice.
+- Sentry's own FlutterError/OnError hooks are removed on purpose (the app's hooks already report): do not re-enable them or every error is sent twice. `FlutterErrorIntegration` is removed by type through an implementation import (`package:sentry_flutter/src/...`): re-check that path after a sentry_flutter major upgrade.
 - Never call it directly: use `c.crash`.

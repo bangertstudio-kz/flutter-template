@@ -1,21 +1,25 @@
+/// [SocketService] over web_socket_channel.
+library;
+
 import 'package:kit_socket/kit_socket.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-/// [SocketService] over web_socket_channel (all platforms).
-class ChannelSocketService implements SocketService {
+/// A [SocketService] over web_socket_channel, on every platform.
+final class ChannelSocketService implements SocketService {
+  /// Creates the service.
   const ChannelSocketService();
 
   @override
   Future<SocketConnection> connect(Uri address) async {
     final channel = WebSocketChannel.connect(address);
-    // `connect` answers at once; a handshake that fails is only heard here.
+    // `connect` returns at once; a failed handshake surfaces here.
     await channel.ready;
-    return _WebSocketConnection(channel);
+    return _ChannelSocketConnection(channel);
   }
 }
 
-class _WebSocketConnection implements SocketConnection {
-  _WebSocketConnection(this._channel);
+final class _ChannelSocketConnection implements SocketConnection {
+  const _ChannelSocketConnection(this._channel);
 
   final WebSocketChannel _channel;
 

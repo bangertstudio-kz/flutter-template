@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 /// )
 /// ```
 class DebugOverlay extends StatelessWidget {
+  /// Creates the overlay; no button when [tools] is empty.
   const DebugOverlay({
     required this.tools,
     required this.navigatorKey,
@@ -21,9 +22,13 @@ class DebugOverlay extends StatelessWidget {
     super.key,
   });
 
-  /// Empty in release builds, and the button is gone.
+  /// The rows of the debug screen; empty means no button.
   final List<DebugTool> tools;
+
+  /// The app's navigator, which the debug screen is pushed onto.
   final GlobalKey<NavigatorState> navigatorKey;
+
+  /// The app.
   final Widget child;
 
   @override
@@ -37,27 +42,24 @@ class DebugOverlay extends StatelessWidget {
         );
 }
 
-/// A handle on the debug screen floating over whatever is on screen (ported
-/// from attractor).
-///
-/// The interesting failures are the quiet ones (a request that never went
-/// out, a 401 nobody surfaced) on somebody else's phone with no console;
-/// this turns "it did not work" into a screenshot of what happened.
+/// A button floating over every screen that opens the [DebugScreen].
 ///
 /// Draggable, so it never covers the control a reader is reaching for. The
 /// position is not remembered: it starts in the same corner every launch.
 /// A direct child of a [Stack]: it builds a [Positioned].
 class DebugButton extends StatefulWidget {
+  /// Creates the button for [tools].
   const DebugButton({
     required this.tools,
     required this.navigatorKey,
     super.key,
   });
 
+  /// The rows of the debug screen.
   final List<DebugTool> tools;
 
-  /// Pushed onto rather than looked up: this widget sits above the navigator
-  /// it opens a screen on.
+  /// The navigator the debug screen is pushed onto, passed in because this
+  /// widget sits above it.
   final GlobalKey<NavigatorState> navigatorKey;
 
   @override
@@ -113,10 +115,15 @@ class _DebugButtonState extends State<DebugButton> {
     final navigator = widget.navigatorKey.currentState;
     if (_showing || navigator == null) return;
     _showing = true;
-    await navigator.push(
-      MaterialPageRoute<void>(builder: (_) => DebugScreen(tools: widget.tools)),
-    );
-    _showing = false;
+    try {
+      await navigator.push(
+        MaterialPageRoute<void>(
+          builder: (_) => DebugScreen(tools: widget.tools),
+        ),
+      );
+    } finally {
+      _showing = false;
+    }
   }
 
   /// Where the corner may sit: the screen, less insets and the button.

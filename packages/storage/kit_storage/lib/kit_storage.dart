@@ -1,4 +1,7 @@
-/// Key-value storage: [KeyValueStorage] plus a mock; providers live in `kit_storage_<provider>`.
+/// Key-value storage: the [KeyValueStorage] interface and
+/// [MockKeyValueStorage].
+///
+/// Providers live in `kit_storage_<provider>`.
 library;
 
 export 'src/key_value_storage.dart';

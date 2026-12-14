@@ -1,21 +1,22 @@
 import 'dart:async';
 
-import 'package:kit_http/src/app_http_client.dart';
+import 'package:kit_http/src/http_failure.dart';
+import 'package:kit_http/src/http_request.dart';
+import 'package:kit_http/src/http_response.dart';
 import 'package:kit_http/src/intercepted_http_client.dart';
 
-/// [AppHttpClient] with no network behind it: [answer] replies to every
-/// request, and [requests] keeps each one as it was sent — interceptors and
-/// all, since the round is the same as the real client's.
+/// An [InterceptedHttpClient] with no network: [answer] plays the server.
 ///
-/// With no [answer], every request fails as a dropped connection would. The
-/// mock flavour builds a client only because the container declares one, and
-/// nothing should quietly succeed against it.
+/// Interceptors run as in a real client. Without [answer], every request
+/// fails with [HttpFailureKind.connection], so nothing quietly succeeds.
 final class MockHttpClient extends InterceptedHttpClient {
+  /// Creates a client answered by [answer].
   MockHttpClient({this.answer});
 
-  /// The server: a status and a body for a request, or a thrown failure.
+  /// Returns the response to a request, or throws an [HttpFailure].
   FutureOr<HttpResponse<Object?>> Function(HttpRequest request)? answer;
 
+  /// Every request that reached the transport, after interceptors ran.
   final requests = <HttpRequest>[];
 
   @override
@@ -26,9 +27,7 @@ final class MockHttpClient extends InterceptedHttpClient {
       throw HttpFailure(kind: HttpFailureKind.connection, request: request);
     }
     final response = await answer(request);
-    final accepted =
-        request.acceptStatus ?? (status) => status >= 200 && status < 300;
-    if (!accepted(response.statusCode)) {
+    if (!request.accepts(response.statusCode)) {
       throw HttpFailure(
         kind: HttpFailureKind.badResponse,
         request: request,
@@ -40,6 +39,7 @@ final class MockHttpClient extends InterceptedHttpClient {
       statusCode: response.statusCode,
       request: request,
       data: response.data as T?,
+      headers: response.headers,
     );
   }
 }

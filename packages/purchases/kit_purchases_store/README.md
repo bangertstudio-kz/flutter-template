@@ -38,7 +38,7 @@ It implements the interface from [`kit_purchases`](../../purchases/kit_purchases
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-StorePurchasesService(consumableIds: {"coins_100"})
+StorePurchasesService(consumableIds: {'coins_100'})
 ```
 
 ### Step 2: Use it through the interface

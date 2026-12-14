@@ -1,36 +1,46 @@
 import 'dart:async';
 
-import 'package:kit_http/src/app_http_client.dart';
+import 'package:kit_http/src/http_failure.dart';
+import 'package:kit_http/src/http_request.dart';
+import 'package:kit_http/src/http_response.dart';
 
-/// Sends a request again, through every interceptor — how one that has put
-/// something right tries once more.
+/// Sends a request again through every interceptor.
 typedef HttpRetry = Future<HttpResponse<Object?>> Function(HttpRequest request);
 
-/// Something every request passes through: on its way out, and on its way
-/// back.
+/// A hook every request of a client passes through.
 ///
-/// Two kinds of hook. [onRequest], [onResponse] and [onFailure] are heard by
-/// every interceptor, in the order they were added — to change a request, or
-/// only to see what happened. [onError] is where a failure is put right: it is
-/// offered to each interceptor in turn until one answers for it, and when
-/// every one has handed it on, the caller gets it.
+/// [onRequest], [onResponse] and [onFailure] run on every interceptor, in the
+/// order they were added. [onError] is offered to each in turn until one
+/// returns a response; if none does, the caller gets the failure.
 abstract class HttpInterceptor {
+  /// Creates an interceptor.
   const HttpInterceptor();
 
-  /// Before the request is sent. Adds to [HttpRequest.headers] in place.
+  /// Runs before [request] is sent; may add to its headers in place.
   FutureOr<void> onRequest(HttpRequest request) {}
 
-  /// After it was answered.
+  /// Runs after a response was accepted.
   void onResponse(HttpResponse<Object?> response) {}
 
-  /// After it failed, before any interceptor tries to put it right — so a 401
-  /// that another goes on to renew is still seen as the 401 it was.
+  /// Runs after a failure, before any [onError], so every interceptor sees
+  /// the original failure.
   void onFailure(HttpFailure failure) {}
 
-  /// After it failed: an answer, if this interceptor can get one — usually by
-  /// putting right what was wrong and [retry]ing — or null to hand the
-  /// failure on. Throwing puts what was thrown in its place and ends the
-  /// round.
+  /// Returns a response that replaces [failure], or null to pass it on.
+  ///
+  /// A retry goes through every interceptor again, this one included, so a
+  /// retry that fails the same way calls [onError] again. Mark the retried
+  /// request to retry only once:
+  ///
+  /// ```dart
+  /// if (failure.statusCode != 401 || failure.request.extra['retried'] == true) {
+  ///   return null;
+  /// }
+  /// await refreshToken();
+  /// return retry(failure.request.copy()..extra['retried'] = true);
+  /// ```
+  ///
+  /// Throwing replaces the failure with what was thrown.
   Future<HttpResponse<Object?>?> onError(
     HttpFailure failure,
     HttpRetry retry,

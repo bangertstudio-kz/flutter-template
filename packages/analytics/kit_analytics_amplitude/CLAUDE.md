@@ -18,4 +18,5 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Rules
 
 - Key: `AMPLITUDE_KEY` (`AppEnv.amplitudeKey`, `env/*.json`). Empty key = skipped with a warning.
+- Constructing it starts the SDK; `logout()` calls Amplitude `reset()` (new anonymous device id).
 - Never call it directly: use `c.analytics` (`Analytics`).

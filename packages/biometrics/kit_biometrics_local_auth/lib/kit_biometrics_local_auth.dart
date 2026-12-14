@@ -4,30 +4,31 @@ import 'package:kit_biometrics/kit_biometrics.dart';
 import 'package:local_auth/local_auth.dart';
 
 /// [Biometrics] over local_auth. Every failure reads as "not passed".
-class LocalAuthBiometrics implements Biometrics {
+final class LocalAuthBiometrics implements Biometrics {
   final _auth = LocalAuthentication();
 
   @override
-  Future<bool> isAvailable() async {
-    if (kIsWeb) return false;
-    try {
-      return await _auth.canCheckBiometrics && await _auth.isDeviceSupported();
-    } on PlatformException {
-      return false;
-    }
-  }
+  Future<bool> isAvailable() => _check(
+    () async =>
+        await _auth.canCheckBiometrics && await _auth.isDeviceSupported(),
+  );
 
   @override
   Future<bool> authenticate(
     String reason, {
-    bool devicePasscode = false,
-  }) async {
+    bool allowDevicePasscode = false,
+  }) => _check(
+    () => _auth.authenticate(
+      localizedReason: reason,
+      biometricOnly: !allowDevicePasscode,
+    ),
+  );
+
+  /// Runs [check], reading web and every local_auth failure as false.
+  Future<bool> _check(Future<bool> Function() check) async {
     if (kIsWeb) return false;
     try {
-      return await _auth.authenticate(
-        localizedReason: reason,
-        biometricOnly: !devicePasscode,
-      );
+      return await check();
     } on LocalAuthException {
       return false;
     } on PlatformException {

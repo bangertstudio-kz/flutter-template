@@ -7,7 +7,7 @@ App name, version, build number and flavor in one call.
 ## Features 🚀
 
 - **Ready label:** `1.2.0 (42) dev`.
-- **Flavor:** from `--dart-define=FLAVOR`.
+- **Flavor:** from `--dart-define=FLAVOR`; missing or misspelled means prod in release builds, dev otherwise.
 
 ---
 

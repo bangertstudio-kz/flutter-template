@@ -10,8 +10,7 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  firebase_core: ^4.2.1
+  firebase_messaging: ^16.1.1
   kit_push_notification:
     path: ../kit_push_notification
-  kit_firebase_init:
-    path: ../../firebase/kit_firebase_init
-  firebase_messaging: ^16.1.1

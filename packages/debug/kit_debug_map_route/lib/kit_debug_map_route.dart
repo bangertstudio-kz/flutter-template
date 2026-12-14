@@ -7,9 +7,11 @@ export 'package:map_route/map_route.dart';
 
 /// The "Routes" row: every screen of [registry] as a list, grouped list and
 /// graph (map_route); tap one to open it with test arguments.
-class MapRouteDebugTool implements DebugTool {
+final class MapRouteDebugTool implements DebugTool {
+  /// Creates the row for [registry].
   const MapRouteDebugTool(this.registry, {this.title = 'Routes'});
 
+  /// The app's screens.
   final MRouteRegistry registry;
 
   @override

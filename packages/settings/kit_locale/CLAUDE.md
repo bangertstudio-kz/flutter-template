@@ -19,7 +19,7 @@ locale: LocaleController(storage, supportedLocales),
 
 ```dart
 // MaterialApp: locale: c.locale.value (null = system)
-// your own widget: ValueListenableBuilder(valueListenable: c.locale, ...), c.locale.set(const Locale('en')), c.locale.supported
+// your own widget: ValueListenableBuilder(valueListenable: c.locale, ...), c.locale.set(const Locale('en')), c.locale.supportedLocales
 ```
 
 ## Rules

@@ -1,28 +1,30 @@
+/// [AppHttpClient] over dio.
+library;
+
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:kit_http/kit_http.dart';
-import 'package:meta/meta.dart';
 
-/// [AppHttpClient] over Dio — the one place in the app that knows the
-/// package. Dio only sends: the interceptors, logging among them, are the
-/// base class's, and every `DioException` leaves here as an [HttpFailure].
+/// An [AppHttpClient] that sends with dio.
 ///
-/// Everything about the app rather than the package is handed in — where the
-/// backend is, what every request carries, how long to wait — so this file
-/// holds no settings of its own, and the place that builds it is the one
-/// place they are read from.
+/// Every [DioException] leaves as an [HttpFailure].
 final class DioHttpClient extends InterceptedHttpClient {
+  /// Creates a client for [baseUrl] that sends [headers] with every request.
+  ///
+  /// [timeout] limits connecting and each wait for response data; null waits
+  /// forever. [adapter] replaces dio's network layer, for tests.
   DioHttpClient({
     required String baseUrl,
-    Map<String, Object> headers = const {},
-    Duration? sendTimeout,
-    Duration? receiveTimeout,
-    @visibleForTesting HttpClientAdapter? adapter,
+    Map<String, String> headers = const {},
+    Duration? timeout,
+    HttpClientAdapter? adapter,
   }) : _dio = Dio(
          BaseOptions(
            baseUrl: baseUrl,
            headers: headers,
-           sendTimeout: sendTimeout,
-           receiveTimeout: receiveTimeout,
+           connectTimeout: timeout,
+           receiveTimeout: timeout,
          ),
        ) {
     if (adapter != null) _dio.httpClientAdapter = adapter;
@@ -36,7 +38,7 @@ final class DioHttpClient extends InterceptedHttpClient {
     try {
       response = await _dio.request<Object?>(
         request.path,
-        data: await _body(request.data),
+        data: await _body(request),
         queryParameters: request.queryParameters,
         options: Options(
           method: request.method,
@@ -47,18 +49,21 @@ final class DioHttpClient extends InterceptedHttpClient {
             HttpResponseType.plain => ResponseType.plain,
             HttpResponseType.stream => ResponseType.stream,
           },
-          validateStatus: switch (request.acceptStatus) {
-            final accept? => (status) => status != null && accept(status),
-            null => null,
-          },
+          validateStatus: (status) => status != null && request.accepts(status),
         ),
       );
     } on DioException catch (error, stackTrace) {
+      var data = error.response?.data;
+      // A rejected stream: release the connection, never hand out the body.
+      if (data is ResponseBody) {
+        unawaited(data.stream.listen(null).cancel());
+        data = null;
+      }
       throw HttpFailure(
         kind: _kind(error.type),
         request: request,
         statusCode: error.response?.statusCode,
-        data: error.response?.data,
+        data: data,
         cause: error.error,
         stackTrace: stackTrace,
       );
@@ -74,35 +79,43 @@ final class DioHttpClient extends InterceptedHttpClient {
     );
   }
 
-  /// A multipart body made into Dio's form — afresh on every send, since Dio
-  /// will not send the same `FormData` twice and a retry sends it again.
-  static Future<Object?> _body(Object? data) async {
+  /// Converts an [HttpMultipart] to dio's form; other data passes as is.
+  ///
+  /// Built on every send: dio cannot send one `FormData` twice, and a retry
+  /// sends the request again.
+  static Future<Object?> _body(HttpRequest request) async {
+    final data = request.data;
     if (data is! HttpMultipart) return data;
     final form = FormData()..fields.addAll(data.fields);
     for (final file in data.files) {
-      form.files.add(
-        MapEntry(file.field, switch (file) {
-          HttpFile(:final bytes?) => MultipartFile.fromBytes(
-            bytes,
-            filename: file.filename,
-          ),
-          HttpFile(:final path?) => await MultipartFile.fromFile(
-            path,
-            filename: file.filename,
-          ),
-          _ => throw ArgumentError.value(file, 'file', 'no bytes and no path'),
-        }),
-      );
+      form.files.add(MapEntry(file.field, await _file(request, file)));
     }
     return form;
+  }
+
+  static Future<MultipartFile> _file(HttpRequest request, HttpFile file) async {
+    switch (file) {
+      case HttpBytesFile(:final bytes):
+        return MultipartFile.fromBytes(bytes, filename: file.filename);
+      case HttpPathFile(:final path):
+        try {
+          return await MultipartFile.fromFile(path, filename: file.filename);
+          // FileSystemException: dart:io is not importable on web.
+        } on Exception catch (error, stackTrace) {
+          throw HttpFailure(
+            kind: HttpFailureKind.unknown,
+            request: request,
+            cause: error,
+            stackTrace: stackTrace,
+          );
+        }
+    }
   }
 
   static HttpFailureKind _kind(DioExceptionType type) => switch (type) {
     DioExceptionType.connectionTimeout ||
     DioExceptionType.sendTimeout ||
     DioExceptionType.receiveTimeout ||
-    // Dio's own transformer running long. The reader cannot tell it from the
-    // network and would not act differently if they could.
     DioExceptionType.transformTimeout => HttpFailureKind.timeout,
     DioExceptionType.connectionError => HttpFailureKind.connection,
     DioExceptionType.badCertificate => HttpFailureKind.certificate,

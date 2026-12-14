@@ -6,7 +6,7 @@ Firebase Cloud Messaging as the `PushService` of `kit_push_notification`.
 
 ## Features 🚀
 
-- **Permission states mapped**, including "denied for good".
+- **Permission states mapped** to `granted`, `denied` and `notDetermined`.
 - **Web:** pass a `vapidKey`.
 
 ---
@@ -38,7 +38,7 @@ It implements the interface from [`kit_push_notification`](../../push_notificati
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-push: firebase ? FirebasePushService() : const NoopPushService(),
+push: firebase ? const FirebasePushService() : const NoopPushService(),
 ```
 
 ### Step 2: Use it through the interface
@@ -57,6 +57,6 @@ iOS: in Xcode enable the Push Notifications capability and Background Modes → 
 
 1. Delete `packages/push_notification/kit_firebase_push_notification`.
 2. Drop `kit_firebase_push_notification` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. In `apps/app/lib/di/app_container.dart` replace `firebase ? FirebasePushService() : const NoopPushService()` with `const NoopPushService()`.
+3. In `apps/app/lib/di/app_container.dart` replace `firebase ? const FirebasePushService() : const NoopPushService()` with `const NoopPushService()`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

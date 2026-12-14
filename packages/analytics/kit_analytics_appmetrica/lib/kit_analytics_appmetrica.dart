@@ -2,22 +2,22 @@ import 'package:appmetrica_plugin/appmetrica_plugin.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 
 /// [Analytics] over AppMetrica. iOS and Android only.
-class AppMetricaAnalytics extends Analytics {
-  AppMetricaAnalytics({required this.apiKey});
+final class AppMetricaAnalytics implements Analytics {
+  /// Creates the provider for the AppMetrica [apiKey].
+  const AppMetricaAnalytics({required this.apiKey});
 
+  /// The AppMetrica API key.
   final String apiKey;
 
+  /// Activates AppMetrica; activating it again with the same key, as
+  /// `kit_crash_appmetrica` does, is harmless.
   @override
   Future<void> initialize() =>
       AppMetrica.activate(AppMetricaConfig(apiKey, locationTracking: false));
 
   @override
-  Future<void> logEvent(String name, [Map<String, Object?>? params]) =>
-      // With the parameters: a bare `reportEvent` drops them.
-      AppMetrica.reportEventWithMap(name, {
-        for (final MapEntry(:key, :value) in (params ?? {}).entries)
-          key: ?value,
-      });
+  Future<void> logEvent(String name, [Map<String, Object>? params]) =>
+      AppMetrica.reportEventWithMap(name, params);
 
   @override
   Future<void> setUser(AnalyticsUser user) =>

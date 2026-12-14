@@ -23,22 +23,24 @@ class _Registry extends MRouteRegistry {
 }
 
 void main() {
-  testWidgets('the Routes tool opens the route map', (tester) async {
-    final tool = MapRouteDebugTool(_Registry());
-    await tester.pumpWidget(
-      MaterialApp(
-        // map_route is built on package:flutter/material.
-        localizationsDelegates: flutterMaterialLocalizations,
-        home: Builder(
-          builder: (context) => TextButton(
-            onPressed: () => tool.open(context),
-            child: Text(tool.title),
+  group('MapRouteDebugTool', () {
+    testWidgets('opens the route map', (tester) async {
+      final tool = MapRouteDebugTool(_Registry());
+      await tester.pumpWidget(
+        MaterialApp(
+          // map_route is built on package:flutter/material.
+          localizationsDelegates: flutterMaterialLocalizations,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => tool.open(context),
+              child: Text(tool.title),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.tap(find.text('Routes'));
-    await tester.pumpAndSettle();
-    expect(find.byType(MapRouteScreen), findsOneWidget);
+      );
+      await tester.tap(find.text('Routes'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MapRouteScreen), findsOneWidget);
+    });
   });
 }

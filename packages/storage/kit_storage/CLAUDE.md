@@ -13,7 +13,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 
 ```dart
 storage: await SharedPreferencesKeyValueStorage.create(),
-secureStorage: SecureKeyValueStorage(),
+secureStorage: const SecureKeyValueStorage(),
 ```
 
 ## Use
@@ -28,7 +28,8 @@ await c.secureStorage.setString('auth.token', token);  // secrets only here
 ## Rules
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- Reads return `FutureOr`: always `await` them.
+- Every method returns a `Future`: always `await` it.
+- One key, one type: read a key with the getter it was written with (`getBool` on a string key throws in shared_preferences and the mock).
 - Only `String` and `bool`: store numbers as strings, objects as JSON.
 - Prefix keys with your feature/package name (`kit_review.last_ask_ms`).
 - Secrets (tokens) go to `secureStorage`, never to `storage`.

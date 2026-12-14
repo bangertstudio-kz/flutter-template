@@ -1,8 +1,11 @@
+import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kit_auth/kit_auth.dart';
 
-/// Google Sign-In (iOS, Android, macOS, web).
-class GoogleSignInProvider implements SignInProvider {
+/// [SignInProvider] over Google Sign-In (iOS, Android, macOS). Web needs
+/// Google's own rendered button, so [signIn] fails there.
+final class GoogleSignInProvider implements SignInProvider {
+  /// Creates the provider with the OAuth client ids.
   GoogleSignInProvider({this.clientId, this.serverClientId});
 
   /// iOS/macOS OAuth client id; Android takes it from the console + SHA-1.
@@ -13,25 +16,23 @@ class GoogleSignInProvider implements SignInProvider {
 
   Future<void>? _init;
 
-  Future<void> _ready() => _init ??= GoogleSignIn.instance.initialize(
-    clientId: clientId,
-    serverClientId: serverClientId,
-  );
-
   @override
   String get id => 'google';
 
   @override
   Future<SignInResult> signIn() async {
     try {
-      await _ready();
+      await _initialize();
+      if (!GoogleSignIn.instance.supportsAuthenticate()) {
+        return const SignInFailed('not supported on this platform');
+      }
       final account = await GoogleSignIn.instance.authenticate(
         scopeHint: const ['email', 'profile'],
       );
       final token = account.authentication.idToken;
       if (token == null) return const SignInFailed('no id token');
       return SignInSuccess(
-        token,
+        idToken: token,
         email: account.email,
         name: account.displayName,
       );
@@ -39,12 +40,41 @@ class GoogleSignInProvider implements SignInProvider {
       return e.code == GoogleSignInExceptionCode.canceled
           ? const SignInCancelled()
           : SignInFailed(e.description ?? e.code.name);
+    } on PlatformException catch (e) {
+      return SignInFailed(e.message ?? e.code);
+    } on UnimplementedError {
+      return const SignInFailed('not supported on this platform');
     }
   }
 
+  /// Signs out of Google. A failure is ignored: the app forgets its own
+  /// session either way, and the next [signIn] shows the account picker.
   @override
   Future<void> signOut() async {
-    await _ready();
-    await GoogleSignIn.instance.signOut();
+    try {
+      await _initialize();
+      await GoogleSignIn.instance.signOut();
+    } on GoogleSignInException {
+      return;
+    } on PlatformException {
+      return;
+    } on UnimplementedError {
+      return;
+    }
+  }
+
+  /// Initializes the SDK once; a failed attempt is retried on the next call.
+  Future<void> _initialize() => _init ??= _startSdk();
+
+  Future<void> _startSdk() async {
+    try {
+      await GoogleSignIn.instance.initialize(
+        clientId: clientId,
+        serverClientId: serverClientId,
+      );
+    } on Exception {
+      _init = null;
+      rethrow;
+    }
   }
 }

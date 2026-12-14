@@ -39,7 +39,8 @@ It implements the interface from [`kit_http`](../../http/kit_http), so add that 
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-http: HttpHttpClient(baseUrl: env.apiBaseUrl, timeout: const Duration(seconds: 30))..addInterceptor(LoggingInterceptor(log)),
+http: observed(HttpHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),  // observed() adds LoggingInterceptor
+// options: HttpHttpClient(baseUrl: ..., headers: {'x-app': 'demo'}, timeout: const Duration(seconds: 30))
 ```
 
 ### Step 2: Use it through the interface

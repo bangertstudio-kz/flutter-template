@@ -13,3 +13,7 @@ dependencies:
   in_app_purchase: ^3.3.1
   kit_purchases:
     path: ../kit_purchases
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

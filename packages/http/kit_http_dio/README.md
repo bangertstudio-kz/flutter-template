@@ -8,7 +8,7 @@ dio as the `AppHttpClient` of `kit_http`.
 
 - **One line to swap:** with `kit_http_http`.
 - **Errors mapped:** every `DioException` becomes an `HttpFailure`.
-- **Timeouts:** send and receive.
+- **Timeout:** one `timeout` for connecting and for each wait on response data.
 
 ---
 
@@ -39,7 +39,8 @@ It implements the interface from [`kit_http`](../../http/kit_http), so add that 
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-http: DioHttpClient(baseUrl: env.apiBaseUrl, receiveTimeout: const Duration(seconds: 30))..addInterceptor(LoggingInterceptor(log)),
+http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),  // observed() adds LoggingInterceptor
+// options: DioHttpClient(baseUrl: ..., headers: {'x-app': 'demo'}, timeout: const Duration(seconds: 30))
 ```
 
 ### Step 2: Use it through the interface
