@@ -1,0 +1,19 @@
+name: kit_local_notifications
+description: Local notifications - init with time zones, permission, schedule, cancel.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^23.0.4
+  flutter_timezone: ^5.0.1
+  timezone: ^0.11.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

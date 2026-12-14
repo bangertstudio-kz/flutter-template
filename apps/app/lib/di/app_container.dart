@@ -1,5 +1,6 @@
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_biometrics/kit_biometrics.dart';
 import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
@@ -13,6 +14,7 @@ import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_firebase_init/kit_firebase_init.dart';
 import 'package:kit_geo/kit_geo.dart';
 import 'package:kit_http/kit_http.dart';
+import 'package:kit_local_notifications/kit_local_notifications.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_media_picker/kit_media_picker.dart';
 import 'package:kit_push/kit_push.dart';
@@ -43,6 +45,7 @@ class AppContainer extends DependencyContainer {
     required this.biometrics,
     required this.geo,
     required this.mediaPicker,
+    required this.notifications,
   });
 
   final AppLogger logger;
@@ -58,6 +61,7 @@ class AppContainer extends DependencyContainer {
   final Biometrics biometrics;
   final GeoService geo;
   final MediaPicker mediaPicker;
+  final LocalNotifications notifications;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -161,5 +165,6 @@ Future<AppContainer> buildAppContainer(
     biometrics: LocalAuthBiometrics(),
     geo: const GeolocatorGeoService(),
     mediaPicker: ImagePickerMediaPicker(),
+    notifications: LocalNotifications(FlutterLocalNotificationsPlugin()),
   );
 }

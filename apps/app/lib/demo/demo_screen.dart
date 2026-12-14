@@ -6,6 +6,7 @@ import 'review_tile.dart';
 import 'biometrics_tile.dart';
 import 'geo_tile.dart';
 import 'media_tile.dart';
+import 'notifications_tile.dart';
 import 'crash_tile.dart';
 import 'http_tile.dart';
 import 'logger_tile.dart';
@@ -26,6 +27,7 @@ const demoTiles = <Widget>[
   BiometricsTile(),
   GeoTile(),
   MediaTile(),
+  NotificationsTile(),
 ];
 
 class DemoScreen extends StatelessWidget {

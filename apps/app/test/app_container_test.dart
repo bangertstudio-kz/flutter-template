@@ -10,6 +10,7 @@ import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_http/kit_http.dart';
+import 'package:kit_local_notifications/kit_local_notifications.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_share/kit_share.dart';
@@ -51,6 +52,7 @@ void main() {
       expect(c.push, isA<NoopPush>());
       expect(c.http, isA<DioHttpClient>());
       expect(c.review, isA<ReviewService>());
+      expect(c.notifications, isA<LocalNotifications>());
       expect(c.share, isA<SystemShareService>());
     },
   );

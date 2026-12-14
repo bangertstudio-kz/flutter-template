@@ -57,6 +57,9 @@ dependencies:
     path: ../../packages/geo/kit_geo
   kit_media_picker:
     path: ../../packages/media/kit_media_picker
+  kit_local_notifications:
+    path: ../../packages/notifications/kit_local_notifications
+  flutter_local_notifications: ^23.0.4
   kit_state:
     path: ../../packages/state/kit_state
 
