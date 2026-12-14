@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:huawei_push/huawei_push.dart';
-import 'package:kit_push/kit_push.dart';
+import 'package:kit_push_notification/kit_push_notification.dart';
 
 /// [PushService] over Huawei Push Kit, for Huawei phones without Google
 /// services (AppGallery builds). Android only.

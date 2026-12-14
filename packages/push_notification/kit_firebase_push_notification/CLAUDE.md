@@ -1,12 +1,12 @@
-# kit_push_fcm — notes for AI agents
+# kit_firebase_push_notification — notes for AI agents
 
 Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 
 ## Depend
 
 ```yaml
-  kit_push_fcm:
-    path: ../../packages/push/kit_push_fcm  # from apps/app
+  kit_firebase_push_notification:
+    path: ../../packages/push_notification/kit_firebase_push_notification  # from apps/app
 ```
 
 ## Wire (only in `apps/app/lib/di/app_container.dart`)

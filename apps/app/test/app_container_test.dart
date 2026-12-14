@@ -21,8 +21,8 @@ import 'package:kit_theme_mode/kit_theme_mode.dart';
 import 'package:kit_purchases/kit_purchases.dart';
 import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
-import 'package:kit_push/kit_push.dart';
-import 'package:kit_push_hms/kit_push_hms.dart';
+import 'package:kit_push_notification/kit_push_notification.dart';
+import 'package:kit_hms_push_notification/kit_hms_push_notification.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _allKeys = AppEnv(

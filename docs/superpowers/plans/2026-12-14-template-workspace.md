@@ -14,7 +14,7 @@
 
 - Dart SDK `^3.14.2` in every pubspec; every member has `resolution: workspace`; inter-package deps use `path:`.
 - **Package names are prefixed `kit_`** (plan decision: unprefixed `http`, `logger`, `share`, `storage` clash with real pub packages that adapters pull transitively). Folder name = package name, e.g. `packages/analytics/kit_analytics_amplitude`.
-- Interface packages (`kit_analytics`, `kit_crash`, `kit_push`, `kit_purchases`, `kit_auth`, `kit_llm`) are pure Dart (`meta` allowed, no `flutter`), tested with `package:test`.
+- Interface packages (`kit_analytics`, `kit_crash`, `kit_push_notification`, `kit_purchases`, `kit_auth`, `kit_llm`) are pure Dart (`meta` allowed, no `flutter`), tested with `package:test`.
 - Adapters take keys via constructor; nothing hardcoded. Mobile-only SDKs (AppMetrica, Apphud, Facebook, local_auth, llamadart) are not constructed off iOS/Android; the container uses the Noop instead.
 - An empty key → the container skips that adapter and logs `logger.warning('<Adapter> skipped: empty key')`.
 - No cross-concern imports except: any → `kit_logger`; `kit_state` → `kit_analytics`, `kit_crash`; `kit_theme_mode`/`kit_locale` → `kit_storage`; `kit_http` → `kit_logger`; firebase adapters → `kit_firebase_init`. `kit_auth*` depends only on its SDKs.
@@ -145,8 +145,8 @@ Packages (each: pubspec, README, one class, no tests — thin SDK wrappers):
 Packages:
 - `kit_firebase_init` → `Future<bool> initFirebase(FirebaseEnv env)`; `class FirebaseEnv({apiKey, appId, messagingSenderId, projectId, iosBundleId})`; returns `false` without calling Firebase when any required field is empty. No google-services Gradle plugin, no plist.
 - `kit_analytics_firebase` → `FirebaseAnalyticsAdapter()`; `kit_crash_firebase` → `FirebaseCrash()` (attractor_core).
-- `kit_push` (pure Dart) → `abstract class PushService { Future<bool> requestPermission(); Future<String?> token(); Stream<PushMessage> get onMessage; }`, `class PushMessage(String? title, String? body, Map<String,Object?> data)`, `NoopPush`.
-- `kit_push_fcm` → `FcmPush()` (attractor_core `dependencies/notification/`).
+- `kit_push_notification` (pure Dart) → `abstract class PushService { Future<bool> requestPermission(); Future<String?> token(); Stream<PushMessage> get onMessage; }`, `class PushMessage(String? title, String? body, Map<String,Object?> data)`, `NoopPush`.
+- `kit_firebase_push_notification` → `FcmPush()` (attractor_core `dependencies/notification/`).
 
 - [ ] **Step 1: Failing test** in `kit_firebase_init`: `initFirebase with empty FirebaseEnv returns false` (flutter_test, no platform channel touched).
 - [ ] **Step 2–3:** FAIL → implement → PASS. Container: firebase adapters + FcmPush only if `await optional('firebase', …)` returned true; else Noop. Add `AppEnv` firebase keys. Push tile in demo.

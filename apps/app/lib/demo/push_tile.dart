@@ -9,7 +9,7 @@ class PushTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DemoTile(
-    title: 'kit_push',
+    title: 'kit_push_notification',
     subtitle: 'Asks for permission, logs the token',
     action: 'Ask',
     onPressed: (context) async {

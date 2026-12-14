@@ -1,6 +1,6 @@
-# kit_push_hms
+# kit_hms_push_notification
 
-Huawei Push Kit as the `PushService` of `kit_push`: push notifications on Huawei phones that have no Google services (AppGallery builds).
+Huawei Push Kit as the `PushService` of `kit_push_notification`: push notifications on Huawei phones that have no Google services (AppGallery builds).
 
 ---
 
@@ -19,8 +19,8 @@ Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path
 
 ```yaml
 dependencies:
-  kit_push_hms:
-    path: ../../packages/push/kit_push_hms
+  kit_hms_push_notification:
+    path: ../../packages/push_notification/kit_hms_push_notification
 ```
 
 Install:
@@ -29,7 +29,7 @@ Install:
 make get
 ```
 
-It implements the interface from [`kit_push`](../kit_push), so add that one too if the app does not have it yet.
+It implements the interface from [`kit_push_notification`](../kit_push_notification), so add that one too if the app does not have it yet.
 
 ---
 
@@ -57,7 +57,7 @@ push: wire<PushService?>(
 
 ### Step 3: Use it through the interface
 
-Call it as `c.push` through the interface: see the usage in [`kit_push`](../kit_push). Send `c.push.provider` to the backend with the token.
+Call it as `c.push` through the interface: see the usage in [`kit_push_notification`](../kit_push_notification). Send `c.push.provider` to the backend with the token.
 
 ---
 
@@ -76,6 +76,6 @@ Push Kit has no permission prompt: on Android 13+ ask `POST_NOTIFICATIONS` throu
 ## Removing
 
 1. In `apps/app/lib/di/app_container.dart` replace the `push:` lines with `firebase ? FcmPush() : const NoopPush()`, and remove `hmsPush` from `AppEnv` and `HMS_PUSH` from `env/example.json`.
-2. Delete `packages/push/kit_push_hms`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+2. Delete `packages/push_notification/kit_hms_push_notification`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

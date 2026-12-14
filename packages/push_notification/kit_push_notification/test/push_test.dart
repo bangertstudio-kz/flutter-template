@@ -1,4 +1,4 @@
-import 'package:kit_push/kit_push.dart';
+import 'package:kit_push_notification/kit_push_notification.dart';
 import 'package:test/test.dart';
 
 void main() {

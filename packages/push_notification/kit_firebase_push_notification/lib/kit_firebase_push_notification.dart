@@ -1,6 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:kit_push/kit_push.dart';
+import 'package:kit_push_notification/kit_push_notification.dart';
 
 /// [PushService] over Firebase Cloud Messaging. Construct only after
 /// `initFirebase` returned true.

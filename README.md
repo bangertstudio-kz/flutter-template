@@ -196,8 +196,8 @@ go only together with their providers.
 | [`kit_purchases`](packages/purchases/kit_purchases) | In-app purchase interface with a Noop implementation. Providers live in kit_purchases_* packages. | — |
 | [`kit_purchases_apphud`](packages/purchases/kit_purchases_apphud) | Apphud adapter for kit_purchases. | apphud |
 | [`kit_purchases_store`](packages/purchases/kit_purchases_store) | App Store / Google Play adapter for kit_purchases over in_app_purchase. | in_app_purchase |
-| [`kit_push`](packages/push/kit_push) | Push notification interface with a Noop implementation. Providers live in kit_push_* packages. | — |
-| [`kit_push_fcm`](packages/push/kit_push_fcm) | Firebase Cloud Messaging adapter for kit_push. | firebase_messaging |
+| [`kit_push_notification`](packages/push_notification/kit_push_notification) | Push notification interface with a Noop implementation. Providers live in kit_push_* packages. | — |
+| [`kit_firebase_push_notification`](packages/push_notification/kit_firebase_push_notification) | Firebase Cloud Messaging adapter for kit_push_notification. | firebase_messaging |
 | [`kit_review`](packages/review/kit_review) | Asks for a store review at most once per cooldown; StoreReview interface. | — |
 | [`kit_review_in_app_review`](packages/review/kit_review_in_app_review) | StoreReview over in_app_review. | in_app_review |
 | [`kit_locale`](packages/settings/kit_locale) | Persisted app language controller (system by default) and settings row. | material_ui |

@@ -85,12 +85,12 @@ dependencies:
     path: ../../packages/purchases/kit_purchases_apphud
   kit_purchases_store:
     path: ../../packages/purchases/kit_purchases_store
-  kit_push:
-    path: ../../packages/push/kit_push
-  kit_push_hms:
-    path: ../../packages/push/kit_push_hms
-  kit_push_fcm:
-    path: ../../packages/push/kit_push_fcm
+  kit_push_notification:
+    path: ../../packages/push_notification/kit_push_notification
+  kit_hms_push_notification:
+    path: ../../packages/push_notification/kit_hms_push_notification
+  kit_firebase_push_notification:
+    path: ../../packages/push_notification/kit_firebase_push_notification
   kit_review:
     path: ../../packages/review/kit_review
   kit_review_in_app_review:

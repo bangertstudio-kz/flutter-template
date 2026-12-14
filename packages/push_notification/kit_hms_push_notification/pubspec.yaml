@@ -1,0 +1,19 @@
+name: kit_hms_push_notification
+description: Huawei Push Kit (HMS) adapter for kit_push_notification - for Huawei phones without Google services.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  huawei_push: ^6.15.0+300
+  kit_push_notification:
+    path: ../kit_push_notification
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

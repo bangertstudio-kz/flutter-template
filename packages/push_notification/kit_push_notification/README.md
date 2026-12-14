@@ -1,4 +1,4 @@
-# kit_push
+# kit_push_notification
 
 Push notifications behind one interface: permission, token, taps.
 
@@ -8,7 +8,7 @@ Push notifications behind one interface: permission, token, taps.
 
 - **Token and refresh stream:** send them to your backend.
 - **Taps:** a stream of taps plus the notification that launched the app.
-- **Providers:** `kit_push_fcm` (Firebase), `kit_push_hms` (Huawei); `provider` tags each token for the backend.
+- **Providers:** `kit_firebase_push_notification` (Firebase), `kit_hms_push_notification` (Huawei); `provider` tags each token for the backend.
 - **`NoopPush`:** when push is not configured.
 
 ---
@@ -19,8 +19,8 @@ Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path
 
 ```yaml
 dependencies:
-  kit_push:
-    path: ../../packages/push/kit_push
+  kit_push_notification:
+    path: ../../packages/push_notification/kit_push_notification
 ```
 
 Install:
@@ -58,8 +58,8 @@ final launch = await c.push.initialNotification();  // app opened from a push
 
 ## Removing
 
-1. Delete `packages/push/kit_push`.
-2. Drop `kit_push` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove `kit_push_fcm` first, then the `push` field in `apps/app/lib/di/app_container.dart`, and delete `apps/app/lib/demo/push_tile.dart` and its line in `demo_screen.dart`.
+1. Delete `packages/push_notification/kit_push_notification`.
+2. Drop `kit_push_notification` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove `kit_firebase_push_notification` first, then the `push` field in `apps/app/lib/di/app_container.dart`, and delete `apps/app/lib/demo/push_tile.dart` and its line in `demo_screen.dart`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

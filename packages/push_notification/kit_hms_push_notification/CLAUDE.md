@@ -1,12 +1,12 @@
-# kit_push_hms — notes for AI agents
+# kit_hms_push_notification — notes for AI agents
 
 Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 
 ## Depend
 
 ```yaml
-  kit_push_hms:
-    path: ../../packages/push/kit_push_hms  # from apps/app
+  kit_hms_push_notification:
+    path: ../../packages/push_notification/kit_hms_push_notification  # from apps/app
 ```
 
 ## Wire (only in `apps/app/lib/di/app_container.dart`)

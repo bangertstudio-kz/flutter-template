@@ -1,6 +1,6 @@
-# kit_push_fcm
+# kit_firebase_push_notification
 
-Firebase Cloud Messaging as the `PushService` of `kit_push`.
+Firebase Cloud Messaging as the `PushService` of `kit_push_notification`.
 
 ---
 
@@ -17,8 +17,8 @@ Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path
 
 ```yaml
 dependencies:
-  kit_push_fcm:
-    path: ../../packages/push/kit_push_fcm
+  kit_firebase_push_notification:
+    path: ../../packages/push_notification/kit_firebase_push_notification
 ```
 
 Install:
@@ -27,7 +27,7 @@ Install:
 make get
 ```
 
-It implements the interface from [`kit_push`](../../push/kit_push), so add that one too if the app does not have it yet.
+It implements the interface from [`kit_push_notification`](../../push_notification/kit_push_notification), so add that one too if the app does not have it yet.
 
 ---
 
@@ -43,7 +43,7 @@ push: firebase ? FcmPush() : const NoopPush(),
 
 ### Step 2: Use it through the interface
 
-Call it as `c.<field>` through the interface: see the usage in [`kit_push`](../../push/kit_push). Nothing outside the container names this package.
+Call it as `c.<field>` through the interface: see the usage in [`kit_push_notification`](../../push_notification/kit_push_notification). Nothing outside the container names this package.
 
 ---
 
@@ -55,8 +55,8 @@ iOS: in Xcode enable the Push Notifications capability and Background Modes → 
 
 ## Removing
 
-1. Delete `packages/push/kit_push_fcm`.
-2. Drop `kit_push_fcm` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+1. Delete `packages/push_notification/kit_firebase_push_notification`.
+2. Drop `kit_firebase_push_notification` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 3. In `apps/app/lib/di/app_container.dart` replace `firebase ? FcmPush() : const NoopPush()` with `const NoopPush()`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

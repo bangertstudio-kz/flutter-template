@@ -1,4 +1,4 @@
-name: kit_push
+name: kit_push_notification
 description: Push notification interface with a Noop implementation. Providers live in kit_push_* packages.
 publish_to: none
 

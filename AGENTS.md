@@ -7,7 +7,9 @@ next to a `README.md` for people. Read the package's `CLAUDE.md` before using or
 ## Architecture rules
 
 - One concern = a pure-Dart **interface package** `kit_<concern>` + one **provider package** per
-  library `kit_<concern>_<provider>` (`kit_http` + `kit_http_dio` + `kit_http_http`).
+  library `kit_<concern>_<provider>` (`kit_http` + `kit_http_dio` + `kit_http_http`). Exception, by
+  the owner's choice: push is `kit_push_notification` + `kit_firebase_push_notification` +
+  `kit_hms_push_notification`.
 - Features and other packages depend on interfaces only. Never import a provider SDK (dio, talker,
   shared_preferences, firebase...) outside its provider package.
 - Providers are chosen in exactly one place: `buildAppContainer` in
