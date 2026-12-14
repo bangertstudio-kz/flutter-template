@@ -4,14 +4,20 @@ import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
 import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
 import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
+import 'package:kit_analytics_firebase/kit_analytics_firebase.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
+import 'package:kit_crash_firebase/kit_crash_firebase.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
+import 'package:kit_firebase_init/kit_firebase_init.dart';
 import 'package:kit_logger/kit_logger.dart';
+import 'package:kit_push/kit_push.dart';
+import 'package:kit_push_fcm/kit_push_fcm.dart';
 import 'package:kit_storage/kit_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker/talker.dart';
 
+import '../bootstrap.dart';
 import '../env/app_env.dart';
 
 /// Every service the app uses. One field per kit_ package.
@@ -22,6 +28,7 @@ class AppContainer extends DependencyContainer {
     required this.crash,
     required this.storage,
     required this.secureStorage,
+    required this.push,
   });
 
   final AppLogger logger;
@@ -29,6 +36,7 @@ class AppContainer extends DependencyContainer {
   final BaseCrash crash;
   final KeyValueStorage storage;
   final KeyValueStorage secureStorage;
+  final PushService push;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -64,6 +72,23 @@ Future<AppContainer> buildAppContainer(
     return make();
   }
 
+  // Firebase: only on phones, and only with a complete env for this platform.
+  final firebaseEnv = defaultTargetPlatform == TargetPlatform.iOS
+      ? env.firebaseIos
+      : env.firebaseAndroid;
+  final firebase =
+      isMobile &&
+      firebaseEnv.isComplete &&
+      await optional(
+            'firebase',
+            () => initFirebase(firebaseEnv),
+            logger: log,
+          ) ==
+          true;
+  if (!firebase) {
+    log.warning('Firebase adapters skipped: Firebase not initialized');
+  }
+
   final analytics = MultiAnalytics([
     LoggerAnalytics(log),
     ?wire(
@@ -83,6 +108,7 @@ Future<AppContainer> buildAppContainer(
       FacebookAnalytics.new,
       mobileOnly: true,
     ),
+    if (firebase) FirebaseAnalyticsAdapter(),
   ], logger: log);
 
   final crash = MultiCrash([
@@ -94,6 +120,7 @@ Future<AppContainer> buildAppContainer(
       mobileOnly: true,
     ),
     ?wire('SentryCrash', env.sentryDsn, () => SentryCrash(dsn: env.sentryDsn)),
+    if (firebase) FirebaseCrash(),
   ], logger: log);
 
   return AppContainer(
@@ -102,5 +129,6 @@ Future<AppContainer> buildAppContainer(
     crash: crash,
     storage: SharedKeyValueStorage(await SharedPreferences.getInstance()),
     secureStorage: SecureKeyValueStorage(),
+    push: firebase ? FcmPush() : const NoopPush(),
   );
 }

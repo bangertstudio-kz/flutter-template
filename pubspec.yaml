@@ -5,6 +5,11 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/push/kit_push_fcm
+  - packages/push/kit_push
+  - packages/crash/kit_crash_firebase
+  - packages/analytics/kit_analytics_firebase
+  - packages/firebase/kit_firebase_init
   - packages/crash/kit_crash_sentry
   - packages/crash/kit_crash_appmetrica
   - packages/analytics/kit_analytics_facebook

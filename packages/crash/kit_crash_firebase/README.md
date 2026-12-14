@@ -1,0 +1,10 @@
+# kit_crash_firebase
+
+`FirebaseCrash()` for `kit_crash`. Wired only when `initFirebase` returned true.
+
+Native setup: none for reporting; for symbolicated native crashes add the Crashlytics Gradle plugin / Xcode run script in your app.
+
+Remove:
+1. Delete `packages/crash/kit_crash_firebase`.
+2. Drop `kit_crash_firebase` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove its `if (firebase) FirebaseCrash()` line in `apps/app/lib/di/app_container.dart`.

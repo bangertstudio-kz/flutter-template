@@ -1,0 +1,17 @@
+name: kit_firebase_init
+description: Firebase.initializeApp from dart-define options; skipped when they are empty.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^4.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

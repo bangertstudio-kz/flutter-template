@@ -15,14 +15,17 @@ class AppMetricaCrash extends BaseCrash {
       AppMetrica.activate(AppMetricaConfig(apiKey, locationTracking: false));
 
   @override
-  void record(Object error, StackTrace? stack, [Map<String, Object?>? params]) =>
-      AppMetrica.reportError(
-        message: error.toString(),
-        errorDescription: AppMetricaErrorDescription.fromObjectAndStackTrace(
-          error,
-          stack ?? StackTrace.current,
-        ),
-      );
+  void record(
+    Object error,
+    StackTrace? stack, [
+    Map<String, Object?>? params,
+  ]) => AppMetrica.reportError(
+    message: error.toString(),
+    errorDescription: AppMetricaErrorDescription.fromObjectAndStackTrace(
+      error,
+      stack ?? StackTrace.current,
+    ),
+  );
 
   @override
   void setUser(CrashUser user) => AppMetrica.setUserProfileID(user.userId);

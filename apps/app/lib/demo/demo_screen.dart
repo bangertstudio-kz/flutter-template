@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'analytics_tile.dart';
 import 'crash_tile.dart';
 import 'logger_tile.dart';
+import 'push_tile.dart';
 import 'state_tile.dart';
 
 /// One tile per kit_ package. Removing a package: delete its tile file and
@@ -12,6 +13,7 @@ const demoTiles = <Widget>[
   AnalyticsTile(),
   CrashTile(),
   StateTile(),
+  PushTile(),
 ];
 
 class DemoScreen extends StatelessWidget {

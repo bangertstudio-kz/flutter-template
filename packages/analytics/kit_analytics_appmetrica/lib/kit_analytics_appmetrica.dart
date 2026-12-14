@@ -20,7 +20,8 @@ class AppMetricaAnalytics extends BaseAnalytics {
       });
 
   @override
-  Future<void> setUser(AnalyticsUser user) => AppMetrica.setUserProfileID(user.userId);
+  Future<void> setUser(AnalyticsUser user) =>
+      AppMetrica.setUserProfileID(user.userId);
 
   @override
   Future<void> logout() => AppMetrica.setUserProfileID(null);

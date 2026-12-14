@@ -1,0 +1,17 @@
+name: kit_analytics_firebase
+description: Firebase Analytics adapter for kit_analytics.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_analytics:
+    path: ../kit_analytics
+  kit_firebase_init:
+    path: ../../firebase/kit_firebase_init
+  firebase_analytics: ^12.0.4

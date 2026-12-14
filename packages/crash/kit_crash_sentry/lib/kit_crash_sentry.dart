@@ -16,14 +16,17 @@ class SentryCrash extends BaseCrash {
   );
 
   @override
-  void record(Object error, StackTrace? stack, [Map<String, Object?>? params]) =>
-      Sentry.captureException(
-        error,
-        stackTrace: stack,
-        withScope: params == null
-            ? null
-            : (scope) => scope.setContexts('params', params),
-      );
+  void record(
+    Object error,
+    StackTrace? stack, [
+    Map<String, Object?>? params,
+  ]) => Sentry.captureException(
+    error,
+    stackTrace: stack,
+    withScope: params == null
+        ? null
+        : (scope) => scope.setContexts('params', params),
+  );
 
   @override
   void setUser(CrashUser user) => Sentry.configureScope(

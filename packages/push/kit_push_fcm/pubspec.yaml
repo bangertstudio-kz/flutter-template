@@ -1,0 +1,17 @@
+name: kit_push_fcm
+description: Firebase Cloud Messaging adapter for kit_push.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_push:
+    path: ../kit_push
+  kit_firebase_init:
+    path: ../../firebase/kit_firebase_init
+  firebase_messaging: ^16.1.1

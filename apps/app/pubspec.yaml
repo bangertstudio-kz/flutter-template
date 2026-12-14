@@ -33,6 +33,16 @@ dependencies:
     path: ../../packages/crash/kit_crash_appmetrica
   kit_crash_sentry:
     path: ../../packages/crash/kit_crash_sentry
+  kit_firebase_init:
+    path: ../../packages/firebase/kit_firebase_init
+  kit_analytics_firebase:
+    path: ../../packages/analytics/kit_analytics_firebase
+  kit_crash_firebase:
+    path: ../../packages/crash/kit_crash_firebase
+  kit_push:
+    path: ../../packages/push/kit_push
+  kit_push_fcm:
+    path: ../../packages/push/kit_push_fcm
   kit_state:
     path: ../../packages/state/kit_state
 

@@ -10,6 +10,7 @@ import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_logger/kit_logger.dart';
+import 'package:kit_push/kit_push.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _allKeys = AppEnv(
@@ -44,6 +45,7 @@ void main() {
       );
       expect(logger.entries.where((e) => e.level == 'warning'), isNotEmpty);
       expect(logger.entries.where((e) => e.level == 'error'), isEmpty);
+      expect(c.push, isA<NoopPush>());
     },
   );
 
