@@ -1,32 +1,57 @@
 # kit_crash_appmetrica
 
-`AppMetricaCrash(apiKey:)` for `kit_crash`. Activates AppMetrica itself, so it works with or without `kit_analytics_appmetrica`. iOS/Android only.
+AppMetrica crash reporting for `kit_crash`.
 
-Native setup: none.
+---
 
-Remove:
-1. Delete `packages/crash/kit_crash_appmetrica`.
-2. Drop `kit_crash_appmetrica` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove its line in `buildAppContainer` (`apps/app/lib/di/app_container.dart`), and `appmetricaKey` (if no longer used by analytics) from `AppEnv` and `env/example.json`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Drop-in reporter:** one line in the `MultiCrash` list.
+- **Activates AppMetrica itself.**
+- **Mobile only.**
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_crash_appmetrica:
     path: ../../packages/crash/kit_crash_appmetrica
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_crash`](../../crash/kit_crash), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 ?wire('AppMetricaCrash', env.appmetricaKey, () => AppMetricaCrash(apiKey: env.appmetricaKey), mobileOnly: true),
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Key: `APPMETRICA_KEY`; activates AppMetrica itself. Mobile-only.
-- Never call it directly: use `c.crash`.
+Call it as `c.<field>` through the interface: see the usage in [`kit_crash`](../../crash/kit_crash). Nothing outside the container names this package.
+
+---
+
+## Removing
+
+1. Delete `packages/crash/kit_crash_appmetrica`.
+2. Drop `kit_crash_appmetrica` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove its line in `buildAppContainer` (`apps/app/lib/di/app_container.dart`), and `appmetricaKey` (if no longer used by analytics) from `AppEnv` and `env/example.json`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

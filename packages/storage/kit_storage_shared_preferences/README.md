@@ -1,31 +1,56 @@
 # kit_storage_shared_preferences
 
-`SharedKeyValueStorage.create()` — `KeyValueStorage` over shared_preferences (plain, unencrypted).
+shared_preferences as a `KeyValueStorage`.
 
-Native setup: none.
+---
 
-Swap or remove:
-1. Replace (or delete) the `SharedKeyValueStorage.create` line in `apps/app/lib/di/app_container.dart`.
-2. Delete `packages/storage/kit_storage_shared_preferences`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **One-line setup:** `await SharedKeyValueStorage.create()`.
+- **Fast synchronous reads.**
+- **Not encrypted:** never store secrets here.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_storage_shared_preferences:
     path: ../../packages/storage/kit_storage_shared_preferences
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_storage`](../../storage/kit_storage), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 storage: await SharedKeyValueStorage.create(),
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Plain, unencrypted: never tokens or passwords.
-- Tests: `SharedPreferences.setMockInitialValues({...})` (keys get the `flutter.` prefix), or `MockKeyValueStorage`.
+Call it as `c.<field>` through the interface: see the usage in [`kit_storage`](../../storage/kit_storage). Nothing outside the container names this package.
+
+---
+
+## Removing
+
+1. Replace (or delete) the `SharedKeyValueStorage.create` line in `apps/app/lib/di/app_container.dart`.
+2. Delete `packages/storage/kit_storage_shared_preferences`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

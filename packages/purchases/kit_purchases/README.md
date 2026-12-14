@@ -1,38 +1,46 @@
 # kit_purchases
 
-`PurchasesService`: `products(ids)` → `Product` (id, title, description, localized price),
-`buy(id)` → `PurchaseSuccess | PurchaseCancelled | PurchaseFailed`, `restore()`, `hasPremium()`;
-plus `NoopPurchases`. Providers: `kit_purchases_store` (StoreKit / Play directly) and
-`kit_purchases_apphud` (server-validated). The container picks Apphud when `APPHUD_KEY` is set,
-the store otherwise, Noop off-mobile.
+In-app purchases and subscriptions behind one interface.
 
-Native setup: none here (see the providers).
+---
 
-Remove (only with both providers):
-1. Delete `packages/purchases/`.
-2. Drop the three packages from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `purchases` field and its `optional('purchases', …)` in `main.dart`, and `APPHUD_KEY` /
-   `PRODUCT_IDS` from `AppEnv` and `env/example.json`.
-4. Delete `apps/app/lib/demo/purchases_tile.dart` and its line in `demo_screen.dart`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Clear results:** success, cancelled or failed, as a sealed type.
+- **Restore and premium check** in one call each.
+- **`NoopPurchases`:** for platforms without a store.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_purchases:
     path: ../../packages/purchases/kit_purchases
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 purchases: wire('ApphudPurchases', env.apphudKey, () => ApphudPurchases(apiKey: env.apphudKey), mobileOnly: true) ?? (isMobile ? StorePurchases() : const NoopPurchases()),
 ```
 
-Use:
+### Step 2: Use it
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -46,8 +54,20 @@ final premium = await c.purchases.hasPremium();
 await c.purchases.restore();  // a 'Restore purchases' button (App Store requires it)
 ```
 
-Rules:
+---
 
-- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `initialize()` runs at startup in `initServices` (stores need the listener from launch).
-- Product ids come from `PRODUCT_IDS` (`AppEnv.productIdSet`).
+## Platform setup
+
+none here (see the providers).
+
+---
+
+## Removing
+
+1. Delete `packages/purchases/`.
+2. Drop the three packages from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `purchases` field and its `optional('purchases', …)` in `main.dart`, and `APPHUD_KEY` /
+   `PRODUCT_IDS` from `AppEnv` and `env/example.json`.
+4. Delete `apps/app/lib/demo/purchases_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

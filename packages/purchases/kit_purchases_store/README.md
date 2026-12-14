@@ -1,35 +1,62 @@
 # kit_purchases_store
 
-`StorePurchases({consumableIds})` for `kit_purchases`, straight on StoreKit / Google Play via
-in_app_purchase. No server: `hasPremium()` only knows this session's purchases and restores, and
-receipts are not validated. Fine for one-off unlocks; use `kit_purchases_apphud` or your backend for
-subscriptions.
+App Store / Google Play (in_app_purchase) as the `PurchasesService` of `kit_purchases`.
 
-Native setup: products in App Store Connect / Play Console; iOS In-App Purchase capability.
+---
 
-Remove:
-1. Delete `packages/purchases/kit_purchases_store`.
-2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. In `apps/app/lib/di/app_container.dart` replace `StorePurchases()` with `const NoopPurchases()`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **No backend needed to start.**
+- **Consumables:** list them in `consumableIds`; everything else is non-consumable or a subscription.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_purchases_store:
     path: ../../packages/purchases/kit_purchases_store
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_purchases`](../../purchases/kit_purchases), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 StorePurchases(consumableIds: {"coins_100"})
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Everything not in `consumableIds` is bought as non-consumable / subscription.
-- Validate receipts on your backend for anything valuable.
+Call it as `c.<field>` through the interface: see the usage in [`kit_purchases`](../../purchases/kit_purchases). Nothing outside the container names this package.
+
+---
+
+## Platform setup
+
+products in App Store Connect / Play Console; iOS In-App Purchase capability.
+
+---
+
+## Removing
+
+1. Delete `packages/purchases/kit_purchases_store`.
+2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. In `apps/app/lib/di/app_container.dart` replace `StorePurchases()` with `const NoopPurchases()`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

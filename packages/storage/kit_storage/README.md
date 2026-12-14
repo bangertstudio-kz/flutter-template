@@ -1,38 +1,47 @@
 # kit_storage
 
-`KeyValueStorage` (string / bool by key) and `MockKeyValueStorage`.
+Key-value storage behind one interface: strings and booleans by key.
 
-Pure interface, no SDK. Providers: `kit_storage_shared_preferences`, `kit_storage_secure` — the app picks one in
-`apps/app/lib/di/app_container.dart`; swap it there, nothing else changes. Another provider is one
-more `kit_storage_<name>` package implementing the interface.
+---
 
-Used by `kit_review`, `kit_theme_mode`, `kit_locale`.
+## Features 🚀
 
-Remove (only together with its providers):
-1. Delete `packages/storage/kit_storage` and its provider packages.
-2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `storage` / `secureStorage` field in `apps/app/lib/di/app_container.dart` and its demo tile in
-   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
+- **Plain or secure:** the same interface for shared preferences and the keychain.
+- **No SDK inside:** pure Dart. Providers live in `kit_storage_<provider>`.
+- **Mock included:** `MockKeyValueStorage` for tests.
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+---
 
-## Connect (for AI agents)
+## Installation
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_storage:
     path: ../../packages/storage/kit_storage
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 storage: await SharedKeyValueStorage.create(),
 secureStorage: SecureKeyValueStorage(),
 ```
 
-Use:
+### Step 2: Use it
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -41,11 +50,15 @@ final done = await c.storage.getString('onboarding.done');
 await c.secureStorage.setString('auth.token', token);  // secrets only here
 ```
 
-Rules:
+---
 
-- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- Reads return `FutureOr`: always `await` them.
-- Only `String` and `bool`: store numbers as strings, objects as JSON.
-- Prefix keys with your feature/package name (`kit_review.last_ask_ms`).
-- Secrets (tokens) go to `secureStorage`, never to `storage`.
-- Tests: `MockKeyValueStorage()`.
+## Removing
+
+`kit_review`, `kit_theme_mode` and `kit_locale` use it: remove them first, or give them another storage.
+
+1. Delete `packages/storage/kit_storage` and its provider packages.
+2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `storage` / `secureStorage` field in `apps/app/lib/di/app_container.dart` and its demo tile in
+   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

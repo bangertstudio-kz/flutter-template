@@ -1,35 +1,45 @@
 # kit_llm
 
-`LlmEngine`: `generate(prompt, system:)` → `Stream<String>` of text chunks, `dispose()`.
-Engines: `kit_llm_remote` (any OpenAI-compatible API) and `kit_llm_local` (on-device llama.cpp).
+Text generation behind one interface: a stream of text chunks, local or remote.
 
-Native setup: none here.
+---
 
-Remove (only with both engines):
-1. Delete `packages/llm/`.
-2. Drop the three packages from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `llm` / `localLlm` fields in `apps/app/lib/di/app_container.dart` and the `LLM_*` keys
-   in `AppEnv` / `env/example.json`.
-4. Delete `apps/app/lib/demo/llm_tile.dart` and its line in `demo_screen.dart`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Streaming:** show the answer as it is written.
+- **Any engine:** remote API or an on-device model.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_llm:
     path: ../../packages/llm/kit_llm
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 llm: RemoteLlm(...)  // LlmEngine?, null when no key
 ```
 
-Use:
+### Step 2: Use it
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -42,8 +52,14 @@ if (llm != null) {
 }
 ```
 
-Rules:
+---
 
-- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `c.llm` / `c.localLlm` may be null: hide the feature then.
-- Cancel the stream subscription when the screen closes.
+## Removing
+
+1. Delete `packages/llm/`.
+2. Drop the three packages from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `llm` / `localLlm` fields in `apps/app/lib/di/app_container.dart` and the `LLM_*` keys
+   in `AppEnv` / `env/example.json`.
+4. Delete `apps/app/lib/demo/llm_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

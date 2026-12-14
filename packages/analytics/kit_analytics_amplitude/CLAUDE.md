@@ -1,0 +1,21 @@
+# kit_analytics_amplitude — notes for AI agents
+
+Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
+
+## Depend
+
+```yaml
+  kit_analytics_amplitude:
+    path: ../../packages/analytics/kit_analytics_amplitude  # from apps/app
+```
+
+## Wire (only in `apps/app/lib/di/app_container.dart`)
+
+```dart
+?wire('AmplitudeAnalytics', env.amplitudeKey, () => AmplitudeAnalytics(apiKey: env.amplitudeKey)),  // inside MultiAnalytics([...])
+```
+
+## Rules
+
+- Key: `AMPLITUDE_KEY` (`AppEnv.amplitudeKey`, `env/*.json`). Empty key = skipped with a warning.
+- Never call it directly: use `c.analytics` (`BaseAnalytics`).

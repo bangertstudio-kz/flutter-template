@@ -1,32 +1,46 @@
 # kit_push
 
-`PushService` interface (permission, token, taps, launch payload) and `NoopPush`. Provider: `kit_push_fcm`.
+Push notifications behind one interface: permission, token, taps.
 
-Native setup: none.
+---
 
-Remove:
-1. Delete `packages/push/kit_push`.
-2. Drop `kit_push` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove `kit_push_fcm` first, then the `push` field in `apps/app/lib/di/app_container.dart`, and delete `apps/app/lib/demo/push_tile.dart` and its line in `demo_screen.dart`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Token and refresh stream:** send them to your backend.
+- **Taps:** a stream of taps plus the notification that launched the app.
+- **`NoopPush`:** when push is not configured.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_push:
     path: ../../packages/push/kit_push
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 push: firebase ? FcmPush() : const NoopPush(),
 ```
 
-Use:
+### Step 2: Use it
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -39,7 +53,12 @@ c.push.onNotificationTap.listen((data) => openFrom(data));
 final launch = await c.push.initialNotification();  // app opened from a push
 ```
 
-Rules:
+---
 
-- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `NoopPush` when Firebase is not configured: code must handle a null token.
+## Removing
+
+1. Delete `packages/push/kit_push`.
+2. Drop `kit_push` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove `kit_push_fcm` first, then the `push` field in `apps/app/lib/di/app_container.dart`, and delete `apps/app/lib/demo/push_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

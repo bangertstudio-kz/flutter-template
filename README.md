@@ -14,8 +14,7 @@ packages/<concern>/<package>/   kit_* packages (see the catalog)
 env/example.json                every key the app reads, all empty
 ```
 
-AI agents: start with [`AGENTS.md`](AGENTS.md); every package README ends with a
-**Connect (for AI agents)** section.
+AI agents: start with [`AGENTS.md`](AGENTS.md); every package has its own `CLAUDE.md`.
 
 ## Run
 

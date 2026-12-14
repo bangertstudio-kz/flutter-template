@@ -1,32 +1,62 @@
 # kit_analytics_firebase
 
-`FirebaseAnalyticsAdapter()` for `kit_analytics`. Wired only when `initFirebase` returned true.
+Firebase Analytics for `kit_analytics`.
 
-Native setup: none beyond `kit_firebase_init`.
+---
 
-Remove:
-1. Delete `packages/analytics/kit_analytics_firebase`.
-2. Drop `kit_analytics_firebase` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove its `if (firebase) FirebaseAnalyticsAdapter()` line in `apps/app/lib/di/app_container.dart`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Drop-in provider:** one line in the `MultiAnalytics` list.
+- **Safe without Firebase:** connected only when `kit_firebase_init` succeeded.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_analytics_firebase:
     path: ../../packages/analytics/kit_analytics_firebase
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_analytics`](../../analytics/kit_analytics), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 if (firebase) FirebaseAnalyticsAdapter(),  // inside MultiAnalytics([...])
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Only when `initFirebase(...)` (kit_firebase_init) returned true; constructing it without Firebase throws.
-- Never call it directly: use `c.analytics`.
+Call it as `c.<field>` through the interface: see the usage in [`kit_analytics`](../../analytics/kit_analytics). Nothing outside the container names this package.
+
+---
+
+## Platform setup
+
+none beyond `kit_firebase_init`.
+
+---
+
+## Removing
+
+1. Delete `packages/analytics/kit_analytics_firebase`.
+2. Drop `kit_analytics_firebase` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove its `if (firebase) FirebaseAnalyticsAdapter()` line in `apps/app/lib/di/app_container.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

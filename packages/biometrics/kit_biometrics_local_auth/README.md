@@ -1,30 +1,61 @@
 # kit_biometrics_local_auth
 
-`LocalAuthBiometrics()` — `Biometrics` over local_auth (any failure reads as false; false on web).
+local_auth as the `Biometrics` of `kit_biometrics`.
 
-Native setup: iOS `NSFaceIDUsageDescription` in `Info.plist`; Android `USE_BIOMETRIC` and `MainActivity` extends `FlutterFragmentActivity`.
+---
 
-Swap or remove:
-1. Replace (or delete) the `LocalAuthBiometrics` line in `apps/app/lib/di/app_container.dart`.
-2. Delete `packages/biometrics/kit_biometrics_local_auth`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **iOS, Android, macOS.**
+- **False on web.**
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_biometrics_local_auth:
     path: ../../packages/biometrics/kit_biometrics_local_auth
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_biometrics`](../../biometrics/kit_biometrics), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 biometrics: LocalAuthBiometrics(),
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Android: `MainActivity` must extend `FlutterFragmentActivity` or the prompt never shows.
+Call it as `c.<field>` through the interface: see the usage in [`kit_biometrics`](../../biometrics/kit_biometrics). Nothing outside the container names this package.
+
+---
+
+## Platform setup
+
+iOS `NSFaceIDUsageDescription` in `Info.plist`; Android `USE_BIOMETRIC` and `MainActivity` extends `FlutterFragmentActivity`.
+
+---
+
+## Removing
+
+1. Replace (or delete) the `LocalAuthBiometrics` line in `apps/app/lib/di/app_container.dart`.
+2. Delete `packages/biometrics/kit_biometrics_local_auth`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

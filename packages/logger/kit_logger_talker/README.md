@@ -1,32 +1,57 @@
 # kit_logger_talker
 
-`TalkerAppLogger(talker)` — `AppLogger` over Talker. Re-exports `Talker` for `kit_debug_tools`.
+Talker as the `AppLogger` of `kit_logger`.
 
-Native setup: none.
+---
 
-Swap or remove:
-1. Replace (or delete) the `TalkerAppLogger` line in `apps/app/lib/di/app_container.dart`.
-2. Delete `packages/logger/kit_logger_talker`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Channels mapped:** a `LogChannel` becomes a Talker key and title.
+- **Log screen ready:** pair it with `kit_debug_tools`.
+- **Re-exports `Talker`:** no direct talker dependency needed.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_logger_talker:
     path: ../../packages/logger/kit_logger_talker
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_logger`](../../logger/kit_logger), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 final talker = Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode));
 final log = TalkerAppLogger(talker);  // AppContainer.logger; keep `talker` for kit_debug_tools
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- `Talker`/`TalkerSettings` are re-exported: no direct talker dependency needed.
-- Elsewhere use `AppLogger`, not `Talker`.
+Call it as `c.<field>` through the interface: see the usage in [`kit_logger`](../../logger/kit_logger). Nothing outside the container names this package.
+
+---
+
+## Removing
+
+1. Replace (or delete) the `TalkerAppLogger` line in `apps/app/lib/di/app_container.dart`.
+2. Delete `packages/logger/kit_logger_talker`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

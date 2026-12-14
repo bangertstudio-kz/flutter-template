@@ -1,8 +1,8 @@
 # Guide for AI agents
 
 Flutter pub workspace (no Melos): `apps/app` (example app, macOS) plus `packages/<concern>/kit_*`.
-Every package's README ends with **Connect (for AI agents)**: the pubspec line, the container line,
-a usage snippet and the rules. Read it before using or wiring a package.
+Every package has a `CLAUDE.md` for agents (pubspec line, container line, usage snippet, rules)
+next to a `README.md` for people. Read the package's `CLAUDE.md` before using or wiring it.
 
 ## Architecture rules
 
@@ -36,7 +36,8 @@ await c.analytics.logEvent('opened');
    `kit_http`, the SDK) and `lib/kit_http_chopper.dart` implementing the interface.
 2. Add it to the root `pubspec.yaml` `workspace:` list and to `apps/app/pubspec.yaml`.
 3. Change the line in `app_container.dart`.
-4. README with a **Connect (for AI agents)** section like the others; a test with a fake transport.
+4. A `README.md` (people: Features, Installation, Usage, Platform setup, Removing) and a `CLAUDE.md`
+   (agents: Depend, Wire, Use, Rules) like the others; a test with a fake transport.
 
 ## Adding a concern
 

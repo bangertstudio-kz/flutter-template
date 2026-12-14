@@ -1,35 +1,45 @@
 # kit_geo
 
-`GeoService`: `requestPermission()`, `current()` → `GeoPoint?` (`(latitude, longitude)`), `openSettings()`.
+Location permission and the current position behind one interface.
 
-Pure interface, no SDK. Providers: `kit_geo_geolocator` — the app picks one in
-`apps/app/lib/di/app_container.dart`; swap it there, nothing else changes. Another provider is one
-more `kit_geo_<name>` package implementing the interface.
+---
 
-Remove (only together with its providers):
-1. Delete `packages/geo/kit_geo` and its provider packages.
-2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `geo` field in `apps/app/lib/di/app_container.dart` and its demo tile in
-   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **One call:** `current()` asks permission if needed and returns a point or null.
+- **Settings link:** for a permission denied for good.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_geo:
     path: ../../packages/geo/kit_geo
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 geo: const GeolocatorGeoService(),
 ```
 
-Use:
+### Step 2: Use it
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -41,8 +51,13 @@ if (point == null) {
 }
 ```
 
-Rules:
+---
 
-- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `current()` returns null instead of throwing.
-- Ask behind a user action, not on app start.
+## Removing
+
+1. Delete `packages/geo/kit_geo` and its provider packages.
+2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `geo` field in `apps/app/lib/di/app_container.dart` and its demo tile in
+   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

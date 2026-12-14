@@ -1,32 +1,56 @@
 # kit_analytics_amplitude
 
-`AmplitudeAnalytics(apiKey:)` for `kit_analytics`.
+Amplitude for `kit_analytics`.
 
-Native setup: none.
+---
 
-Remove:
-1. Delete `packages/analytics/kit_analytics_amplitude`.
-2. Drop `kit_analytics_amplitude` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove its line in `buildAppContainer` (`apps/app/lib/di/app_container.dart`), and `amplitudeKey` from `AppEnv` and `env/example.json`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **Drop-in provider:** one line in the `MultiAnalytics` list.
+- **Off without a key:** an empty `AMPLITUDE_KEY` skips it with a warning.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_analytics_amplitude:
     path: ../../packages/analytics/kit_analytics_amplitude
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_analytics`](../../analytics/kit_analytics), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 ?wire('AmplitudeAnalytics', env.amplitudeKey, () => AmplitudeAnalytics(apiKey: env.amplitudeKey)),  // inside MultiAnalytics([...])
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Key: `AMPLITUDE_KEY` (`AppEnv.amplitudeKey`, `env/*.json`). Empty key = skipped with a warning.
-- Never call it directly: use `c.analytics` (`BaseAnalytics`).
+Call it as `c.<field>` through the interface: see the usage in [`kit_analytics`](../../analytics/kit_analytics). Nothing outside the container names this package.
+
+---
+
+## Removing
+
+1. Delete `packages/analytics/kit_analytics_amplitude`.
+2. Drop `kit_analytics_amplitude` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove its line in `buildAppContainer` (`apps/app/lib/di/app_container.dart`), and `amplitudeKey` from `AppEnv` and `env/example.json`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

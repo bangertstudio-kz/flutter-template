@@ -1,37 +1,45 @@
 # kit_auth
 
-`SignInProvider` (`id`, `signIn()` → `SignInSuccess(idToken, authorizationCode, email, name)` |
-`SignInCancelled` | `SignInFailed`, `signOut()`). Providers: `kit_auth_apple`, `kit_auth_google`.
-Sign-in only: sending the id token to your backend, storing your session and adding it to HTTP
-requests (an `HttpInterceptor` in `kit_http`) stay in your app.
+Social sign-in behind one interface. Returns the provider's id token; exchanging it for your session stays in your app.
 
-Native setup: none here (see the providers).
+---
 
-Remove (only with both providers):
-1. Delete `packages/auth/`.
-2. Drop the three packages from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `signIn` field in `apps/app/lib/di/app_container.dart` and the `GOOGLE_*` keys in
-   `AppEnv` / `env/example.json`.
-4. Delete `apps/app/lib/demo/sign_in_tile.dart` and its line in `demo_screen.dart`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **One list of providers:** a button per provider.
+- **Clear results:** success with the token, cancelled, or failed.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_auth:
     path: ../../packages/auth/kit_auth
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 signIn: [const AppleSignIn(), ?wire('GoogleSignInProvider', ...)],  // List<SignInProvider>
 ```
 
-Use:
+### Step 2: Use it
 
 ```dart
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -44,7 +52,20 @@ switch (await provider.signIn()) {
 }
 ```
 
-Rules:
+---
 
-- Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- Returns the provider id token only: session/tokens are the app's job (store them in `secureStorage`).
+## Platform setup
+
+none here (see the providers).
+
+---
+
+## Removing
+
+1. Delete `packages/auth/`.
+2. Drop the three packages from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `signIn` field in `apps/app/lib/di/app_container.dart` and the `GOOGLE_*` keys in
+   `AppEnv` / `env/example.json`.
+4. Delete `apps/app/lib/demo/sign_in_tile.dart` and its line in `demo_screen.dart`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

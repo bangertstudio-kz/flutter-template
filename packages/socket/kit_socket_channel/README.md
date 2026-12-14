@@ -1,30 +1,55 @@
 # kit_socket_channel
 
-`WebSocketService()` — `SocketService` over web_socket_channel (all platforms).
+web_socket_channel as the `SocketService` of `kit_socket`.
 
-Native setup: none.
+---
 
-Swap or remove:
-1. Replace (or delete) the `WebSocketService` line in `apps/app/lib/di/app_container.dart`.
-2. Delete `packages/socket/kit_socket_channel`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **All platforms**, web included.
+- **Fails early:** `connect` waits for the handshake.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_socket_channel:
     path: ../../packages/socket/kit_socket_channel
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_socket`](../../socket/kit_socket), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 socket: const WebSocketService(),
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- web_socket_channel: all platforms.
+Call it as `c.<field>` through the interface: see the usage in [`kit_socket`](../../socket/kit_socket). Nothing outside the container names this package.
+
+---
+
+## Removing
+
+1. Replace (or delete) the `WebSocketService` line in `apps/app/lib/di/app_container.dart`.
+2. Delete `packages/socket/kit_socket_channel`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

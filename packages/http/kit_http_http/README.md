@@ -1,31 +1,56 @@
 # kit_http_http
 
-`HttpPackageClient(baseUrl:, headers:, timeout:)` — `AppHttpClient` over package:http. A repeated multipart field keeps its last value (package:http stores fields in a map).
+package:http as the `AppHttpClient` of `kit_http`.
 
-Native setup: none.
+---
 
-Swap or remove:
-1. Replace (or delete) the `HttpPackageClient` line in `apps/app/lib/di/app_container.dart`.
-2. Delete `packages/http/kit_http_http`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+## Features 🚀
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+- **One line to swap:** with `kit_http_dio`.
+- **Small:** no extra dependencies beyond package:http.
+- **Errors mapped:** timeouts, connection errors and bad statuses become `HttpFailure`.
 
-## Connect (for AI agents)
+---
 
-Depend (in `apps/app/pubspec.yaml`; from another package use `../../<concern>/<pkg>`):
+## Installation
+
+Add the package to `apps/app/pubspec.yaml` (it is a workspace package, so a path dependency):
 
 ```yaml
+dependencies:
   kit_http_http:
     path: ../../packages/http/kit_http_http
 ```
 
-Wire (in `buildAppContainer`, `apps/app/lib/di/app_container.dart`):
+Install:
+
+```bash
+make get
+```
+
+It implements the interface from [`kit_http`](../../http/kit_http), so add that one too if the app does not have it yet.
+
+---
+
+## Usage
+
+### Step 1: Connect it in the container
+
+In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 http: HttpPackageClient(baseUrl: env.apiBaseUrl, timeout: const Duration(seconds: 30))..addInterceptor(LoggingInterceptor(log)),
 ```
 
-Rules:
+### Step 2: Use it through the interface
 
-- Swap with `kit_http_dio` by changing this one line.
-- Repeated multipart fields keep only the last value (package:http limitation).
+Call it as `c.<field>` through the interface: see the usage in [`kit_http`](../../http/kit_http). Nothing outside the container names this package.
+
+---
+
+## Removing
+
+1. Replace (or delete) the `HttpPackageClient` line in `apps/app/lib/di/app_container.dart`.
+2. Delete `packages/http/kit_http_http`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+
+Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
