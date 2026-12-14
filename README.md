@@ -74,7 +74,10 @@ with their adapters.
 | [`kit_crash_appmetrica`](packages/crash/kit_crash_appmetrica) | AppMetrica crash reporting adapter for kit_crash. | appmetrica_plugin |
 | [`kit_crash_firebase`](packages/crash/kit_crash_firebase) | Firebase Crashlytics adapter for kit_crash. | firebase_crashlytics |
 | [`kit_crash_sentry`](packages/crash/kit_crash_sentry) | Sentry crash reporting adapter for kit_crash. | sentry_flutter |
-| [`kit_debug_tools`](packages/debug/kit_debug_tools) | In-app log viewer (Talker) behind a debug-only button. | material_ui, talker_flutter |
+| [`kit_debug_map_route`](packages/debug/kit_debug_map_route) | Route map (map_route) as a kit_debug_tools tool - every screen as a list and a graph, opened with test arguments. | map_route, material_ui |
+| [`kit_debug_peek`](packages/debug/kit_debug_peek) | Network inspector (Peek) for kit_debug_tools, fed by a kit_http interceptor. | material_ui, peek |
+| [`kit_debug_talker`](packages/debug/kit_debug_talker) | Talker log screen as a kit_debug_tools tool. | material_ui, talker_flutter |
+| [`kit_debug_tools`](packages/debug/kit_debug_tools) | Debug menu - a draggable button over the app opening a screen of debug tools (logs, network...). | flutter_localizations, material_ui |
 | [`kit_firebase_init`](packages/firebase/kit_firebase_init) | Firebase.initializeApp from dart-define options; skipped when they are empty. | firebase_core |
 | [`kit_geo`](packages/geo/kit_geo) | Location interface - permission and current position. | — |
 | [`kit_geo_geolocator`](packages/geo/kit_geo_geolocator) | GeoService over geolocator. | geolocator |

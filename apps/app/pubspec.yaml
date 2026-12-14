@@ -39,6 +39,12 @@ dependencies:
     path: ../../packages/crash/kit_crash_firebase
   kit_crash_sentry:
     path: ../../packages/crash/kit_crash_sentry
+  kit_debug_map_route:
+    path: ../../packages/debug/kit_debug_map_route
+  kit_debug_peek:
+    path: ../../packages/debug/kit_debug_peek
+  kit_debug_talker:
+    path: ../../packages/debug/kit_debug_talker
   kit_debug_tools:
     path: ../../packages/debug/kit_debug_tools
   kit_firebase_init:

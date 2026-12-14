@@ -21,6 +21,9 @@ workspace:
   - packages/crash/kit_crash_appmetrica
   - packages/crash/kit_crash_firebase
   - packages/crash/kit_crash_sentry
+  - packages/debug/kit_debug_map_route
+  - packages/debug/kit_debug_peek
+  - packages/debug/kit_debug_talker
   - packages/debug/kit_debug_tools
   - packages/firebase/kit_firebase_init
   - packages/geo/kit_geo

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kit_crash/kit_crash.dart';
+import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'bootstrap.dart';
@@ -70,6 +71,9 @@ const _seed = Color(0xFF3B6EF5);
 class App extends StatelessWidget {
   const App({super.key});
 
+  /// The debug button floats above the navigator and pushes onto it.
+  static final navigatorKey = GlobalKey<NavigatorState>();
+
   @override
   Widget build(BuildContext context) {
     final c = DependencyProvider.of<AppContainer>(context, listen: false);
@@ -85,7 +89,20 @@ class App extends StatelessWidget {
         themeMode: c.themeMode.value,
         locale: c.locale.value,
         supportedLocales: supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+          ...AppLocalizations.localizationsDelegates,
+          // Screens built on package:flutter/material (Talker, Peek,
+          // map_route, most of pub.dev) need Flutter's own localizations.
+          ...flutterMaterialLocalizations,
+        ],
+        navigatorKey: navigatorKey,
+        // Over every screen: the log is worth reaching from wherever the
+        // thing being diagnosed went wrong.
+        builder: (context, child) => DebugOverlay(
+          tools: c.debugTools,
+          navigatorKey: navigatorKey,
+          child: child!,
+        ),
         home: const DemoScreen(),
       ),
     );

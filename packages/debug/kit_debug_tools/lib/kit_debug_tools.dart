@@ -1,28 +1,9 @@
-import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:talker_flutter/talker_flutter.dart';
+/// Debug menu: [DebugOverlay] puts a draggable [DebugButton] over the app;
+/// it opens [DebugScreen], a list of [DebugTool]s. Tools live in
+/// `kit_debug_<provider>` (Talker logs, Peek network...).
+library;
 
-/// An app-bar button that opens the Talker log screen. Renders nothing in
-/// release builds unless [enabled] says otherwise.
-class DebugButton extends StatelessWidget {
-  const DebugButton({
-    super.key,
-    required this.talker,
-    this.enabled = kDebugMode,
-  });
-
-  final Talker talker;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!enabled) return const SizedBox.shrink();
-    return IconButton(
-      tooltip: 'Logs',
-      icon: const Icon(Icons.bug_report_outlined),
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => TalkerScreen(talker: talker)),
-      ),
-    );
-  }
-}
+export 'src/debug_button.dart';
+export 'src/debug_screen.dart';
+export 'src/debug_tool.dart';
+export 'src/legacy_material.dart';

@@ -10,10 +10,16 @@ import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
 import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
 import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
 import 'package:kit_analytics_firebase/kit_analytics_firebase.dart';
+import 'package:kit_app_info/kit_app_info.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_firebase/kit_crash_firebase.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
+import 'package:kit_debug_map_route/kit_debug_map_route.dart'
+    show MapRouteDebugTool;
+import 'package:kit_debug_peek/kit_debug_peek.dart';
+import 'package:kit_debug_talker/kit_debug_talker.dart';
+import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:kit_firebase_init/kit_firebase_init.dart';
 import 'package:kit_geo/kit_geo.dart';
 import 'package:kit_geo_geolocator/kit_geo_geolocator.dart';
@@ -47,6 +53,7 @@ import 'package:kit_theme_mode/kit_theme_mode.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
 
 import '../bootstrap.dart';
+import '../demo/demo_routes.dart';
 import '../env/app_env.dart';
 
 /// Every service the app uses. One field per kit_ package.
@@ -72,7 +79,7 @@ class AppContainer extends DependencyContainer {
     required this.localLlm,
     required this.themeMode,
     required this.locale,
-    this.talker,
+    this.debugTools = const [],
   });
 
   final AppLogger logger;
@@ -103,8 +110,8 @@ class AppContainer extends DependencyContainer {
   final ThemeModeController themeMode;
   final LocaleController locale;
 
-  /// The log behind [logger] when it is Talker: for the debug log screen.
-  final Talker? talker;
+  /// Rows of the debug screen (logs, network, routes); empty in release.
+  final List<DebugTool> debugTools;
 }
 
 /// Languages the app ships ARB files for (`lib/l10n`).
@@ -118,7 +125,10 @@ Future<AppContainer> buildAppContainer(
   AppEnv env, {
   required bool isMobile,
   AppLogger? logger,
+  bool? debug,
 }) async {
+  // Debug tools in debug builds and the dev flavor; never in a prod release.
+  final debugOn = debug ?? (kDebugMode || AppFlavor.current == AppFlavor.dev);
   final talker = logger == null
       ? Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode))
       : null;
@@ -202,6 +212,21 @@ Future<AppContainer> buildAppContainer(
     if (firebase) FirebaseCrash(),
   ], logger: log);
 
+  // Every HTTP call, for the "Network" debug tool. Secrets are masked: a
+  // call can leave the phone as a cURL or HAR.
+  final peek = debugOn
+      ? Peek(options: const PeekOptions(redaction: PeekRedactionPolicy()))
+      : null;
+
+  /// [client] with logging, and Peek last so it sees the final headers.
+  AppHttpClient observed(AppHttpClient client, String baseUrl) {
+    client.addInterceptor(LoggingInterceptor(log));
+    if (peek != null) {
+      client.addInterceptor(PeekHttpInterceptor(peek, baseUrl: baseUrl));
+    }
+    return client;
+  }
+
   final storage = await SharedKeyValueStorage.create();
 
   return AppContainer(
@@ -211,8 +236,7 @@ Future<AppContainer> buildAppContainer(
     storage: storage,
     secureStorage: SecureKeyValueStorage(),
     push: firebase ? FcmPush() : const NoopPush(),
-    http: DioHttpClient(baseUrl: env.apiBaseUrl)
-      ..addInterceptor(LoggingInterceptor(log)),
+    http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),
     socket: const WebSocketService(),
     review: ReviewService(storage, store: const InAppStoreReview()),
     share: kIsWeb ? const ClipboardShareService() : const SystemShareService(),
@@ -249,8 +273,7 @@ Future<AppContainer> buildAppContainer(
       () => switch (url('LLM_BASE_URL', env.llmBaseUrl)) {
         // A client of its own: the backend's interceptors stay off it.
         final base? => RemoteLlm(
-          http: DioHttpClient(baseUrl: '$base')
-            ..addInterceptor(LoggingInterceptor(log)),
+          http: observed(DioHttpClient(baseUrl: '$base'), '$base'),
           apiKey: env.llmApiKey,
           model: env.llmModel,
         ),
@@ -269,6 +292,10 @@ Future<AppContainer> buildAppContainer(
           ),
     themeMode: ThemeModeController(storage),
     locale: LocaleController(storage, supportedLocales),
-    talker: talker,
+    debugTools: [
+      if (debugOn && talker != null) TalkerDebugTool(talker),
+      if (peek != null) PeekDebugTool(peek),
+      if (debugOn) MapRouteDebugTool(DemoRoutes()),
+    ],
   );
 }

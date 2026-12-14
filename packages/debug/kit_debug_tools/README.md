@@ -1,13 +1,15 @@
 # kit_debug_tools
 
-A debug-only button that opens the Talker log screen.
+A debug menu that floats over the whole app: one tap shows the logs, the network calls, the screen map, whatever tools you plug in.
 
 ---
 
 ## Features 🚀
 
-- **Every log in one place:** HTTP, analytics, crashes, your own logs.
-- **Hidden in release builds.**
+- **Always at hand:** a draggable bug button over every screen, clear of the notch and the home indicator.
+- **Pluggable tools:** each row is a `DebugTool` from `kit_debug_<provider>` (Talker logs, Peek network, map_route).
+- **Gone in release:** no tools, no button.
+- **Third-party screens work:** `flutterMaterialLocalizations` lets screens built on `package:flutter/material` run inside a material_ui app.
 
 ---
 
@@ -31,19 +33,31 @@ make get
 
 ## Usage
 
-### Example
+### Step 1: Connect it
 
 ```dart
-AppBar(actions: [if (c.talker != null) DebugButton(talker: c.talker!)])
+// app_container.dart
+debugTools: [
+  if (debugOn && talker != null) TalkerDebugTool(talker),
+  if (peek != null) PeekDebugTool(peek),
+  if (debugOn) MapRouteDebugTool(DemoRoutes()),
+],
+
+// main.dart, MaterialApp:
+navigatorKey: App.navigatorKey,
+localizationsDelegates: [...AppLocalizations.localizationsDelegates, ...flutterMaterialLocalizations],
+builder: (context, child) => DebugOverlay(tools: c.debugTools, navigatorKey: App.navigatorKey, child: child!),
 ```
+
+### Step 2: Use it
+
+Tap the bug button, pick a row. Drag the button anywhere if it covers something.
 
 ---
 
 ## Removing
 
-1. Delete `packages/debug/kit_debug_tools`.
-2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `DebugButton` in `apps/app/lib/demo/demo_screen.dart` (and the `talker` field in
-   `app_container.dart` if nothing else uses it).
+1. Remove `debugTools` from `AppContainer` and `DebugOverlay` / `flutterMaterialLocalizations` from `main.dart`.
+2. Delete `packages/debug/kit_debug_*`; drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 
-Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
+Then run `make get && make analyze`.

@@ -1,7 +1,4 @@
-import 'package:app/di/app_container.dart';
 import 'package:app/generated/app_localizations.dart';
-import 'package:depend/depend.dart';
-import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'analytics_tile.dart';
@@ -50,15 +47,8 @@ class DemoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final talker = DependencyProvider.of<AppContainer>(
-      context,
-      listen: false,
-    ).talker;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context).appTitle),
-        actions: [if (talker != null) DebugButton(talker: talker)],
-      ),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).appTitle)),
       body: ListView(children: demoTiles),
     );
   }

@@ -1,0 +1,22 @@
+name: kit_debug_peek
+description: Network inspector (Peek) for kit_debug_tools, fed by a kit_http interceptor.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_debug_tools:
+    path: ../kit_debug_tools
+  kit_http:
+    path: ../../http/kit_http
+  material_ui: ^1.1.0
+  peek: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
