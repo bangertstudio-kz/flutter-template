@@ -8,6 +8,7 @@ Push notifications behind one interface: permission, token, taps.
 
 - **Token and refresh stream:** send them to your backend.
 - **Taps:** a stream of taps plus the notification that launched the app.
+- **Providers:** `kit_push_fcm` (Firebase), `kit_push_hms` (Huawei); `provider` tags each token for the backend.
 - **`NoopPush`:** when push is not configured.
 
 ---
@@ -37,7 +38,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-push: firebase ? FcmPush() : const NoopPush(),
+push: wire(...HmsPush...) ?? (firebase ? FcmPush() : const NoopPush()),  // HMS for AppGallery builds
 ```
 
 ### Step 2: Use it
@@ -46,7 +47,7 @@ push: firebase ? FcmPush() : const NoopPush(),
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
 final p = await c.push.requestPermission();
 if (p == PushPermission.granted) {
-  final token = await c.push.token();  // send to your backend
+  final token = await c.push.token();  // send to your backend with c.push.provider (fcm / hms...)
 }
 c.push.onTokenRefresh.listen(sendToBackend);
 c.push.onNotificationTap.listen((data) => openFrom(data));

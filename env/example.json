@@ -2,6 +2,7 @@
   "APPMETRICA_KEY": "",
   "AMPLITUDE_KEY": "",
   "FACEBOOK_ENABLED": false,
+  "HMS_PUSH": false,
   "SENTRY_DSN": "",
   "FIREBASE_PROJECT_ID": "",
   "FIREBASE_SENDER_ID": "",

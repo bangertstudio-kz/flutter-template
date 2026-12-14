@@ -87,6 +87,8 @@ dependencies:
     path: ../../packages/purchases/kit_purchases_store
   kit_push:
     path: ../../packages/push/kit_push
+  kit_push_hms:
+    path: ../../packages/push/kit_push_hms
   kit_push_fcm:
     path: ../../packages/push/kit_push_fcm
   kit_review:

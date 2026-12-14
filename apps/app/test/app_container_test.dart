@@ -22,6 +22,7 @@ import 'package:kit_purchases/kit_purchases.dart';
 import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push/kit_push.dart';
+import 'package:kit_push_hms/kit_push_hms.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _allKeys = AppEnv(
@@ -132,6 +133,22 @@ void main() {
       );
     },
   );
+
+  test('push: HMS when HMS_PUSH is on (Android phones only)', () async {
+    final log = MockAppLogger();
+    final hms = await buildAppContainer(
+      const AppEnv(hmsPush: true),
+      isMobile: true,
+      logger: log,
+    );
+    expect(hms.push, isA<HmsPush>()); // tests run as Android
+    final desktop = await buildAppContainer(
+      const AppEnv(hmsPush: true),
+      isMobile: false,
+      logger: log,
+    );
+    expect(desktop.push, isA<NoopPush>());
+  });
 
   test('sign-in: Google with a server client id; nothing off mobile', () async {
     final log = MockAppLogger();

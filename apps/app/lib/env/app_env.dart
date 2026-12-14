@@ -9,6 +9,7 @@ class AppEnv {
     this.appmetricaKey = '',
     this.amplitudeKey = '',
     this.facebookEnabled = false,
+    this.hmsPush = false,
     this.sentryDsn = '',
     this.firebaseAndroid = const FirebaseEnv(),
     this.firebaseIos = const FirebaseEnv(),
@@ -28,6 +29,7 @@ class AppEnv {
     : appmetricaKey = const String.fromEnvironment('APPMETRICA_KEY'),
       amplitudeKey = const String.fromEnvironment('AMPLITUDE_KEY'),
       facebookEnabled = const bool.fromEnvironment('FACEBOOK_ENABLED'),
+      hmsPush = const bool.fromEnvironment('HMS_PUSH'),
       sentryDsn = const String.fromEnvironment('SENTRY_DSN'),
       firebaseAndroid = const FirebaseEnv(
         apiKey: String.fromEnvironment('FIREBASE_ANDROID_API_KEY'),
@@ -68,6 +70,10 @@ class AppEnv {
 
   /// Facebook's App ID is native config; this only turns the adapter on.
   final bool facebookEnabled;
+
+  /// Push through Huawei Push Kit instead of FCM: AppGallery builds for
+  /// Huawei phones without Google services.
+  final bool hmsPush;
   final String sentryDsn;
 
   /// Firebase values per platform: the console gives each its own key and id.

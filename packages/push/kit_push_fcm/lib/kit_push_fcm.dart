@@ -12,6 +12,10 @@ class FcmPush implements PushService {
 
   FirebaseMessaging get _m => FirebaseMessaging.instance;
 
+  /// FCM tokens, on iOS too (FCM wraps APNs); Web Push keys are FCM's as well.
+  @override
+  PushProvider get provider => PushProvider.fcm;
+
   @override
   Future<void> initialize() async {}
 

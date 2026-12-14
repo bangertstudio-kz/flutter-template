@@ -40,6 +40,7 @@ import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:kit_push_fcm/kit_push_fcm.dart';
+import 'package:kit_push_hms/kit_push_hms.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_review_in_app_review/kit_review_in_app_review.dart';
 import 'package:kit_share/kit_share.dart';
@@ -235,7 +236,16 @@ Future<AppContainer> buildAppContainer(
     crash: crash,
     storage: storage,
     secureStorage: SecureKeyValueStorage(),
-    push: firebase ? FcmPush() : const NoopPush(),
+    push:
+        wire<PushService?>(
+          'HmsPush',
+          env.hmsPush && defaultTargetPlatform == TargetPlatform.android
+              ? 'on'
+              : '',
+          HmsPush.new,
+          mobileOnly: true,
+        ) ??
+        (firebase ? FcmPush() : const NoopPush()),
     http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),
     socket: const WebSocketService(),
     review: ReviewService(storage, store: const InAppStoreReview()),

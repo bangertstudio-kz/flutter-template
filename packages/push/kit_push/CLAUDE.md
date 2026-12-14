@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-push: firebase ? FcmPush() : const NoopPush(),
+push: wire(...HmsPush...) ?? (firebase ? FcmPush() : const NoopPush()),  // HMS for AppGallery builds
 ```
 
 ## Use
@@ -21,7 +21,7 @@ push: firebase ? FcmPush() : const NoopPush(),
 final c = DependencyProvider.of<AppContainer>(context, listen: false);
 final p = await c.push.requestPermission();
 if (p == PushPermission.granted) {
-  final token = await c.push.token();  // send to your backend
+  final token = await c.push.token();  // send to your backend with c.push.provider (fcm / hms...)
 }
 c.push.onTokenRefresh.listen(sendToBackend);
 c.push.onNotificationTap.listen((data) => openFrom(data));

@@ -46,6 +46,7 @@ workspace:
   - packages/purchases/kit_purchases_store
   - packages/push/kit_push
   - packages/push/kit_push_fcm
+  - packages/push/kit_push_hms
   - packages/review/kit_review
   - packages/review/kit_review_in_app_review
   - packages/settings/kit_locale
