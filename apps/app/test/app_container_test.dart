@@ -11,6 +11,8 @@ import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_http/kit_http.dart';
 import 'package:kit_local_notifications/kit_local_notifications.dart';
+import 'package:kit_llm_local/kit_llm_local.dart';
+import 'package:kit_llm_remote/kit_llm_remote.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_share/kit_share.dart';
@@ -27,6 +29,8 @@ const _allKeys = AppEnv(
   sentryDsn: 'https://k@example.com/1',
   apphudKey: 'k',
   googleServerClientId: 'k',
+  llmApiKey: 'k',
+  llmLocalModelUrl: 'https://example.com/m.gguf',
 );
 
 void main() {
@@ -142,4 +146,25 @@ void main() {
     );
     expect(desktop.signIn, isEmpty);
   });
+
+  test(
+    'llm: remote with a key, local with a model url, none with an empty env',
+    () async {
+      final log = MockAppLogger();
+      final empty = await buildAppContainer(
+        const AppEnv(),
+        isMobile: true,
+        logger: log,
+      );
+      expect(empty.llm, isNull);
+      expect(empty.localLlm, isNull);
+      final keyed = await buildAppContainer(
+        _allKeys,
+        isMobile: true,
+        logger: log,
+      );
+      expect(keyed.llm, isA<RemoteLlm>());
+      expect(keyed.localLlm, isA<LocalLlm>());
+    },
+  );
 }

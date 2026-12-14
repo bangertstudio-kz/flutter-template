@@ -11,6 +11,7 @@ import 'notifications_tile.dart';
 import 'purchases_tile.dart';
 import 'crash_tile.dart';
 import 'http_tile.dart';
+import 'llm_tile.dart';
 import 'logger_tile.dart';
 import 'push_tile.dart';
 import 'state_tile.dart';
@@ -32,6 +33,7 @@ const demoTiles = <Widget>[
   NotificationsTile(),
   PurchasesTile(),
   SignInTile(),
+  LlmTile(),
 ];
 
 class DemoScreen extends StatelessWidget {

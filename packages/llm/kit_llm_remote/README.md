@@ -1,0 +1,16 @@
+# kit_llm_remote
+
+`RemoteLlm(baseUrl:, apiKey:, model:)` for `kit_llm`: POST `<baseUrl>/chat/completions` with
+`stream: true`, parsed as server-sent events; a non-200 throws `RemoteLlmException(statusCode, body)`.
+Works with OpenAI, OpenRouter, Groq, Gemini's and Anthropic's OpenAI-compatible endpoints, and a local
+llama.cpp / Ollama server. Wired when `LLM_API_KEY` is set (`LLM_BASE_URL`, `LLM_MODEL`).
+
+A key compiled into an app can be extracted: in production point `LLM_BASE_URL` at your own proxy.
+
+Native setup: none.
+
+Remove:
+1. Delete `packages/llm/kit_llm_remote`.
+2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `llm:` wiring in `apps/app/lib/di/app_container.dart` and `LLM_BASE_URL` / `LLM_API_KEY` /
+   `LLM_MODEL` from `AppEnv` and `env/example.json`.

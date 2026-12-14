@@ -5,6 +5,9 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/llm/kit_llm_local
+  - packages/llm/kit_llm_remote
+  - packages/llm/kit_llm
   - packages/auth/kit_auth_google
   - packages/auth/kit_auth_apple
   - packages/auth/kit_auth

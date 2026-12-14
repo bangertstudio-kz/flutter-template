@@ -18,6 +18,9 @@ import 'package:kit_firebase_init/kit_firebase_init.dart';
 import 'package:kit_geo/kit_geo.dart';
 import 'package:kit_http/kit_http.dart';
 import 'package:kit_local_notifications/kit_local_notifications.dart';
+import 'package:kit_llm/kit_llm.dart';
+import 'package:kit_llm_local/kit_llm_local.dart';
+import 'package:kit_llm_remote/kit_llm_remote.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_media_picker/kit_media_picker.dart';
 import 'package:kit_purchases/kit_purchases.dart';
@@ -54,6 +57,8 @@ class AppContainer extends DependencyContainer {
     required this.notifications,
     required this.purchases,
     required this.signIn,
+    required this.llm,
+    required this.localLlm,
   });
 
   final AppLogger logger;
@@ -74,6 +79,12 @@ class AppContainer extends DependencyContainer {
 
   /// The sign-in buttons to show, in order.
   final List<SignInProvider> signIn;
+
+  /// Remote LLM, or null without `LLM_API_KEY`.
+  final LlmEngine? llm;
+
+  /// On-device LLM, or null without `LLM_LOCAL_MODEL_URL` (and on web).
+  final LocalLlm? localLlm;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -201,5 +212,21 @@ Future<AppContainer> buildAppContainer(
         mobileOnly: true,
       ),
     ],
+    llm: wire(
+      'RemoteLlm',
+      env.llmApiKey,
+      () => RemoteLlm(
+        baseUrl: Uri.parse(env.llmBaseUrl),
+        apiKey: env.llmApiKey,
+        model: env.llmModel,
+      ),
+    ),
+    localLlm: kIsWeb
+        ? null
+        : wire(
+            'LocalLlm',
+            env.llmLocalModelUrl,
+            () => LocalLlm(modelUrl: Uri.parse(env.llmLocalModelUrl)),
+          ),
   );
 }

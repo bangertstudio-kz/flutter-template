@@ -72,6 +72,12 @@ dependencies:
     path: ../../packages/auth/kit_auth_apple
   kit_auth_google:
     path: ../../packages/auth/kit_auth_google
+  kit_llm:
+    path: ../../packages/llm/kit_llm
+  kit_llm_remote:
+    path: ../../packages/llm/kit_llm_remote
+  kit_llm_local:
+    path: ../../packages/llm/kit_llm_local
   kit_state:
     path: ../../packages/state/kit_state
 

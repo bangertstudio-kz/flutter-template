@@ -17,6 +17,10 @@ class AppEnv {
     this.productIds = '',
     this.googleIosClientId = '',
     this.googleServerClientId = '',
+    this.llmBaseUrl = 'https://api.openai.com/v1',
+    this.llmApiKey = '',
+    this.llmModel = 'gpt-4o-mini',
+    this.llmLocalModelUrl = '',
   });
 
   /// The values passed at build time.
@@ -47,7 +51,17 @@ class AppEnv {
       googleIosClientId = const String.fromEnvironment('GOOGLE_IOS_CLIENT_ID'),
       googleServerClientId = const String.fromEnvironment(
         'GOOGLE_SERVER_CLIENT_ID',
-      );
+      ),
+      llmBaseUrl = const String.fromEnvironment(
+        'LLM_BASE_URL',
+        defaultValue: 'https://api.openai.com/v1',
+      ),
+      llmApiKey = const String.fromEnvironment('LLM_API_KEY'),
+      llmModel = const String.fromEnvironment(
+        'LLM_MODEL',
+        defaultValue: 'gpt-4o-mini',
+      ),
+      llmLocalModelUrl = const String.fromEnvironment('LLM_LOCAL_MODEL_URL');
 
   final String appmetricaKey;
   final String amplitudeKey;
@@ -73,6 +87,15 @@ class AppEnv {
   /// (without it Android returns no id token).
   final String googleIosClientId;
   final String googleServerClientId;
+
+  /// Remote LLM: any OpenAI-compatible endpoint. A key in a shipped app is
+  /// readable by anyone: use a proxy in production.
+  final String llmBaseUrl;
+  final String llmApiKey;
+  final String llmModel;
+
+  /// On-device LLM: a GGUF file URL, downloaded on first use.
+  final String llmLocalModelUrl;
 
   Set<String> get productIdSet => {
     for (final id in productIds.split(','))

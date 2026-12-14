@@ -1,0 +1,16 @@
+name: kit_llm_local
+description: On-device LLM engine for kit_llm over llamadart (llama.cpp), with model download and cache.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_llm:
+    path: ../kit_llm
+  llamadart: ^0.25.1
+  path_provider: ^2.1.5
