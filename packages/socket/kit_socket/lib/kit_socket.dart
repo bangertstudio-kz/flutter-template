@@ -1,9 +1,7 @@
-/// WebSocket: [SocketService] interface, [WebSocketService], and a mock.
+/// WebSocket: [SocketService] interface and a mock; providers live in `kit_socket_<provider>`.
 library;
 
 import 'dart:async';
-
-import 'package:web_socket_channel/web_socket_channel.dart';
 
 /// Opens socket connections.
 abstract interface class SocketService {
@@ -16,34 +14,6 @@ abstract interface class SocketConnection {
   Stream<Object?> get messages;
   void send(Object message);
   Future<void> close();
-}
-
-/// [SocketService] over web_socket_channel (all platforms).
-class WebSocketService implements SocketService {
-  const WebSocketService();
-
-  @override
-  Future<SocketConnection> connect(Uri address) async {
-    final channel = WebSocketChannel.connect(address);
-    // `connect` answers at once; a handshake that fails is only heard here.
-    await channel.ready;
-    return _WebSocketConnection(channel);
-  }
-}
-
-class _WebSocketConnection implements SocketConnection {
-  _WebSocketConnection(this._channel);
-
-  final WebSocketChannel _channel;
-
-  @override
-  Stream<Object?> get messages => _channel.stream;
-
-  @override
-  void send(Object message) => _channel.sink.add(message);
-
-  @override
-  Future<void> close() => _channel.sink.close();
 }
 
 /// Records every connect; each connection is a [MockSocketConnection].

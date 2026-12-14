@@ -1,0 +1,16 @@
+name: kit_media_picker_image_picker
+description: MediaPicker over image_picker.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  kit_media_picker:
+    path: ../../media/kit_media_picker
+  image_picker: ^1.2.1
+
+dev_dependencies:
+  test: ^1.26.0

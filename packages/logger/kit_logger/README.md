@@ -1,13 +1,17 @@
 # kit_logger
 
-`AppLogger` interface (debug / info / warning / error, optional `LogChannel`) with
-`TalkerAppLogger`, `NoopAppLogger` and `MockAppLogger`.
+`AppLogger` (debug / info / warning / error, optional `LogChannel`), `NoopAppLogger`, `MockAppLogger`.
 
-Native setup: none.
+Pure interface, no SDK. Providers: `kit_logger_talker` — the app picks one in
+`apps/app/lib/di/app_container.dart`; swap it there, nothing else changes. Another provider is one
+more `kit_logger_<name>` package implementing the interface.
 
-Remove: almost every package logs through this, so remove it last.
-1. Delete `packages/logger/kit_logger`.
-2. Drop it from the root `pubspec.yaml` `workspace:` list and every dependent pubspec.
-3. Replace `AppLogger` uses in `apps/app`.
+Almost every package logs through it: remove it last.
+
+Remove (only together with its providers):
+1. Delete `packages/logger/kit_logger` and its provider packages.
+2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `logger` field in `apps/app/lib/di/app_container.dart` and its demo tile in
+   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

@@ -1,8 +1,10 @@
 # Flutter template
 
 A pub workspace of small infrastructure packages plus an example app that wires them all.
-Every concern is an interface package; every provider (Amplitude, AppMetrica, Sentry, Apphud…)
-is its own adapter package. Delete what you don't need: its SDK leaves the build with it.
+Every concern is a pure interface package; every provider (dio, package:http, Talker,
+shared_preferences, Amplitude, Sentry, Apphud…) is its own adapter package `kit_<concern>_<provider>`.
+Swapping dio for package:http (or chopper: one more `kit_http_chopper` extending
+`InterceptedHttpClient`) is one line in `app_container.dart`. Delete what you don't need: its SDK leaves the build with it.
 
 ```
 apps/app/                       example app (macOS only; add a platform with
@@ -64,31 +66,43 @@ with their adapters.
 | [`kit_auth`](packages/auth/kit_auth) | Sign-in provider interface that returns the provider id token; the backend exchange stays in the app. | — |
 | [`kit_auth_apple`](packages/auth/kit_auth_apple) | Sign in with Apple provider for kit_auth. | sign_in_with_apple |
 | [`kit_auth_google`](packages/auth/kit_auth_google) | Google Sign-In provider for kit_auth. | google_sign_in |
-| [`kit_biometrics`](packages/biometrics/kit_biometrics) | Face ID / Touch ID / fingerprint check over local_auth. | local_auth |
+| [`kit_biometrics`](packages/biometrics/kit_biometrics) | Biometrics interface (Face ID, Touch ID, fingerprint). | — |
+| [`kit_biometrics_local_auth`](packages/biometrics/kit_biometrics_local_auth) | Biometrics over local_auth. | local_auth |
 | [`kit_crash`](packages/crash/kit_crash) | Crash reporting interface with Multi, Noop, Logger and Mock implementations. Providers live in kit_crash_* packages. | — |
 | [`kit_crash_appmetrica`](packages/crash/kit_crash_appmetrica) | AppMetrica crash reporting adapter for kit_crash. | appmetrica_plugin |
 | [`kit_crash_firebase`](packages/crash/kit_crash_firebase) | Firebase Crashlytics adapter for kit_crash. | firebase_crashlytics |
 | [`kit_crash_sentry`](packages/crash/kit_crash_sentry) | Sentry crash reporting adapter for kit_crash. | sentry_flutter |
 | [`kit_debug_tools`](packages/debug/kit_debug_tools) | In-app log viewer (Talker) behind a debug-only button. | material_ui, talker_flutter |
 | [`kit_firebase_init`](packages/firebase/kit_firebase_init) | Firebase.initializeApp from dart-define options; skipped when they are empty. | firebase_core |
-| [`kit_geo`](packages/geo/kit_geo) | Location permission and current position over geolocator. | geolocator |
-| [`kit_http`](packages/http/kit_http) | HTTP client interface over dio with interceptors, typed failures and a mock. | dio |
+| [`kit_geo`](packages/geo/kit_geo) | Location interface - permission and current position. | — |
+| [`kit_geo_geolocator`](packages/geo/kit_geo_geolocator) | GeoService over geolocator. | geolocator |
+| [`kit_http`](packages/http/kit_http) | HTTP client interface with interceptors, typed failures and a mock. | — |
+| [`kit_http_dio`](packages/http/kit_http_dio) | AppHttpClient over dio. | dio |
+| [`kit_http_http`](packages/http/kit_http_http) | AppHttpClient over package http. | http |
 | [`kit_llm`](packages/llm/kit_llm) | LLM engine interface that streams a reply to a prompt. | — |
 | [`kit_llm_local`](packages/llm/kit_llm_local) | On-device LLM engine for kit_llm over llamadart (llama.cpp), with model download and cache. | llamadart, path_provider |
-| [`kit_llm_remote`](packages/llm/kit_llm_remote) | OpenAI-compatible chat completions engine for kit_llm, streamed over SSE. | http |
-| [`kit_logger`](packages/logger/kit_logger) | AppLogger interface with Talker, Noop and Mock implementations. | talker |
-| [`kit_media_picker`](packages/media/kit_media_picker) | Pick photos from the gallery or camera over image_picker. | image_picker |
+| [`kit_llm_remote`](packages/llm/kit_llm_remote) | OpenAI-compatible chat completions engine for kit_llm, streamed over SSE through kit_http. | — |
+| [`kit_logger`](packages/logger/kit_logger) | AppLogger interface with Noop and Mock implementations. | — |
+| [`kit_logger_talker`](packages/logger/kit_logger_talker) | AppLogger over Talker. | talker |
+| [`kit_media_picker`](packages/media/kit_media_picker) | Photo picker interface (gallery, camera); files are cross_file XFile. | cross_file |
+| [`kit_media_picker_image_picker`](packages/media/kit_media_picker_image_picker) | MediaPicker over image_picker. | image_picker |
 | [`kit_navigation`](packages/navigation/kit_navigation) | LocationsScope for feature route interfaces, app links and a not-found screen. | material_ui |
-| [`kit_local_notifications`](packages/notifications/kit_local_notifications) | Local notifications - init with time zones, permission, schedule, cancel. | flutter_local_notifications, flutter_timezone, timezone |
+| [`kit_notifications`](packages/notifications/kit_notifications) | Local notifications interface with a Noop. | — |
+| [`kit_notifications_local`](packages/notifications/kit_notifications_local) | LocalNotifications over flutter_local_notifications, in the device time zone. | flutter_local_notifications, flutter_timezone, timezone |
 | [`kit_purchases`](packages/purchases/kit_purchases) | In-app purchase interface with a Noop implementation. Providers live in kit_purchases_* packages. | — |
 | [`kit_purchases_apphud`](packages/purchases/kit_purchases_apphud) | Apphud adapter for kit_purchases. | apphud |
 | [`kit_purchases_store`](packages/purchases/kit_purchases_store) | App Store / Google Play adapter for kit_purchases over in_app_purchase. | in_app_purchase |
 | [`kit_push`](packages/push/kit_push) | Push notification interface with a Noop implementation. Providers live in kit_push_* packages. | — |
 | [`kit_push_fcm`](packages/push/kit_push_fcm) | Firebase Cloud Messaging adapter for kit_push. | firebase_messaging |
-| [`kit_review`](packages/review/kit_review) | In-app review with a cooldown between asks. | in_app_review |
+| [`kit_review`](packages/review/kit_review) | Asks for a store review at most once per cooldown; StoreReview interface. | — |
+| [`kit_review_in_app_review`](packages/review/kit_review_in_app_review) | StoreReview over in_app_review. | in_app_review |
 | [`kit_locale`](packages/settings/kit_locale) | Persisted app language controller (system by default) and settings row. | material_ui |
 | [`kit_theme_mode`](packages/settings/kit_theme_mode) | Persisted light/dark/system theme mode controller and settings row. | material_ui |
-| [`kit_share`](packages/share/kit_share) | Share links, text and files via the system sheet, with a clipboard fallback on web. | share_plus |
-| [`kit_socket`](packages/socket/kit_socket) | WebSocket interface over web_socket_channel with a mock. | web_socket_channel |
+| [`kit_share`](packages/share/kit_share) | Share interface (links, text, files) with a clipboard fallback. | — |
+| [`kit_share_plus`](packages/share/kit_share_plus) | ShareService over share_plus. | share_plus |
+| [`kit_socket`](packages/socket/kit_socket) | WebSocket interface with a mock. | — |
+| [`kit_socket_channel`](packages/socket/kit_socket_channel) | SocketService over web_socket_channel. | web_socket_channel |
 | [`kit_state`](packages/state/kit_state) | ChangeNotifier request/list/keyed notifiers and InheritedWidget scopes. | — |
-| [`kit_storage`](packages/storage/kit_storage) | Key-value storage interface with SharedPreferences, secure storage and Mock implementations. | flutter_secure_storage, shared_preferences |
+| [`kit_storage`](packages/storage/kit_storage) | Key-value storage interface with a Mock implementation. | — |
+| [`kit_storage_secure`](packages/storage/kit_storage_secure) | KeyValueStorage over flutter_secure_storage (Keychain, Keystore). | flutter_secure_storage |
+| [`kit_storage_shared_preferences`](packages/storage/kit_storage_shared_preferences) | KeyValueStorage over shared_preferences. | shared_preferences |

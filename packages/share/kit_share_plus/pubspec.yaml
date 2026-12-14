@@ -1,0 +1,19 @@
+name: kit_share_plus
+description: ShareService over share_plus.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_share:
+    path: ../../share/kit_share
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

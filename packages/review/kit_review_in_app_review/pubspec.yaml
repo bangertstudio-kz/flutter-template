@@ -1,0 +1,19 @@
+name: kit_review_in_app_review
+description: StoreReview over in_app_review.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_review:
+    path: ../../review/kit_review
+  in_app_review: ^2.0.11
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

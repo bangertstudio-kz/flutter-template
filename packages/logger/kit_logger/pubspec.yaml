@@ -1,5 +1,5 @@
 name: kit_logger
-description: AppLogger interface with Talker, Noop and Mock implementations.
+description: AppLogger interface with Noop and Mock implementations.
 publish_to: none
 
 environment:
@@ -7,8 +7,7 @@ environment:
 
 resolution: workspace
 
-dependencies:
-  talker: ^5.3.0
+dependencies: {}
 
 dev_dependencies:
   test: ^1.26.0

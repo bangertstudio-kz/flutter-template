@@ -1,0 +1,16 @@
+name: kit_logger_talker
+description: AppLogger over Talker.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  kit_logger:
+    path: ../../logger/kit_logger
+  talker: ^5.3.0
+
+dev_dependencies:
+  test: ^1.26.0

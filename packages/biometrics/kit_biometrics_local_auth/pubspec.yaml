@@ -1,0 +1,19 @@
+name: kit_biometrics_local_auth
+description: Biometrics over local_auth.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_biometrics:
+    path: ../../biometrics/kit_biometrics
+  local_auth: ^3.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

@@ -1,15 +1,17 @@
 # kit_storage
 
-`KeyValueStorage` (string/bool by key) with `SharedKeyValueStorage` (shared_preferences),
-`SecureKeyValueStorage` (Keychain/Keystore) and `MockKeyValueStorage`.
+`KeyValueStorage` (string / bool by key) and `MockKeyValueStorage`.
 
-Native setup: none on iOS/Android. macOS uses the login keychain (no entitlement needed).
+Pure interface, no SDK. Providers: `kit_storage_shared_preferences`, `kit_storage_secure` — the app picks one in
+`apps/app/lib/di/app_container.dart`; swap it there, nothing else changes. Another provider is one
+more `kit_storage_<name>` package implementing the interface.
 
-Used by: `kit_review`, `kit_theme_mode`, `kit_locale`. Remove those first, or give them another storage.
+Used by `kit_review`, `kit_theme_mode`, `kit_locale`.
 
-Remove:
-1. Delete `packages/storage/kit_storage`.
-2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `storage` / `secureStorage` lines in `apps/app/lib/di/app_container.dart`.
+Remove (only together with its providers):
+1. Delete `packages/storage/kit_storage` and its provider packages.
+2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `storage` / `secureStorage` field in `apps/app/lib/di/app_container.dart` and its demo tile in
+   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

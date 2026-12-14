@@ -1,0 +1,19 @@
+name: kit_storage_shared_preferences
+description: KeyValueStorage over shared_preferences.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_storage:
+    path: ../../storage/kit_storage
+  shared_preferences: ^2.5.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

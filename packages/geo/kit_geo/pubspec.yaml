@@ -1,5 +1,5 @@
 name: kit_geo
-description: Location permission and current position over geolocator.
+description: Location interface - permission and current position.
 publish_to: none
 
 environment:
@@ -7,7 +7,5 @@ environment:
 
 resolution: workspace
 
-dependencies:
-  flutter:
-    sdk: flutter
-  geolocator: ^14.0.2
+dev_dependencies:
+  test: ^1.26.0

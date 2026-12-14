@@ -5,8 +5,8 @@ export 'http_interceptor.dart';
 
 /// How the app talks HTTP to its backend.
 ///
-/// Nothing here names a package. The client the app runs is `DioHttpClient`;
-/// moving to another package is one more implementation of this, and nothing
+/// Nothing here names a package. Clients live in adapter packages
+/// (`kit_http_dio`, `kit_http_http`); another is one more implementation of this, and nothing
 /// that calls it changes — repositories see paths, bodies and answers, and
 /// interceptors see requests and [HttpFailure]s.
 abstract interface class AppHttpClient {
@@ -62,6 +62,11 @@ enum HttpResponseType {
 
   /// The text as it came.
   plain,
+
+  /// The body unread, as a `Stream<List<int>>`: server-sent events, big
+  /// downloads. Pair it with `acceptStatus` when an error body matters,
+  /// since a failure carries no body for a stream.
+  stream,
 }
 
 /// One request, as the interceptors see it before it goes — and add to.

@@ -1,5 +1,5 @@
 name: kit_socket
-description: WebSocket interface over web_socket_channel with a mock.
+description: WebSocket interface with a mock.
 publish_to: none
 
 environment:
@@ -7,8 +7,7 @@ environment:
 
 resolution: workspace
 
-dependencies:
-  web_socket_channel: ^3.0.3
+
 
 dev_dependencies:
   test: ^1.26.0

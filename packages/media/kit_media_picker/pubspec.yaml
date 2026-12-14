@@ -1,5 +1,5 @@
 name: kit_media_picker
-description: Pick photos from the gallery or camera over image_picker.
+description: Photo picker interface (gallery, camera); files are cross_file XFile.
 publish_to: none
 
 environment:
@@ -8,6 +8,7 @@ environment:
 resolution: workspace
 
 dependencies:
-  flutter:
-    sdk: flutter
-  image_picker: ^1.2.1
+  cross_file: ^0.3.4
+
+dev_dependencies:
+  test: ^1.26.0

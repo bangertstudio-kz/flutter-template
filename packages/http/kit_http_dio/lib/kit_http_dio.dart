@@ -1,7 +1,5 @@
-import 'app_http_client.dart';
-import 'intercepted_http_client.dart';
-
 import 'package:dio/dio.dart';
+import 'package:kit_http/kit_http.dart';
 import 'package:meta/meta.dart';
 
 /// [AppHttpClient] over Dio — the one place in the app that knows the
@@ -34,9 +32,9 @@ final class DioHttpClient extends InterceptedHttpClient {
 
   @override
   Future<HttpResponse<T>> transport<T>(HttpRequest request) async {
-    final Response<T> response;
+    final Response<Object?> response;
     try {
-      response = await _dio.request<T>(
+      response = await _dio.request<Object?>(
         request.path,
         data: await _body(request.data),
         queryParameters: request.queryParameters,
@@ -47,6 +45,7 @@ final class DioHttpClient extends InterceptedHttpClient {
             HttpResponseType.json => ResponseType.json,
             HttpResponseType.bytes => ResponseType.bytes,
             HttpResponseType.plain => ResponseType.plain,
+            HttpResponseType.stream => ResponseType.stream,
           },
           validateStatus: switch (request.acceptStatus) {
             final accept? => (status) => status != null && accept(status),
@@ -67,7 +66,10 @@ final class DioHttpClient extends InterceptedHttpClient {
     return HttpResponse<T>(
       statusCode: response.statusCode ?? 0,
       request: request,
-      data: response.data,
+      data: switch (response.data) {
+        final ResponseBody body => body.stream.cast<List<int>>(),
+        final other => other,
+      } as T?,
       headers: response.headers.map,
     );
   }

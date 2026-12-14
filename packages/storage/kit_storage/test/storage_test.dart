@@ -1,6 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:kit_storage/kit_storage.dart';
+import 'package:test/test.dart';
 
 void main() {
   test(
@@ -17,10 +16,4 @@ void main() {
       expect(await s.getBool('b'), isNull);
     },
   );
-
-  test('SecureKeyValueStorage reads a non-bool value as null', () async {
-    FlutterSecureStorage.setMockInitialValues({'flag': 'yes'});
-    final s = SecureKeyValueStorage();
-    expect(await s.getBool('flag'), isNull);
-  });
 }

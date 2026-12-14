@@ -1,5 +1,4 @@
 import 'package:kit_logger/kit_logger.dart';
-import 'package:talker/talker.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -11,12 +10,5 @@ void main() {
       message: 'x',
       channel: 'net',
     ));
-  });
-
-  test('TalkerAppLogger.error forwards the error object', () {
-    final talker = Talker(settings: TalkerSettings(useConsoleLogs: false));
-    final err = StateError('boom');
-    TalkerAppLogger(talker).error('failed', error: err);
-    expect(talker.history.last.exception, same(err));
   });
 }

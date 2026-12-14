@@ -1,0 +1,17 @@
+name: kit_http_dio
+description: AppHttpClient over dio.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  kit_http:
+    path: ../../http/kit_http
+  dio: ^5.9.0
+  meta: ^1.16.0
+
+dev_dependencies:
+  test: ^1.26.0

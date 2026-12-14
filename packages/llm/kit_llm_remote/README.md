@@ -1,7 +1,8 @@
 # kit_llm_remote
 
-`RemoteLlm(baseUrl:, apiKey:, model:)` for `kit_llm`: POST `<baseUrl>/chat/completions` with
-`stream: true`, parsed as server-sent events; a non-200 throws `RemoteLlmException(statusCode, body)`.
+`RemoteLlm(http:, apiKey:, model:)` for `kit_llm`: POST `/chat/completions` through any
+`AppHttpClient` (`kit_http_dio`, `kit_http_http`…) whose base URL is the API's, with
+`stream: true`, parsed as server-sent events (empty `choices` chunks skipped); a non-200 throws `RemoteLlmException(statusCode, body)`.
 Works with OpenAI, OpenRouter, Groq, Gemini's and Anthropic's OpenAI-compatible endpoints, and a local
 llama.cpp / Ollama server. Wired when `LLM_API_KEY` is set (`LLM_BASE_URL`, `LLM_MODEL`).
 

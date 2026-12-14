@@ -5,44 +5,56 @@ environment:
   sdk: ^3.14.2
 
 workspace:
-  - packages/app_info/kit_app_info
-  - packages/debug/kit_debug_tools
-  - packages/navigation/kit_navigation
-  - packages/settings/kit_locale
-  - packages/settings/kit_theme_mode
-  - packages/llm/kit_llm_local
-  - packages/llm/kit_llm_remote
-  - packages/llm/kit_llm
-  - packages/auth/kit_auth_google
-  - packages/auth/kit_auth_apple
-  - packages/auth/kit_auth
-  - packages/purchases/kit_purchases_apphud
-  - packages/purchases/kit_purchases_store
-  - packages/purchases/kit_purchases
-  - packages/notifications/kit_local_notifications
-  - packages/media/kit_media_picker
-  - packages/geo/kit_geo
-  - packages/biometrics/kit_biometrics
-  - packages/share/kit_share
-  - packages/review/kit_review
-  - packages/socket/kit_socket
-  - packages/http/kit_http
-  - packages/push/kit_push_fcm
-  - packages/push/kit_push
-  - packages/crash/kit_crash_firebase
-  - packages/analytics/kit_analytics_firebase
-  - packages/firebase/kit_firebase_init
-  - packages/crash/kit_crash_sentry
-  - packages/crash/kit_crash_appmetrica
-  - packages/analytics/kit_analytics_facebook
+  - apps/app
+  - packages/analytics/kit_analytics
   - packages/analytics/kit_analytics_amplitude
   - packages/analytics/kit_analytics_appmetrica
-  - apps/app
-  - packages/logger/kit_logger
-  - packages/storage/kit_storage
-  - packages/analytics/kit_analytics
+  - packages/analytics/kit_analytics_facebook
+  - packages/analytics/kit_analytics_firebase
+  - packages/app_info/kit_app_info
+  - packages/auth/kit_auth
+  - packages/auth/kit_auth_apple
+  - packages/auth/kit_auth_google
+  - packages/biometrics/kit_biometrics
+  - packages/biometrics/kit_biometrics_local_auth
   - packages/crash/kit_crash
+  - packages/crash/kit_crash_appmetrica
+  - packages/crash/kit_crash_firebase
+  - packages/crash/kit_crash_sentry
+  - packages/debug/kit_debug_tools
+  - packages/firebase/kit_firebase_init
+  - packages/geo/kit_geo
+  - packages/geo/kit_geo_geolocator
+  - packages/http/kit_http
+  - packages/http/kit_http_dio
+  - packages/http/kit_http_http
+  - packages/llm/kit_llm
+  - packages/llm/kit_llm_local
+  - packages/llm/kit_llm_remote
+  - packages/logger/kit_logger
+  - packages/logger/kit_logger_talker
+  - packages/media/kit_media_picker
+  - packages/media/kit_media_picker_image_picker
+  - packages/navigation/kit_navigation
+  - packages/notifications/kit_notifications
+  - packages/notifications/kit_notifications_local
+  - packages/purchases/kit_purchases
+  - packages/purchases/kit_purchases_apphud
+  - packages/purchases/kit_purchases_store
+  - packages/push/kit_push
+  - packages/push/kit_push_fcm
+  - packages/review/kit_review
+  - packages/review/kit_review_in_app_review
+  - packages/settings/kit_locale
+  - packages/settings/kit_theme_mode
+  - packages/share/kit_share
+  - packages/share/kit_share_plus
+  - packages/socket/kit_socket
+  - packages/socket/kit_socket_channel
   - packages/state/kit_state
+  - packages/storage/kit_storage
+  - packages/storage/kit_storage_secure
+  - packages/storage/kit_storage_shared_preferences
 
 dev_dependencies:
   flutter_lints: ^6.0.0

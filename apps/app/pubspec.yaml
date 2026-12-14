@@ -9,6 +9,104 @@ environment:
 resolution: workspace
 
 dependencies:
+  kit_analytics:
+    path: ../../packages/analytics/kit_analytics
+  kit_analytics_amplitude:
+    path: ../../packages/analytics/kit_analytics_amplitude
+  kit_analytics_appmetrica:
+    path: ../../packages/analytics/kit_analytics_appmetrica
+  kit_analytics_facebook:
+    path: ../../packages/analytics/kit_analytics_facebook
+  kit_analytics_firebase:
+    path: ../../packages/analytics/kit_analytics_firebase
+  kit_app_info:
+    path: ../../packages/app_info/kit_app_info
+  kit_auth:
+    path: ../../packages/auth/kit_auth
+  kit_auth_apple:
+    path: ../../packages/auth/kit_auth_apple
+  kit_auth_google:
+    path: ../../packages/auth/kit_auth_google
+  kit_biometrics:
+    path: ../../packages/biometrics/kit_biometrics
+  kit_biometrics_local_auth:
+    path: ../../packages/biometrics/kit_biometrics_local_auth
+  kit_crash:
+    path: ../../packages/crash/kit_crash
+  kit_crash_appmetrica:
+    path: ../../packages/crash/kit_crash_appmetrica
+  kit_crash_firebase:
+    path: ../../packages/crash/kit_crash_firebase
+  kit_crash_sentry:
+    path: ../../packages/crash/kit_crash_sentry
+  kit_debug_tools:
+    path: ../../packages/debug/kit_debug_tools
+  kit_firebase_init:
+    path: ../../packages/firebase/kit_firebase_init
+  kit_geo:
+    path: ../../packages/geo/kit_geo
+  kit_geo_geolocator:
+    path: ../../packages/geo/kit_geo_geolocator
+  kit_http:
+    path: ../../packages/http/kit_http
+  kit_http_dio:
+    path: ../../packages/http/kit_http_dio
+  kit_http_http:
+    path: ../../packages/http/kit_http_http
+  kit_llm:
+    path: ../../packages/llm/kit_llm
+  kit_llm_local:
+    path: ../../packages/llm/kit_llm_local
+  kit_llm_remote:
+    path: ../../packages/llm/kit_llm_remote
+  kit_logger:
+    path: ../../packages/logger/kit_logger
+  kit_logger_talker:
+    path: ../../packages/logger/kit_logger_talker
+  kit_media_picker:
+    path: ../../packages/media/kit_media_picker
+  kit_media_picker_image_picker:
+    path: ../../packages/media/kit_media_picker_image_picker
+  kit_navigation:
+    path: ../../packages/navigation/kit_navigation
+  kit_notifications:
+    path: ../../packages/notifications/kit_notifications
+  kit_notifications_local:
+    path: ../../packages/notifications/kit_notifications_local
+  kit_purchases:
+    path: ../../packages/purchases/kit_purchases
+  kit_purchases_apphud:
+    path: ../../packages/purchases/kit_purchases_apphud
+  kit_purchases_store:
+    path: ../../packages/purchases/kit_purchases_store
+  kit_push:
+    path: ../../packages/push/kit_push
+  kit_push_fcm:
+    path: ../../packages/push/kit_push_fcm
+  kit_review:
+    path: ../../packages/review/kit_review
+  kit_review_in_app_review:
+    path: ../../packages/review/kit_review_in_app_review
+  kit_locale:
+    path: ../../packages/settings/kit_locale
+  kit_theme_mode:
+    path: ../../packages/settings/kit_theme_mode
+  kit_share:
+    path: ../../packages/share/kit_share
+  kit_share_plus:
+    path: ../../packages/share/kit_share_plus
+  kit_socket:
+    path: ../../packages/socket/kit_socket
+  kit_socket_channel:
+    path: ../../packages/socket/kit_socket_channel
+  kit_state:
+    path: ../../packages/state/kit_state
+  kit_storage:
+    path: ../../packages/storage/kit_storage
+  kit_storage_secure:
+    path: ../../packages/storage/kit_storage_secure
+  kit_storage_shared_preferences:
+    path: ../../packages/storage/kit_storage_shared_preferences
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -16,89 +114,13 @@ dependencies:
   intl: ^0.20.2
   material_ui: ^1.1.0
   depend: ^5.5.0
-  talker: ^5.3.0
-  shared_preferences: ^2.5.4
-  kit_logger:
-    path: ../../packages/logger/kit_logger
-  kit_storage:
-    path: ../../packages/storage/kit_storage
-  kit_analytics:
-    path: ../../packages/analytics/kit_analytics
-  kit_crash:
-    path: ../../packages/crash/kit_crash
-  kit_analytics_appmetrica:
-    path: ../../packages/analytics/kit_analytics_appmetrica
-  kit_analytics_amplitude:
-    path: ../../packages/analytics/kit_analytics_amplitude
-  kit_analytics_facebook:
-    path: ../../packages/analytics/kit_analytics_facebook
-  kit_crash_appmetrica:
-    path: ../../packages/crash/kit_crash_appmetrica
-  kit_crash_sentry:
-    path: ../../packages/crash/kit_crash_sentry
-  kit_firebase_init:
-    path: ../../packages/firebase/kit_firebase_init
-  kit_analytics_firebase:
-    path: ../../packages/analytics/kit_analytics_firebase
-  kit_crash_firebase:
-    path: ../../packages/crash/kit_crash_firebase
-  kit_push:
-    path: ../../packages/push/kit_push
-  kit_push_fcm:
-    path: ../../packages/push/kit_push_fcm
-  kit_http:
-    path: ../../packages/http/kit_http
-  kit_socket:
-    path: ../../packages/socket/kit_socket
-  kit_review:
-    path: ../../packages/review/kit_review
-  kit_share:
-    path: ../../packages/share/kit_share
-  kit_biometrics:
-    path: ../../packages/biometrics/kit_biometrics
-  kit_geo:
-    path: ../../packages/geo/kit_geo
-  kit_media_picker:
-    path: ../../packages/media/kit_media_picker
-  kit_local_notifications:
-    path: ../../packages/notifications/kit_local_notifications
-  flutter_local_notifications: ^23.0.4
-  kit_purchases:
-    path: ../../packages/purchases/kit_purchases
-  kit_purchases_store:
-    path: ../../packages/purchases/kit_purchases_store
-  kit_purchases_apphud:
-    path: ../../packages/purchases/kit_purchases_apphud
-  kit_auth:
-    path: ../../packages/auth/kit_auth
-  kit_auth_apple:
-    path: ../../packages/auth/kit_auth_apple
-  kit_auth_google:
-    path: ../../packages/auth/kit_auth_google
-  kit_llm:
-    path: ../../packages/llm/kit_llm
-  kit_llm_remote:
-    path: ../../packages/llm/kit_llm_remote
-  kit_llm_local:
-    path: ../../packages/llm/kit_llm_local
-  kit_theme_mode:
-    path: ../../packages/settings/kit_theme_mode
-  kit_locale:
-    path: ../../packages/settings/kit_locale
-  kit_navigation:
-    path: ../../packages/navigation/kit_navigation
-  kit_debug_tools:
-    path: ../../packages/debug/kit_debug_tools
-  kit_app_info:
-    path: ../../packages/app_info/kit_app_info
-  kit_state:
-    path: ../../packages/state/kit_state
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_secure_storage: ^11.2.0
+  shared_preferences: ^2.5.4
 
 flutter:
   uses-material-design: true

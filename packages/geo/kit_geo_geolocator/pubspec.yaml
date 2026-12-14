@@ -1,0 +1,16 @@
+name: kit_geo_geolocator
+description: GeoService over geolocator.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  kit_geo:
+    path: ../../geo/kit_geo
+  geolocator: ^14.0.2
+
+dev_dependencies:
+  test: ^1.26.0

@@ -1,19 +1,15 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:in_app_review/in_app_review.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_storage/kit_storage.dart';
+import 'package:test/test.dart';
 
-class _FakeReview implements InAppReview {
+class _FakeReview implements StoreReview {
   int requests = 0;
   @override
   Future<bool> isAvailable() async => true;
   @override
   Future<void> requestReview() async => requests++;
   @override
-  Future<void> openStoreListing({
-    String? appStoreId,
-    String? microsoftStoreId,
-  }) async {}
+  Future<void> openStoreListing({String? appStoreId}) async {}
 }
 
 void main() {
@@ -24,7 +20,7 @@ void main() {
       final fake = _FakeReview();
       final review = ReviewService(
         MockKeyValueStorage(),
-        review: fake,
+        store: fake,
         now: () => now,
         cooldown: const Duration(days: 7),
       );

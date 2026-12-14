@@ -1,7 +1,7 @@
 /// Where the app writes what it is doing.
 ///
-/// Nothing here names a package. The logger a debug build runs is
-/// `TalkerAppLogger`; another is one more implementation of this, and
+/// Nothing here names a package. The app's logger comes from an adapter
+/// package (`kit_logger_talker`); another is one more implementation of this, and
 /// nothing that writes to it changes.
 ///
 /// An entry may name a [LogChannel] - a part of the app a viewer can show on

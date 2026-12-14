@@ -1,6 +1,6 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import 'key_value_storage.dart';
+import 'package:kit_storage/kit_storage.dart';
 
 /// [KeyValueStorage] over the Keychain / Keystore, for tokens and secrets.
 final class SecureKeyValueStorage extends KeyValueStorage {

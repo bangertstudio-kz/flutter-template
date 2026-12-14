@@ -1,4 +1,3 @@
-import 'package:in_app_review/in_app_review.dart';
 import 'package:kit_storage/kit_storage.dart';
 
 /// Asks for a store review, at most once per [cooldown].
@@ -8,14 +7,14 @@ import 'package:kit_storage/kit_storage.dart';
 class ReviewService {
   ReviewService(
     this._storage, {
-    InAppReview? review,
+    required StoreReview store,
     DateTime Function()? now,
     this.cooldown = const Duration(days: 7),
-  }) : _review = review ?? InAppReview.instance,
+  }) : _review = store,
        _now = now ?? DateTime.now;
 
   final KeyValueStorage _storage;
-  final InAppReview _review;
+  final StoreReview _review;
   final DateTime Function() _now;
   final Duration cooldown;
 
@@ -41,4 +40,11 @@ class ReviewService {
   /// Opens the store page directly, e.g. from a "Rate us" settings row.
   Future<void> openStore({String? appStoreId}) =>
       _review.openStoreListing(appStoreId: appStoreId);
+}
+
+/// The store's review sheet. Providers live in `kit_review_<provider>`.
+abstract interface class StoreReview {
+  Future<bool> isAvailable();
+  Future<void> requestReview();
+  Future<void> openStoreListing({String? appStoreId});
 }

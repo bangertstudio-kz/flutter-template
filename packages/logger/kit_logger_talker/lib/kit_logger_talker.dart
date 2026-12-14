@@ -1,6 +1,9 @@
-import 'app_logger.dart';
+import 'package:kit_logger/kit_logger.dart';
 
 import 'package:talker/talker.dart';
+
+// The debug log screen needs the Talker itself.
+export 'package:talker/talker.dart' show Talker, TalkerSettings;
 
 /// [AppLogger] over Talker.
 ///

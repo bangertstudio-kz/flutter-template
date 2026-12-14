@@ -1,11 +1,11 @@
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_auth/kit_auth.dart';
 import 'package:kit_auth_apple/kit_auth_apple.dart';
 import 'package:kit_auth_google/kit_auth_google.dart';
 import 'package:kit_biometrics/kit_biometrics.dart';
+import 'package:kit_biometrics_local_auth/kit_biometrics_local_auth.dart';
 import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
 import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
 import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
@@ -16,27 +16,35 @@ import 'package:kit_crash_firebase/kit_crash_firebase.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_firebase_init/kit_firebase_init.dart';
 import 'package:kit_geo/kit_geo.dart';
+import 'package:kit_geo_geolocator/kit_geo_geolocator.dart';
 import 'package:kit_http/kit_http.dart';
-import 'package:kit_local_notifications/kit_local_notifications.dart';
+import 'package:kit_http_dio/kit_http_dio.dart';
 import 'package:kit_llm/kit_llm.dart';
 import 'package:kit_llm_local/kit_llm_local.dart';
 import 'package:kit_llm_remote/kit_llm_remote.dart';
 import 'package:kit_locale/kit_locale.dart';
 import 'package:kit_logger/kit_logger.dart';
+import 'package:kit_logger_talker/kit_logger_talker.dart';
 import 'package:kit_media_picker/kit_media_picker.dart';
+import 'package:kit_media_picker_image_picker/kit_media_picker_image_picker.dart';
+import 'package:kit_notifications/kit_notifications.dart';
+import 'package:kit_notifications_local/kit_notifications_local.dart';
 import 'package:kit_purchases/kit_purchases.dart';
 import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:kit_push_fcm/kit_push_fcm.dart';
 import 'package:kit_review/kit_review.dart';
+import 'package:kit_review_in_app_review/kit_review_in_app_review.dart';
 import 'package:kit_share/kit_share.dart';
+import 'package:kit_share_plus/kit_share_plus.dart';
 import 'package:kit_socket/kit_socket.dart';
+import 'package:kit_socket_channel/kit_socket_channel.dart';
 import 'package:kit_storage/kit_storage.dart';
+import 'package:kit_storage_secure/kit_storage_secure.dart';
+import 'package:kit_storage_shared_preferences/kit_storage_shared_preferences.dart';
 import 'package:kit_theme_mode/kit_theme_mode.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:talker/talker.dart';
 
 import '../bootstrap.dart';
 import '../env/app_env.dart';
@@ -194,7 +202,7 @@ Future<AppContainer> buildAppContainer(
     if (firebase) FirebaseCrash(),
   ], logger: log);
 
-  final storage = SharedKeyValueStorage(await SharedPreferences.getInstance());
+  final storage = await SharedKeyValueStorage.create();
 
   return AppContainer(
     logger: log,
@@ -206,12 +214,12 @@ Future<AppContainer> buildAppContainer(
     http: DioHttpClient(baseUrl: env.apiBaseUrl)
       ..addInterceptor(LoggingInterceptor(log)),
     socket: const WebSocketService(),
-    review: ReviewService(storage),
-    share: ShareService.forPlatform(),
+    review: ReviewService(storage, store: const InAppStoreReview()),
+    share: kIsWeb ? const ClipboardShareService() : const SystemShareService(),
     biometrics: LocalAuthBiometrics(),
     geo: const GeolocatorGeoService(),
     mediaPicker: ImagePickerMediaPicker(),
-    notifications: LocalNotifications(FlutterLocalNotificationsPlugin()),
+    notifications: FlutterLocalNotifications(),
     purchases:
         wire(
           'ApphudPurchases',
@@ -239,8 +247,10 @@ Future<AppContainer> buildAppContainer(
       'RemoteLlm',
       env.llmApiKey,
       () => switch (url('LLM_BASE_URL', env.llmBaseUrl)) {
+        // A client of its own: the backend's interceptors stay off it.
         final base? => RemoteLlm(
-          baseUrl: base,
+          http: DioHttpClient(baseUrl: '$base')
+            ..addInterceptor(LoggingInterceptor(log)),
           apiKey: env.llmApiKey,
           model: env.llmModel,
         ),

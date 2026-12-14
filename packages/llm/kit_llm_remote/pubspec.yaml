@@ -1,5 +1,5 @@
 name: kit_llm_remote
-description: OpenAI-compatible chat completions engine for kit_llm, streamed over SSE.
+description: OpenAI-compatible chat completions engine for kit_llm, streamed over SSE through kit_http.
 publish_to: none
 
 environment:
@@ -8,7 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
-  http: ^1.6.0
+  kit_http:
+    path: ../../http/kit_http
   kit_llm:
     path: ../kit_llm
 

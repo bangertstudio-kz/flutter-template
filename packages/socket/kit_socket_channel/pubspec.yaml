@@ -1,0 +1,16 @@
+name: kit_socket_channel
+description: SocketService over web_socket_channel.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  kit_socket:
+    path: ../../socket/kit_socket
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  test: ^1.26.0

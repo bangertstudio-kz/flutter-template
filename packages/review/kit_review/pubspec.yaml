@@ -1,5 +1,5 @@
 name: kit_review
-description: In-app review with a cooldown between asks.
+description: Asks for a store review at most once per cooldown; StoreReview interface.
 publish_to: none
 
 environment:
@@ -8,12 +8,8 @@ environment:
 resolution: workspace
 
 dependencies:
-  flutter:
-    sdk: flutter
-  in_app_review: ^2.0.11
   kit_storage:
     path: ../../storage/kit_storage
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
+  test: ^1.26.0

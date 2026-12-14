@@ -1,14 +1,15 @@
 # kit_media_picker
 
-`MediaPicker`: `pickImages(max:)`, `takePhoto()` → `XFile`, downscaled to `maxSide` px, over image_picker. A custom in-app gallery (photo_manager) is app UI and is not part of the template.
+`MediaPicker`: `pickImages(max:)`, `takePhoto()` → `XFile` (cross_file, re-exported).
 
-Native setup: iOS `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription` in `Info.plist`.
+Pure interface, no SDK. Providers: `kit_media_picker_image_picker` — the app picks one in
+`apps/app/lib/di/app_container.dart`; swap it there, nothing else changes. Another provider is one
+more `kit_media_picker_<name>` package implementing the interface.
 
-Remove:
-1. Delete `packages/media/kit_media_picker`.
-2. Drop `kit_media_picker` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove the `mediaPicker` field in `apps/app/lib/di/app_container.dart`.
-4. Delete `apps/app/lib/demo/media_tile.dart` and its line in `demo_screen.dart`.
-5. Delete the two usage strings.
+Remove (only together with its providers):
+1. Delete `packages/media/kit_media_picker` and its provider packages.
+2. Drop them from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove the `mediaPicker` field in `apps/app/lib/di/app_container.dart` and its demo tile in
+   `apps/app/lib/demo/` (plus its line in `demo_screen.dart`).
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
