@@ -1,0 +1,15 @@
+name: kit_crash
+description: Crash reporting interface with Multi, Noop, Logger and Mock implementations. Providers live in kit_crash_* packages.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  kit_logger:
+    path: ../../logger/kit_logger
+
+dev_dependencies:
+  test: ^1.26.0
