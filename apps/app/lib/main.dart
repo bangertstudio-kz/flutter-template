@@ -9,6 +9,7 @@ import 'bootstrap.dart';
 import 'demo/demo_screen.dart';
 import 'di/app_container.dart';
 import 'env/app_env.dart';
+import 'generated/app_localizations.dart';
 
 /// Where uncaught errors go. Null until the container is built.
 BaseCrash? _crash;
@@ -61,10 +62,30 @@ Future<void> _main() async {
   );
 }
 
+/// The brand color: the whole Material 3 scheme is generated from it.
+const _seed = Color(0xFF3B6EF5);
+
 class App extends StatelessWidget {
   const App({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const MaterialApp(title: 'Template', home: DemoScreen());
+  Widget build(BuildContext context) {
+    final c = DependencyProvider.of<AppContainer>(context, listen: false);
+    return ListenableBuilder(
+      listenable: Listenable.merge([c.themeMode, c.locale]),
+      builder: (context, _) => MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        theme: ThemeData(colorSchemeSeed: _seed),
+        darkTheme: ThemeData(
+          colorSchemeSeed: _seed,
+          brightness: Brightness.dark,
+        ),
+        themeMode: c.themeMode.value,
+        locale: c.locale.value,
+        supportedLocales: supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const DemoScreen(),
+      ),
+    );
+  }
 }

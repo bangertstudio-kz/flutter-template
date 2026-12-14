@@ -5,6 +5,11 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/app_info/kit_app_info
+  - packages/debug/kit_debug_tools
+  - packages/navigation/kit_navigation
+  - packages/settings/kit_locale
+  - packages/settings/kit_theme_mode
   - packages/llm/kit_llm_local
   - packages/llm/kit_llm_remote
   - packages/llm/kit_llm

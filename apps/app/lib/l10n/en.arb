@@ -1,0 +1,9 @@
+{
+  "@@locale": "en",
+  "appTitle": "Template",
+  "settingsTheme": "Theme",
+  "settingsLanguage": "Language",
+  "settingsSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark"
+}

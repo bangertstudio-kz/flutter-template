@@ -1,0 +1,9 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Шаблон",
+  "settingsTheme": "Тема",
+  "settingsLanguage": "Язык",
+  "settingsSystem": "Системная",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная"
+}

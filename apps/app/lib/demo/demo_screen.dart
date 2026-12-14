@@ -1,6 +1,11 @@
+import 'package:app/di/app_container.dart';
+import 'package:app/generated/app_localizations.dart';
+import 'package:depend/depend.dart';
+import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'analytics_tile.dart';
+import 'app_info_tile.dart';
 import 'share_tile.dart';
 import 'sign_in_tile.dart';
 import 'review_tile.dart';
@@ -14,11 +19,15 @@ import 'http_tile.dart';
 import 'llm_tile.dart';
 import 'logger_tile.dart';
 import 'push_tile.dart';
+import 'settings_tiles.dart';
 import 'state_tile.dart';
 
 /// One tile per kit_ package. Removing a package: delete its tile file and
 /// its line here.
 const demoTiles = <Widget>[
+  ThemeTile(),
+  LanguageTile(),
+  AppInfoTile(),
   LoggerTile(),
   AnalyticsTile(),
   CrashTile(),
@@ -40,10 +49,19 @@ class DemoScreen extends StatelessWidget {
   const DemoScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Template')),
-    body: ListView(children: demoTiles),
-  );
+  Widget build(BuildContext context) {
+    final talker = DependencyProvider.of<AppContainer>(
+      context,
+      listen: false,
+    ).talker;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context).appTitle),
+        actions: [if (talker != null) DebugButton(talker: talker)],
+      ),
+      body: ListView(children: demoTiles),
+    );
+  }
 }
 
 /// A row with a title, a subtitle and one action button.

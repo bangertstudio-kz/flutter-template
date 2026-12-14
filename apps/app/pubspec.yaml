@@ -11,6 +11,9 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
   material_ui: ^1.1.0
   depend: ^5.5.0
   talker: ^5.3.0
@@ -78,6 +81,16 @@ dependencies:
     path: ../../packages/llm/kit_llm_remote
   kit_llm_local:
     path: ../../packages/llm/kit_llm_local
+  kit_theme_mode:
+    path: ../../packages/settings/kit_theme_mode
+  kit_locale:
+    path: ../../packages/settings/kit_locale
+  kit_navigation:
+    path: ../../packages/navigation/kit_navigation
+  kit_debug_tools:
+    path: ../../packages/debug/kit_debug_tools
+  kit_app_info:
+    path: ../../packages/app_info/kit_app_info
   kit_state:
     path: ../../packages/state/kit_state
 
@@ -89,3 +102,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true

@@ -13,9 +13,11 @@ import 'package:kit_http/kit_http.dart';
 import 'package:kit_local_notifications/kit_local_notifications.dart';
 import 'package:kit_llm_local/kit_llm_local.dart';
 import 'package:kit_llm_remote/kit_llm_remote.dart';
+import 'package:kit_locale/kit_locale.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_share/kit_share.dart';
+import 'package:kit_theme_mode/kit_theme_mode.dart';
 import 'package:kit_purchases/kit_purchases.dart';
 import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
@@ -61,6 +63,8 @@ void main() {
       expect(c.push, isA<NoopPush>());
       expect(c.http, isA<DioHttpClient>());
       expect(c.review, isA<ReviewService>());
+      expect(c.themeMode, isA<ThemeModeController>());
+      expect(c.locale, isA<LocaleController>());
       expect(c.notifications, isA<LocalNotifications>());
       expect(c.share, isA<SystemShareService>());
     },

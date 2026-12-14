@@ -21,6 +21,7 @@ import 'package:kit_local_notifications/kit_local_notifications.dart';
 import 'package:kit_llm/kit_llm.dart';
 import 'package:kit_llm_local/kit_llm_local.dart';
 import 'package:kit_llm_remote/kit_llm_remote.dart';
+import 'package:kit_locale/kit_locale.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_media_picker/kit_media_picker.dart';
 import 'package:kit_purchases/kit_purchases.dart';
@@ -32,6 +33,8 @@ import 'package:kit_review/kit_review.dart';
 import 'package:kit_share/kit_share.dart';
 import 'package:kit_socket/kit_socket.dart';
 import 'package:kit_storage/kit_storage.dart';
+import 'package:kit_theme_mode/kit_theme_mode.dart';
+import 'package:material_ui/material_ui.dart' show Locale;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker/talker.dart';
 
@@ -59,6 +62,9 @@ class AppContainer extends DependencyContainer {
     required this.signIn,
     required this.llm,
     required this.localLlm,
+    required this.themeMode,
+    required this.locale,
+    this.talker,
   });
 
   final AppLogger logger;
@@ -85,7 +91,16 @@ class AppContainer extends DependencyContainer {
 
   /// On-device LLM, or null without `LLM_LOCAL_MODEL_URL` (and on web).
   final LocalLlm? localLlm;
+
+  final ThemeModeController themeMode;
+  final LocaleController locale;
+
+  /// The log behind [logger] when it is Talker: for the debug log screen.
+  final Talker? talker;
 }
+
+/// Languages the app ships ARB files for (`lib/l10n`).
+const supportedLocales = [Locale('ru'), Locale('en')];
 
 /// The one place providers are wired: one line per adapter.
 ///
@@ -96,11 +111,10 @@ Future<AppContainer> buildAppContainer(
   required bool isMobile,
   AppLogger? logger,
 }) async {
-  final log =
-      logger ??
-      TalkerAppLogger(
-        Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode)),
-      );
+  final talker = logger == null
+      ? Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode))
+      : null;
+  final log = logger ?? TalkerAppLogger(talker!);
 
   /// [make] when [key] is set (and the SDK runs here), else null + a warning.
   T? wire<T>(
@@ -228,5 +242,8 @@ Future<AppContainer> buildAppContainer(
             env.llmLocalModelUrl,
             () => LocalLlm(modelUrl: Uri.parse(env.llmLocalModelUrl)),
           ),
+    themeMode: ThemeModeController(storage),
+    locale: LocaleController(storage, supportedLocales),
+    talker: talker,
   );
 }

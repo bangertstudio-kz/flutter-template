@@ -1,0 +1,13 @@
+name: kit_navigation
+description: LocationsScope for feature route interfaces, app links and a not-found screen.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0

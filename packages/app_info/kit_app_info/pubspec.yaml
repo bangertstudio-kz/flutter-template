@@ -1,0 +1,13 @@
+name: kit_app_info
+description: App version/build and the build flavor.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  package_info_plus: ^10.2.2
