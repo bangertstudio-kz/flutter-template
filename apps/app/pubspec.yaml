@@ -66,6 +66,12 @@ dependencies:
     path: ../../packages/purchases/kit_purchases_store
   kit_purchases_apphud:
     path: ../../packages/purchases/kit_purchases_apphud
+  kit_auth:
+    path: ../../packages/auth/kit_auth
+  kit_auth_apple:
+    path: ../../packages/auth/kit_auth_apple
+  kit_auth_google:
+    path: ../../packages/auth/kit_auth_google
   kit_state:
     path: ../../packages/state/kit_state
 

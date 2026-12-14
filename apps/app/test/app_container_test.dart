@@ -26,6 +26,7 @@ const _allKeys = AppEnv(
   facebookEnabled: true,
   sentryDsn: 'https://k@example.com/1',
   apphudKey: 'k',
+  googleServerClientId: 'k',
 );
 
 void main() {
@@ -123,4 +124,22 @@ void main() {
       );
     },
   );
+
+  test('sign-in: Google with a server client id; nothing off mobile', () async {
+    final log = MockAppLogger();
+    final mobile = await buildAppContainer(
+      _allKeys,
+      isMobile: true,
+      logger: log,
+    );
+    expect(mobile.signIn.map((p) => p.id), [
+      'google',
+    ]); // tests run as Android: no Apple
+    final desktop = await buildAppContainer(
+      _allKeys,
+      isMobile: false,
+      logger: log,
+    );
+    expect(desktop.signIn, isEmpty);
+  });
 }

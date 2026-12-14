@@ -5,6 +5,9 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/auth/kit_auth_google
+  - packages/auth/kit_auth_apple
+  - packages/auth/kit_auth
   - packages/purchases/kit_purchases_apphud
   - packages/purchases/kit_purchases_store
   - packages/purchases/kit_purchases

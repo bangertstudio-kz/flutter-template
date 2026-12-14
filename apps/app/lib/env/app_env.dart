@@ -15,6 +15,8 @@ class AppEnv {
     this.apiBaseUrl = 'https://example.com',
     this.apphudKey = '',
     this.productIds = '',
+    this.googleIosClientId = '',
+    this.googleServerClientId = '',
   });
 
   /// The values passed at build time.
@@ -41,7 +43,11 @@ class AppEnv {
         defaultValue: 'https://example.com',
       ),
       apphudKey = const String.fromEnvironment('APPHUD_KEY'),
-      productIds = const String.fromEnvironment('PRODUCT_IDS');
+      productIds = const String.fromEnvironment('PRODUCT_IDS'),
+      googleIosClientId = const String.fromEnvironment('GOOGLE_IOS_CLIENT_ID'),
+      googleServerClientId = const String.fromEnvironment(
+        'GOOGLE_SERVER_CLIENT_ID',
+      );
 
   final String appmetricaKey;
   final String amplitudeKey;
@@ -62,6 +68,11 @@ class AppEnv {
 
   /// Store product ids, comma-separated, e.g. `pro_monthly,pro_yearly`.
   final String productIds;
+
+  /// Google Sign-In: the iOS OAuth client, and your backend's web client
+  /// (without it Android returns no id token).
+  final String googleIosClientId;
+  final String googleServerClientId;
 
   Set<String> get productIdSet => {
     for (final id in productIds.split(','))

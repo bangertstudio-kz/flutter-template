@@ -1,0 +1,15 @@
+name: kit_auth_apple
+description: Sign in with Apple provider for kit_auth.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_auth:
+    path: ../kit_auth
+  sign_in_with_apple: ^7.0.1

@@ -12,5 +12,7 @@
   "FIREBASE_IOS_BUNDLE_ID": "",
   "API_BASE_URL": "https://example.com",
   "APPHUD_KEY": "",
-  "PRODUCT_IDS": ""
+  "PRODUCT_IDS": "",
+  "GOOGLE_IOS_CLIENT_ID": "",
+  "GOOGLE_SERVER_CLIENT_ID": ""
 }

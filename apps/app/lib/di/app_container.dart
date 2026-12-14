@@ -2,6 +2,9 @@ import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:kit_analytics/kit_analytics.dart';
+import 'package:kit_auth/kit_auth.dart';
+import 'package:kit_auth_apple/kit_auth_apple.dart';
+import 'package:kit_auth_google/kit_auth_google.dart';
 import 'package:kit_biometrics/kit_biometrics.dart';
 import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
 import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
@@ -50,6 +53,7 @@ class AppContainer extends DependencyContainer {
     required this.mediaPicker,
     required this.notifications,
     required this.purchases,
+    required this.signIn,
   });
 
   final AppLogger logger;
@@ -67,6 +71,9 @@ class AppContainer extends DependencyContainer {
   final MediaPicker mediaPicker;
   final LocalNotifications notifications;
   final PurchasesService purchases;
+
+  /// The sign-in buttons to show, in order.
+  final List<SignInProvider> signIn;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -179,5 +186,20 @@ Future<AppContainer> buildAppContainer(
           mobileOnly: true,
         ) ??
         (isMobile ? StorePurchases() : const NoopPurchases()),
+    signIn: [
+      if (isMobile && defaultTargetPlatform == TargetPlatform.iOS)
+        const AppleSignIn(),
+      ?wire(
+        'GoogleSignInProvider',
+        env.googleServerClientId,
+        () => GoogleSignInProvider(
+          clientId: env.googleIosClientId.isEmpty
+              ? null
+              : env.googleIosClientId,
+          serverClientId: env.googleServerClientId,
+        ),
+        mobileOnly: true,
+      ),
+    ],
   );
 }

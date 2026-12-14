@@ -1,0 +1,9 @@
+name: kit_auth
+description: Sign-in provider interface that returns the provider id token; the backend exchange stays in the app.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
