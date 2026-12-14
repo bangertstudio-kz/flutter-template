@@ -61,4 +61,5 @@ workspace:
   - packages/storage/kit_storage_shared_preferences
 
 dev_dependencies:
+  dependency_graph: ^0.4.1
   flutter_lints: ^6.0.0

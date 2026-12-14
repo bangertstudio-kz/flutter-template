@@ -1,20 +1,85 @@
-# Flutter template
+# 🧩 Flutter Template
 
-A pub workspace of small infrastructure packages plus an example app that wires them all.
-Every concern is a pure interface package; every provider (dio, package:http, Talker,
-shared_preferences, Amplitude, Sentry, Apphud…) is its own adapter package `kit_<concern>_<provider>`.
-Swapping dio for package:http (or chopper: one more `kit_http_chopper` extending
-`InterceptedHttpClient`) is one line in `app_container.dart`. Delete what you don't need: its SDK leaves the build with it.
+**An AI-native Flutter starter made of small, swappable packages.** Analytics, crash reporting,
+logging, HTTP, storage, push (Firebase and Huawei), purchases, sign-in, LLM, a debug menu and more:
+everything an app needs on day one, already wired in an example app. Keep what you need, delete the
+rest, and its SDK leaves the build with it.
+
+---
+
+## Features 🚀
+
+- **AI-native:** every package ships a `CLAUDE.md` written for AI agents (how to depend, wire, use
+  it, and the rules not to break), next to a `README.md` for people. The root [`AGENTS.md`](AGENTS.md)
+  explains the whole workspace. Claude Code, Cursor or Codex can add a feature or a new provider
+  without guessing.
+- **Interface + provider packages:** every concern is a pure-Dart interface (`kit_http`), and every
+  library is its own package (`kit_http_dio`, `kit_http_http`). Swapping dio for package:http, or
+  Talker for another logger, is **one line**.
+- **One place names the SDKs:** `apps/app/lib/di/app_container.dart`. Features only see interfaces.
+- **Starts with no keys:** every adapter whose key is empty is skipped with a warning; a failing SDK
+  never blocks startup.
+- **Fan-out with isolation:** analytics and crash events go to every provider; one failing provider
+  never breaks the others.
+- **Debug menu:** a floating button over the whole app with the Talker log, every HTTP call (Peek)
+  and a map of all screens (map_route). Gone in prod builds.
+- **No UI lock-in:** packages give controllers and services, never widgets. Your design stays yours.
+- **No cycles, checked:** the dependency graph below is generated from the code (`make graph`).
+
+---
+
+## Table of Contents
+
+- [Architecture](#architecture)
+- [AI-native docs](#ai-native-docs)
+- [Run](#run)
+- [How it fits together](#how-it-fits-together)
+- [Debug menu](#debug-menu)
+- [Adding a provider](#adding-a-provider)
+- [Removing a package](#removing-a-package)
+- [Package catalog](#package-catalog)
+
+---
+
+## Architecture
+
+![Dependency graph of the workspace](docs/images/dependency_graph.png)
+
+The app (green) is the only node that touches providers. Each provider package (`kit_http_dio`,
+`kit_crash_sentry`...) points only at its interface (`kit_http`, `kit_crash`...), and interfaces
+point only at other interfaces (`kit_http` → `kit_logger`). **No cycles:** no two packages
+depend on each other (the graph counts 0).
 
 ```
-apps/app/                       example app (macOS only; add a platform with
-                                `flutter create --platforms=ios,android .` in apps/app);
-                                one container, one demo tile per package
-packages/<concern>/<package>/   kit_* packages (see the catalog)
+apps/app/                       example app: one container, one demo tile per package
+                                (macOS only; add a platform with
+                                `flutter create --platforms=ios,android .` in apps/app)
+packages/<concern>/kit_<concern>              interface: pure Dart, Noop/Mock included
+packages/<concern>/kit_<concern>_<provider>   one library each: dio, sentry, talker...
 env/example.json                every key the app reads, all empty
+AGENTS.md                       rules for AI agents; every package has its own CLAUDE.md
 ```
 
-AI agents: start with [`AGENTS.md`](AGENTS.md); every package has its own `CLAUDE.md`.
+Regenerate the interactive graph (drag nodes, open a package, see external libraries):
+
+```sh
+make graph   # build/dependency_graph/index.html
+```
+
+---
+
+## AI-native docs
+
+| File | For | What is in it |
+|---|---|---|
+| [`AGENTS.md`](AGENTS.md) | agents, whole repo | architecture rules, how to add a provider or a concern, how to verify |
+| `CLAUDE.md` (root) | Claude Code | `@AGENTS.md` |
+| `packages/*/*/CLAUDE.md` | agents, one package | **Depend** (pubspec line), **Wire** (container line), **Use** (snippet), **Rules** |
+| `packages/*/*/README.md` | people | features, installation, step-by-step usage, platform setup, removing |
+
+Claude Code loads a package's `CLAUDE.md` by itself when it works inside that folder.
+
+---
 
 ## Run
 
@@ -27,7 +92,9 @@ make analyze && make test
 
 With every key empty the app still starts: each adapter whose key is missing is skipped with a
 warning in the log, and Firebase is not initialized. Mobile-only SDKs (AppMetrica, Apphud, Facebook,
-Firebase, local_auth) are skipped on desktop and web.
+Firebase, Huawei Push) are skipped on desktop and web.
+
+---
 
 ## How it fits together
 
@@ -35,10 +102,42 @@ Firebase, local_auth) are skipped on desktop and web.
   `buildAppContainer(env, isMobile:)`: **the only file that names providers**, one line each.
 - `apps/app/lib/env/app_env.dart` — every key, read from `--dart-define-from-file`.
 - `apps/app/lib/main.dart` — error zones (`runZonedGuarded`, `FlutterError.onError`,
-  `PlatformDispatcher.onError` → crash reporting) and `optional(step, …)` startup steps that log a
-  failure and let the app start anyway.
-- `apps/app/lib/demo/` — one tile file per package, listed in `demo_screen.dart`.
+  `PlatformDispatcher.onError` → crash reporting), the debug overlay over every screen.
+- `apps/app/lib/bootstrap.dart` — `initServices`: every SDK `initialize` as an `optional(step, …)`
+  that logs a failure and lets the app start anyway.
+- `apps/app/lib/demo/` — one tile per package, listed in `demo_screen.dart`: your own widgets on
+  top of the packages' controllers.
 - State: `ChangeNotifier` + `kit_state` (`RequestNotifier`, `PaginatedListNotifier`, `NotifierScope`).
+
+---
+
+## Debug menu
+
+In debug builds and the `dev` flavor a bug button floats over every screen (drag it anywhere). It
+opens:
+
+| Row | Package | Shows |
+|---|---|---|
+| Logs | `kit_debug_talker` | everything written through `AppLogger`: HTTP, analytics, crashes, your lines |
+| Network | `kit_debug_peek` | every HTTP call of every `kit_http` client, with bodies, timings, cURL / HAR export, secrets masked |
+| Routes | `kit_debug_map_route` | every screen as a list and a graph; open any one with test arguments |
+
+A new row is one class implementing `DebugTool`.
+
+---
+
+## Adding a provider
+
+Say, chopper for HTTP:
+
+1. `packages/http/kit_http_chopper/` with a class extending `InterceptedHttpClient` (one method,
+   `transport`), a `README.md` and a `CLAUDE.md`.
+2. Add it to the root `pubspec.yaml` `workspace:` and to `apps/app/pubspec.yaml`.
+3. Change the `http:` line in `app_container.dart`.
+
+Interceptors, retries, logging, Peek and every repository keep working unchanged.
+
+---
 
 ## Removing a package
 
@@ -47,13 +146,13 @@ Firebase, local_auth) are skipped on desktop and web.
 3. Remove it from `apps/app/pubspec.yaml`.
 4. Remove its line(s) in `apps/app/lib/di/app_container.dart` (and its keys in `AppEnv` and
    `env/example.json`, and any native keys its README lists).
-5. Delete `apps/app/lib/demo/<package>_tile.dart` and its line in `demo_screen.dart`.
-6. Delete its mentions in `apps/app/test/app_container_test.dart` (import, key in `_allKeys`, type in
-   the expectations).
+5. Delete its demo tile in `apps/app/lib/demo/` and its line in `demo_screen.dart`.
+6. Delete its mentions in `apps/app/test/app_container_test.dart`.
 
 Then `make get && make analyze`. Each package's README lists its exact lines. Interface packages
-(`kit_analytics`, `kit_crash`, `kit_push`, `kit_purchases`, `kit_auth`, `kit_llm`) go only together
-with their adapters.
+go only together with their providers.
+
+---
 
 ## Package catalog
 

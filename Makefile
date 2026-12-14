@@ -1,7 +1,7 @@
 # Every workspace member: apps/* and packages/<concern>/<pkg>.
 MEMBERS := $(wildcard apps/*) $(wildcard packages/*/*)
 
-.PHONY: get analyze test format
+.PHONY: get analyze test format graph
 
 get:
 	flutter pub get
@@ -20,3 +20,7 @@ test:
 	  if grep -q 'sdk: flutter' $$m/pubspec.yaml; then (cd $$m && flutter test); \
 	  else (cd $$m && dart test); fi; \
 	done
+
+# Who depends on whom: an interactive page in build/dependency_graph/index.html
+graph:
+	dart run dependency_graph
