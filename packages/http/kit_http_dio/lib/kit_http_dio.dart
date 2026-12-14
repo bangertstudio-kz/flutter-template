@@ -39,7 +39,11 @@ final class DioHttpClient extends InterceptedHttpClient {
       response = await _dio.request<Object?>(
         request.path,
         data: await _body(request),
-        queryParameters: request.queryParameters,
+        queryParameters: {
+          for (final MapEntry(:key, :value)
+              in (request.queryParameters ?? const {}).entries)
+            key: ?value,
+        },
         options: Options(
           method: request.method,
           headers: request.headers,

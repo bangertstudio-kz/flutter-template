@@ -36,6 +36,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loading => '…';
 
   @override
+  String get requestFailed => 'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
   String get actionSend => 'Отправить';
 
   @override

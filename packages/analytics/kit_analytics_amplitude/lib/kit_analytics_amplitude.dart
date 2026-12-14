@@ -6,14 +6,16 @@ import 'package:kit_analytics/kit_analytics.dart';
 
 /// [Analytics] over Amplitude.
 ///
-/// The SDK starts when this is constructed; events sent before it is ready
-/// are queued by Amplitude, not dropped.
+/// The SDK starts on the first call ([initialize] at startup), not when this
+/// is constructed; events sent before it is ready are queued by Amplitude.
 final class AmplitudeAnalytics implements Analytics {
-  /// Creates the provider and starts Amplitude with [apiKey].
-  AmplitudeAnalytics({required String apiKey})
-    : _amplitude = Amplitude(Configuration(apiKey: apiKey));
+  /// Creates the provider for [apiKey]; nothing talks to the SDK yet.
+  AmplitudeAnalytics({required this._apiKey});
 
-  final Amplitude _amplitude;
+  final String _apiKey;
+
+  // Lazy: the Amplitude constructor opens its platform channel.
+  late final Amplitude _amplitude = Amplitude(Configuration(apiKey: _apiKey));
 
   /// Waits for the SDK; throws a [StateError] when it failed to start.
   @override

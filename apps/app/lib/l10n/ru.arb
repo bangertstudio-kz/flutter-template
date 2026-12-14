@@ -16,6 +16,7 @@
     }
   },
   "loading": "…",
+  "requestFailed": "Что-то пошло не так. Попробуйте ещё раз.",
   "actionSend": "Отправить",
   "actionRecord": "Записать",
   "actionLog": "Записать",

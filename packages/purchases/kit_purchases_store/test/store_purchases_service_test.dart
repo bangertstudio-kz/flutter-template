@@ -112,6 +112,21 @@ void main() {
       expect(iap.completed, 1);
     });
 
+    test(
+      'a store channel error fails the buy and does not block the next',
+      () async {
+        iap.availableError = PlatformException(code: 'channel-error');
+        expect(await service.products({'pro'}), isEmpty);
+        expect(await service.buy('pro'), isA<PurchaseFailed>());
+
+        iap.availableError = null;
+        final answer = service.buy('pro');
+        await pumpEventQueue();
+        iap.emit('pro', PurchaseStatus.purchased);
+        expect(await answer, isA<PurchaseSuccess>());
+      },
+    );
+
     test('products is empty when the query fails', () async {
       iap.queryError = 'offline';
       expect(await service.products({'pro'}), isEmpty);
@@ -128,6 +143,7 @@ class _FakeIap implements InAppPurchase {
   PlatformException? buyError;
   PlatformException? completeError;
   String? queryError;
+  PlatformException? availableError;
 
   void emit(
     String id,
@@ -157,7 +173,10 @@ class _FakeIap implements InAppPurchase {
   Stream<List<PurchaseDetails>> get purchaseStream => updates.stream;
 
   @override
-  Future<bool> isAvailable() async => true;
+  Future<bool> isAvailable() async {
+    if (availableError case final e?) throw e;
+    return true;
+  }
 
   @override
   Future<ProductDetailsResponse> queryProductDetails(Set<String> ids) async =>

@@ -57,7 +57,13 @@ final class HttpHttpClient extends InterceptedHttpClient {
         headers: headers,
       );
     }
-    final body = _decode(request.responseType, await streamed.stream.toBytes());
+    final List<int> bytes;
+    try {
+      bytes = await streamed.stream.toBytes();
+    } on http.ClientException catch (error, stackTrace) {
+      throw _failure(HttpFailureKind.connection, request, error, stackTrace);
+    }
+    final body = _decode(request.responseType, bytes);
     if (!accepted) {
       throw HttpFailure(
         kind: HttpFailureKind.badResponse,

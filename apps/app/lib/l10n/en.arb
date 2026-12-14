@@ -8,6 +8,7 @@
   "themeDark": "Dark",
   "startupFailed": "The app failed to start.\n\n{error}",
   "loading": "…",
+  "requestFailed": "Something went wrong. Try again.",
   "actionSend": "Send",
   "actionRecord": "Record",
   "actionLog": "Log",

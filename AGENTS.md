@@ -40,7 +40,8 @@ next to a `README.md` for people. Read the package's `CLAUDE.md` before using or
   `DioHttpClient`, `TalkerLogger`, `SentryCrashReporter`, `FirebasePushService`,
   `SharePlusShareService`. Helpers: `Noop<Interface>`, `Mock<Interface>`, `Multi<Interface>`.
 - Interfaces are `abstract interface class` returning `Future` (never `FutureOr`, so a forgotten
-  `await` is a lint); each method's doc says whether it throws. Providers are `final class`,
+  `await` is a lint; exceptions: `CrashReporter.record`, which the zone handler calls synchronously,
+  and the `HttpInterceptor` hooks, so a sync interceptor stays sync); each method's doc says whether it throws. Providers are `final class`,
   `const` when they can be, and catch only their SDK's own exceptions.
 - Docs: Effective Dart, one-line summary on every public member.
 

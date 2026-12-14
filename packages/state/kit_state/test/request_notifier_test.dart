@@ -9,10 +9,13 @@ class _QueuedRequest extends RequestNotifier<String, String> {
   _QueuedRequest({super.crash, super.failureMessage});
 
   final pending = <String, Completer<String>>{};
+  var fetches = 0;
 
   @override
-  Future<String> fetch(String params) =>
-      (pending[params] = Completer<String>()).future;
+  Future<String> fetch(String params) {
+    fetches++;
+    return (pending[params] = Completer<String>()).future;
+  }
 }
 
 void main() {
@@ -57,6 +60,25 @@ void main() {
       notifier.pending['old']!.complete('OLD');
       await first;
       expect(notifier.value.dataOrNull, 'NEW');
+    });
+
+    test('the same request after a failure is sent again', () async {
+      final notifier = _QueuedRequest();
+      final first = notifier.request('a');
+      notifier.pending['a']!.completeError('down');
+      await first;
+      unawaited(notifier.request('a'));
+      expect(notifier.fetches, 2);
+    });
+
+    test('the same request while in flight is not sent again', () async {
+      final notifier = _QueuedRequest();
+      final first = notifier.request('pay');
+      final second = notifier.request('pay');
+      notifier.pending['pay']!.complete('PAID');
+      await Future.wait([first, second]);
+      expect(notifier.fetches, 1);
+      expect(notifier.value.dataOrNull, 'PAID');
     });
   });
 }

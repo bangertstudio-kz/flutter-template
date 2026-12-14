@@ -36,6 +36,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loading => '…';
 
   @override
+  String get requestFailed => 'Something went wrong. Try again.';
+
+  @override
   String get actionSend => 'Send';
 
   @override

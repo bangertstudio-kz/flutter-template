@@ -40,13 +40,7 @@ It implements the interface from [`kit_push_notification`](../kit_push_notificat
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-push: wire<PushService?>(
-      'HmsPushService',
-      env.hmsPush && defaultTargetPlatform == TargetPlatform.android ? 'on' : '',
-      HmsPushService.new,
-      mobileOnly: true,
-    ) ??
-    (firebase ? const FirebasePushService() : const NoopPushService()),
+push: w.wire('HmsPushService', HmsPushService.new, enabled: env.hmsPush && isAndroid) ?? (firebase ? const FirebasePushService() : const NoopPushService()),
 ```
 
 ### Step 2: Turn it on for the AppGallery build

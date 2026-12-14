@@ -31,6 +31,19 @@ DioHttpClient _client(Future<ResponseBody> Function(RequestOptions) answer) =>
 
 void main() {
   group('DioHttpClient', () {
+    test('skips null query values, like the interface says', () async {
+      Uri? sent;
+      final client = _client((o) async {
+        sent = o.uri;
+        return ResponseBody.fromString('{}', 200);
+      });
+      await client.get<Object?>(
+        '/items',
+        queryParameters: {'cursor': null, 'n': 2},
+      );
+      expect(sent?.query, 'n=2');
+    });
+
     test('maps a 401 to a badResponse failure', () async {
       final client = _client((_) async => ResponseBody.fromString('{}', 401));
       await expectLater(

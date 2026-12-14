@@ -30,6 +30,6 @@ class ItemsNotifier extends RequestNotifier<List<Item>, Null> {
 - Pagination: extend `PaginatedListNotifier<T, P>` and implement `fetchPage(ListParams<P>)` returning `ListData(items:, hasNextPage:)`; call `loadMore()` near the end of the list.
 - Per-id data: `KeyedNotifier<T>` with `fetch(id)`, `statusOf(id)`.
 - Several scopes at once: `MultiScope(wrappers: [...], child: ...)`.
-- `request` / `refresh`: the latest call wins; a slower earlier result is dropped. A failure is never thrown: it becomes `RequestError` / `ListError` and goes to `crash`.
+- `request` / `refresh`: the latest call wins; a slower earlier result is dropped. `request` with the same params (`==`) while one is in flight joins it (a double tap sends once): give `P` value equality (records do). A failure is never thrown: it becomes `RequestError` / `ListError` and goes to `crash`.
 - Localize error text with the constructor's `failureMessage: (error) => ...` (default: `defaultFailureMessage`, one English sentence). Pass the same function to every notifier.
 - `P` is any type (a record, a class, `Null` for no arguments).

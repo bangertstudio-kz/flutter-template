@@ -39,8 +39,13 @@ final class StorePurchasesService implements PurchasesService {
 
   @override
   Future<List<Product>> products(Set<String> ids) async {
-    if (!await _iap.isAvailable()) return const [];
-    final response = await _iap.queryProductDetails(ids);
+    final ProductDetailsResponse response;
+    try {
+      if (!await _iap.isAvailable()) return const [];
+      response = await _iap.queryProductDetails(ids);
+    } on PlatformException {
+      return const [];
+    }
     if (response.error != null) return const [];
     for (final d in response.productDetails) {
       _details[d.id] = d;

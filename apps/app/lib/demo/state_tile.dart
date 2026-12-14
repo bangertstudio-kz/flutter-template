@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// A request that takes half a second and counts how often it ran.
 class _DemoRequest extends RequestNotifier<int, Null> {
-  _DemoRequest({super.analytics, super.crash});
+  _DemoRequest({super.analytics, super.crash, super.failureMessage});
 
   int _runs = 0;
 
@@ -36,7 +36,12 @@ class _StateTileState extends State<StateTile> {
   void initState() {
     super.initState();
     final c = context.services;
-    _request = _DemoRequest(analytics: c.analytics, crash: c.crash);
+    _request = _DemoRequest(
+      analytics: c.analytics,
+      crash: c.crash,
+      // Read at failure time, when the context is mounted.
+      failureMessage: (_) => AppLocalizations.of(context).requestFailed,
+    );
   }
 
   @override

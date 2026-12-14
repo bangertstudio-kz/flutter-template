@@ -38,7 +38,7 @@ make get
 ```dart
 // app_container.dart
 debugTools: [
-  if (debugOn && talker != null) TalkerDebugTool(talker),
+  if (debugOn && logger == null) TalkerDebugTool(talker),
   if (peek != null) PeekDebugTool(peek),
   if (debugOn) MapRouteDebugTool(DemoRoutes()),
 ],

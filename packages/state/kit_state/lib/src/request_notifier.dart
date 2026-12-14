@@ -85,6 +85,9 @@ abstract class RequestNotifier<T, P> extends ValueNotifier<RequestState<T>> {
   /// is dropped.
   var _generation = 0;
 
+  /// The latest run and its params, while it is in flight.
+  (P, Future<void>)? _inFlight;
+
   /// The event each [request] logs, or null to log nothing.
   @protected
   String? get analyticsEvent => null;
@@ -99,10 +102,25 @@ abstract class RequestNotifier<T, P> extends ValueNotifier<RequestState<T>> {
 
   /// Runs [fetch] with [params] and publishes the outcome.
   ///
-  /// A call while another is in flight supersedes it: only the latest
-  /// call's result is published. Never throws; a failure becomes
-  /// [RequestError].
-  Future<void> request(P params) async {
+  /// A call with the same [params] (`==`) as the run in flight joins it, so a
+  /// double tap sends one request. A call with other params supersedes it:
+  /// only the latest call's result is published. Never throws; a failure
+  /// becomes [RequestError].
+  Future<void> request(P params) {
+    if (_inFlight case (final running, final future) when running == params) {
+      return future;
+    }
+    final future = _run(params);
+    _inFlight = (params, future);
+    unawaited(
+      future.whenComplete(() {
+        if (_inFlight?.$2 == future) _inFlight = null;
+      }),
+    );
+    return future;
+  }
+
+  Future<void> _run(P params) async {
     final generation = ++_generation;
     if ((analyticsEvent, _analytics) case (final event?, final analytics?)) {
       unawaited(analytics.logEvent(event, analyticsParameters(params)));

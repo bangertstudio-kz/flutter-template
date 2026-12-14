@@ -37,12 +37,19 @@ final class AppContainerFactory extends DependencyFactory<AppContainer> {
 
   @override
   Future<AppContainer> create() async {
-    final c = await buildAppContainer(
-      env,
-      platform: platform,
-      logger: logger,
-      debugMenu: debugMenu,
-    );
+    final AppContainer c;
+    try {
+      c = await buildAppContainer(
+        env,
+        platform: platform,
+        logger: logger,
+        debugMenu: debugMenu,
+      );
+    } on Object catch (error, stackTrace) {
+      // No logger yet and errorBuilder gets no stack: print it for the dev.
+      debugPrint('App container failed: $error\n$stackTrace');
+      rethrow;
+    }
     if (catchUncaught) reportUncaughtErrors(c.crash);
     await _start(c);
     return c;

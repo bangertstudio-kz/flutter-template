@@ -83,10 +83,10 @@ class AppEnv {
   final FirebaseEnv firebaseIos;
 
   /// Base URL of your backend.
+  final String apiBaseUrl;
+
   /// A WebSocket server for the socket demo (`wss://...`); empty hides it.
   final String socketUrl;
-
-  final String apiBaseUrl;
 
   /// With a key purchases go through Apphud; without, straight to the store.
   final String apphudKey;

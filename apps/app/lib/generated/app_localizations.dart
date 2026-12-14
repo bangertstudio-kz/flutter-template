@@ -143,6 +143,12 @@ abstract class AppLocalizations {
   /// **'…'**
   String get loading;
 
+  /// No description provided for @requestFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что-то пошло не так. Попробуйте ещё раз.'**
+  String get requestFailed;
+
   /// No description provided for @actionSend.
   ///
   /// In ru, this message translates to:

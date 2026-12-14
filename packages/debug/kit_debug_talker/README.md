@@ -36,7 +36,7 @@ It is a tool for [`kit_debug_tools`](../kit_debug_tools), so add that one too.
 ### Step 1: Connect it
 
 ```dart
-if (debugOn && talker != null) TalkerDebugTool(talker),  // in debugTools
+if (debugOn && logger == null) TalkerDebugTool(talker),  // in debugTools
 ```
 
 ---

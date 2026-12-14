@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-if (debugOn && talker != null) TalkerDebugTool(talker),  // in debugTools
+if (debugOn && logger == null) TalkerDebugTool(talker),  // in debugTools
 ```
 
 ## Rules
