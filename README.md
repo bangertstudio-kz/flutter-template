@@ -6,8 +6,8 @@ is its own adapter package. Delete what you don't need: its SDK leaves the build
 
 ```
 apps/app/                       example app (macOS only; add a platform with
-                                `flutter create --platforms=ios,android .` in apps/app)
-                               : one container, one demo tile per package
+                                `flutter create --platforms=ios,android .` in apps/app);
+                                one container, one demo tile per package
 packages/<concern>/<package>/   kit_* packages (see the catalog)
 env/example.json                every key the app reads, all empty
 ```
