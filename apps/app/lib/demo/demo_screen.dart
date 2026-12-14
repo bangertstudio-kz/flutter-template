@@ -3,10 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'analytics_tile.dart';
 import 'crash_tile.dart';
 import 'logger_tile.dart';
+import 'state_tile.dart';
 
 /// One tile per kit_ package. Removing a package: delete its tile file and
 /// its line here.
-const demoTiles = <Widget>[LoggerTile(), AnalyticsTile(), CrashTile()];
+const demoTiles = <Widget>[
+  LoggerTile(),
+  AnalyticsTile(),
+  CrashTile(),
+  StateTile(),
+];
 
 class DemoScreen extends StatelessWidget {
   const DemoScreen({super.key});

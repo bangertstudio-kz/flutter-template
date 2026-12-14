@@ -10,6 +10,7 @@ workspace:
   - packages/storage/kit_storage
   - packages/analytics/kit_analytics
   - packages/crash/kit_crash
+  - packages/state/kit_state
 
 dev_dependencies:
   flutter_lints: ^6.0.0

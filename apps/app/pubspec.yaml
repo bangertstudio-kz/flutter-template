@@ -23,6 +23,8 @@ dependencies:
     path: ../../packages/analytics/kit_analytics
   kit_crash:
     path: ../../packages/crash/kit_crash
+  kit_state:
+    path: ../../packages/state/kit_state
 
 dev_dependencies:
   flutter_test:
