@@ -1,1 +1,6 @@
-{}
+{
+  "APPMETRICA_KEY": "",
+  "AMPLITUDE_KEY": "",
+  "FACEBOOK_ENABLED": false,
+  "SENTRY_DSN": ""
+}

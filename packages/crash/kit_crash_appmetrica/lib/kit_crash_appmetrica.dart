@@ -1,0 +1,32 @@
+import 'package:appmetrica_plugin/appmetrica_plugin.dart';
+import 'package:kit_crash/kit_crash.dart';
+
+/// [BaseCrash] over AppMetrica. iOS and Android only.
+///
+/// Activates AppMetrica itself, so it works without kit_analytics_appmetrica;
+/// a second activation with the same key is harmless.
+class AppMetricaCrash extends BaseCrash {
+  AppMetricaCrash({required this.apiKey});
+
+  final String apiKey;
+
+  @override
+  Future<void> initialize() =>
+      AppMetrica.activate(AppMetricaConfig(apiKey, locationTracking: false));
+
+  @override
+  void record(Object error, StackTrace? stack, [Map<String, Object?>? params]) =>
+      AppMetrica.reportError(
+        message: error.toString(),
+        errorDescription: AppMetricaErrorDescription.fromObjectAndStackTrace(
+          error,
+          stack ?? StackTrace.current,
+        ),
+      );
+
+  @override
+  void setUser(CrashUser user) => AppMetrica.setUserProfileID(user.userId);
+
+  @override
+  void logout() => AppMetrica.setUserProfileID(null);
+}

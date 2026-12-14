@@ -1,0 +1,15 @@
+name: kit_analytics_facebook
+description: Facebook App Events analytics adapter for kit_analytics.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_analytics:
+    path: ../kit_analytics
+  facebook_app_events: ^0.24.0

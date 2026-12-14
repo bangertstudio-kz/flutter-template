@@ -66,5 +66,21 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- TODO(template): kit_analytics_facebook. Replace with your Facebook app's values, or delete with the package. -->
+	<key>FacebookAppID</key>
+	<string>0000000000</string>
+	<key>FacebookClientToken</key>
+	<string>TODO_template</string>
+	<key>FacebookDisplayName</key>
+	<string>Template</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb0000000000</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

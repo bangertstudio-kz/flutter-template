@@ -5,6 +5,11 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/crash/kit_crash_sentry
+  - packages/crash/kit_crash_appmetrica
+  - packages/analytics/kit_analytics_facebook
+  - packages/analytics/kit_analytics_amplitude
+  - packages/analytics/kit_analytics_appmetrica
   - apps/app
   - packages/logger/kit_logger
   - packages/storage/kit_storage

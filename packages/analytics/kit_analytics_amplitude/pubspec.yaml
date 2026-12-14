@@ -1,0 +1,15 @@
+name: kit_analytics_amplitude
+description: Amplitude analytics adapter for kit_analytics.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  kit_analytics:
+    path: ../kit_analytics
+  amplitude_flutter: ^4.8.1

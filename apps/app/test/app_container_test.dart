@@ -3,8 +3,21 @@ import 'package:app/env/app_env.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kit_analytics/kit_analytics.dart';
+import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
+import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
+import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
+import 'package:kit_crash/kit_crash.dart';
+import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
+import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+const _allKeys = AppEnv(
+  appmetricaKey: 'k',
+  amplitudeKey: 'k',
+  facebookEnabled: true,
+  sentryDsn: 'https://k@example.com/1',
+);
 
 void main() {
   setUp(() {
@@ -13,7 +26,7 @@ void main() {
   });
 
   test(
-    'empty env builds a container with only log-backed providers, no errors',
+    'empty env: only log-backed providers, skipped adapters warn, no errors',
     () async {
       final logger = MockAppLogger();
       final c = await buildAppContainer(
@@ -21,9 +34,48 @@ void main() {
         isMobile: true,
         logger: logger,
       );
-      final analytics = c.analytics as MultiAnalytics;
-      expect(analytics.children, everyElement(isA<LoggerAnalytics>()));
+      expect(
+        (c.analytics as MultiAnalytics).children,
+        everyElement(isA<LoggerAnalytics>()),
+      );
+      expect(
+        (c.crash as MultiCrash).children,
+        everyElement(isA<LoggerCrash>()),
+      );
+      expect(logger.entries.where((e) => e.level == 'warning'), isNotEmpty);
       expect(logger.entries.where((e) => e.level == 'error'), isEmpty);
     },
   );
+
+  test('all keys on mobile: every adapter is wired', () async {
+    final c = await buildAppContainer(
+      _allKeys,
+      isMobile: true,
+      logger: MockAppLogger(),
+    );
+    expect(
+      (c.analytics as MultiAnalytics).children.map((a) => a.runtimeType),
+      containsAll([AppMetricaAnalytics, AmplitudeAnalytics, FacebookAnalytics]),
+    );
+    expect(
+      (c.crash as MultiCrash).children.map((a) => a.runtimeType),
+      containsAll([AppMetricaCrash, SentryCrash]),
+    );
+  });
+
+  test('all keys off mobile: mobile-only SDKs are not constructed', () async {
+    final c = await buildAppContainer(
+      _allKeys,
+      isMobile: false,
+      logger: MockAppLogger(),
+    );
+    final types = [
+      ...(c.analytics as MultiAnalytics).children.map((a) => a.runtimeType),
+      ...(c.crash as MultiCrash).children.map((a) => a.runtimeType),
+    ];
+    expect(types, isNot(contains(AppMetricaAnalytics)));
+    expect(types, isNot(contains(FacebookAnalytics)));
+    expect(types, isNot(contains(AppMetricaCrash)));
+    expect(types, containsAll([AmplitudeAnalytics, SentryCrash]));
+  });
 }

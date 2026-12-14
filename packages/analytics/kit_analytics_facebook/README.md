@@ -1,0 +1,10 @@
+# kit_analytics_facebook
+
+`FacebookAnalytics()` for `kit_analytics`. iOS/Android only.
+
+Native setup: the App ID and client token are native, not Dart. Replace the `TODO(template)` placeholders: iOS `FacebookAppID`, `FacebookClientToken`, `FacebookDisplayName` and the `fb<APP_ID>` URL scheme in `ios/Runner/Info.plist`; Android `facebook_app_id` / `facebook_client_token` in `android/app/src/main/res/values/strings.xml` and the two `com.facebook.sdk.*` `<meta-data>` entries in `AndroidManifest.xml`. When removing the package, delete those too.
+
+Remove:
+1. Delete `packages/analytics/kit_analytics_facebook`.
+2. Drop `kit_analytics_facebook` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
+3. Remove its line in `buildAppContainer` (`apps/app/lib/di/app_container.dart`), and `facebookEnabled` from `AppEnv` and `env/example.json`.

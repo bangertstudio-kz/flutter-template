@@ -1,7 +1,12 @@
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kit_analytics/kit_analytics.dart';
+import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
+import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
+import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
 import 'package:kit_crash/kit_crash.dart';
+import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
+import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_storage/kit_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,8 +46,55 @@ Future<AppContainer> buildAppContainer(
         Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode)),
       );
 
-  final analytics = MultiAnalytics([LoggerAnalytics(log)], logger: log);
-  final crash = MultiCrash([LoggerCrash(log)], logger: log);
+  /// [make] when [key] is set (and the SDK runs here), else null + a warning.
+  T? wire<T>(
+    String name,
+    String key,
+    T Function() make, {
+    bool mobileOnly = false,
+  }) {
+    if (key.isEmpty) {
+      log.warning('$name skipped: empty key');
+      return null;
+    }
+    if (mobileOnly && !isMobile) {
+      log.warning('$name skipped: mobile-only SDK');
+      return null;
+    }
+    return make();
+  }
+
+  final analytics = MultiAnalytics([
+    LoggerAnalytics(log),
+    ?wire(
+      'AppMetricaAnalytics',
+      env.appmetricaKey,
+      () => AppMetricaAnalytics(apiKey: env.appmetricaKey),
+      mobileOnly: true,
+    ),
+    ?wire(
+      'AmplitudeAnalytics',
+      env.amplitudeKey,
+      () => AmplitudeAnalytics(apiKey: env.amplitudeKey),
+    ),
+    ?wire(
+      'FacebookAnalytics',
+      env.facebookEnabled ? 'on' : '',
+      FacebookAnalytics.new,
+      mobileOnly: true,
+    ),
+  ], logger: log);
+
+  final crash = MultiCrash([
+    LoggerCrash(log),
+    ?wire(
+      'AppMetricaCrash',
+      env.appmetricaKey,
+      () => AppMetricaCrash(apiKey: env.appmetricaKey),
+      mobileOnly: true,
+    ),
+    ?wire('SentryCrash', env.sentryDsn, () => SentryCrash(dsn: env.sentryDsn)),
+  ], logger: log);
 
   return AppContainer(
     logger: log,

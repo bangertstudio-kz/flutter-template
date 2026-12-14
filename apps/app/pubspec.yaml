@@ -23,6 +23,16 @@ dependencies:
     path: ../../packages/analytics/kit_analytics
   kit_crash:
     path: ../../packages/crash/kit_crash
+  kit_analytics_appmetrica:
+    path: ../../packages/analytics/kit_analytics_appmetrica
+  kit_analytics_amplitude:
+    path: ../../packages/analytics/kit_analytics_amplitude
+  kit_analytics_facebook:
+    path: ../../packages/analytics/kit_analytics_facebook
+  kit_crash_appmetrica:
+    path: ../../packages/crash/kit_crash_appmetrica
+  kit_crash_sentry:
+    path: ../../packages/crash/kit_crash_sentry
   kit_state:
     path: ../../packages/state/kit_state
 
