@@ -15,7 +15,7 @@ format:
 # flutter test for Flutter members, dart test for pure Dart ones; only where test/ exists.
 test:
 	@set -e; for m in $(MEMBERS); do \
-	  [ -d $$m/test ] || continue; \
+	  ls $$m/test/*_test.dart >/dev/null 2>&1 || continue; \
 	  echo "== $$m"; \
 	  if grep -q 'sdk: flutter' $$m/pubspec.yaml; then (cd $$m && flutter test); \
 	  else (cd $$m && dart test); fi; \
