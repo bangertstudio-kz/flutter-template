@@ -12,14 +12,14 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-purchases: wire('ApphudPurchasesService', env.apphudKey, () => ApphudPurchasesService(apiKey: env.apphudKey), mobileOnly: true) ?? (isMobile ? StorePurchasesService() : const NoopPurchasesService()),
+purchases: w.wire('ApphudPurchasesService', () => ApphudPurchasesService(apiKey: env.apphudKey), key: env.apphudKey, mobileOnly: true) ?? (isIos || isAndroid ? StorePurchasesService() : const NoopPurchasesService()),
 ```
 
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
-final products = await c.purchases.products(env.productIdSet);
+final c = context.services;
+final products = await c.purchases.products(c.productIds);
 switch (await c.purchases.buy(products.first.id)) {
   case PurchaseSuccess(): unlock();
   case PurchaseCancelled(): break;
@@ -34,5 +34,5 @@ if (!await c.purchases.restore()) showError('Restore failed');
 ## Rules
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `initialize()` runs at startup in `initServices` (stores need the listener from launch).
-- Product ids come from `PRODUCT_IDS` (`AppEnv.productIdSet`).
+- `initialize()` runs at startup in `AppContainerFactory` (stores need the listener from launch).
+- Product ids come from `PRODUCT_IDS` (`c.productIds`).

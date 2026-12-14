@@ -14,6 +14,7 @@ class AppEnv {
     this.firebaseAndroid = const FirebaseEnv(),
     this.firebaseIos = const FirebaseEnv(),
     this.apiBaseUrl = 'https://example.com',
+    this.socketUrl = '',
     this.apphudKey = '',
     this.productIds = '',
     this.googleIosClientId = '',
@@ -44,6 +45,7 @@ class AppEnv {
         projectId: String.fromEnvironment('FIREBASE_PROJECT_ID'),
         iosBundleId: String.fromEnvironment('FIREBASE_IOS_BUNDLE_ID'),
       ),
+      socketUrl = const String.fromEnvironment('SOCKET_URL'),
       apiBaseUrl = const String.fromEnvironment(
         'API_BASE_URL',
         defaultValue: 'https://example.com',
@@ -81,6 +83,9 @@ class AppEnv {
   final FirebaseEnv firebaseIos;
 
   /// Base URL of your backend.
+  /// A WebSocket server for the socket demo (`wss://...`); empty hides it.
+  final String socketUrl;
+
   final String apiBaseUrl;
 
   /// With a key purchases go through Apphud; without, straight to the store.

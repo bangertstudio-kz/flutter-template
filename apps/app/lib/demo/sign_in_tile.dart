@@ -1,39 +1,37 @@
+import 'package:app/demo/demo_tile.dart';
 import 'package:app/di/app_container.dart';
-import 'package:depend/depend.dart';
+import 'package:app/generated/app_localizations.dart';
 import 'package:kit_auth/kit_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One button per wired sign-in provider; the id token prefix goes to the log.
+/// One button per wired sign-in provider; the token prefix goes to the log.
 class SignInTile extends StatelessWidget {
   const SignInTile({super.key});
 
+  static const _package = 'kit_auth';
+
+  static Future<void> _signIn(BuildContext context, SignInProvider p) async {
+    final c = context.services;
+    final result = switch (await p.signIn()) {
+      SignInSuccess(:final idToken) =>
+        'token ${idToken.length > 12 ? '${idToken.substring(0, 12)}…' : idToken}',
+      SignInCancelled() => 'cancelled',
+      SignInFailed(:final message) => 'failed: $message',
+    };
+    c.logger.info('${p.id}: $result');
+  }
+
   @override
   Widget build(BuildContext context) {
-    final c = DependencyProvider.of<AppContainer>(context, listen: false);
-    return ListTile(
-      title: const Text('kit_auth'),
-      subtitle: c.signIn.isEmpty
-          ? const Text('No provider wired (see GOOGLE_SERVER_CLIENT_ID)')
-          : null,
-      trailing: Wrap(
-        spacing: 8,
-        children: [
-          for (final p in c.signIn)
-            FilledButton(
-              onPressed: () async {
-                final r = await p.signIn();
-                c.logger.info(
-                  '${p.id}: ${switch (r) {
-                    SignInSuccess(:final idToken) => 'token ${idToken.substring(0, 12)}…',
-                    SignInCancelled() => 'cancelled',
-                    SignInFailed(:final message) => 'failed: $message',
-                  }}',
-                );
-              },
-              child: Text(p.id),
-            ),
-        ],
-      ),
+    final l = AppLocalizations.of(context);
+    final providers = context.services.signIn;
+    return DemoTile(
+      package: _package,
+      hint: providers.isEmpty ? l.signInMissing : l.signInHint,
+      actions: [
+        for (final p in providers)
+          (label: p.id, run: (context) => _signIn(context, p)),
+      ],
     );
   }
 }

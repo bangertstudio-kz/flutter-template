@@ -1,6 +1,5 @@
 import 'package:app/di/app_container.dart';
 import 'package:app/generated/app_localizations.dart';
-import 'package:depend/depend.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The app's own row for kit_theme_mode: the package gives the controller,
@@ -11,15 +10,7 @@ class ThemeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final controller = DependencyProvider.of<AppContainer>(
-      context,
-      listen: false,
-    ).themeMode;
-    final labels = {
-      ThemeMode.system: l.settingsSystem,
-      ThemeMode.light: l.themeLight,
-      ThemeMode.dark: l.themeDark,
-    };
+    final controller = context.services.themeMode;
     return ValueListenableBuilder(
       valueListenable: controller,
       builder: (context, mode, _) => ListTile(
@@ -28,7 +19,14 @@ class ThemeTile extends StatelessWidget {
           showSelectedIcon: false,
           segments: [
             for (final m in ThemeMode.values)
-              ButtonSegment(value: m, label: Text(labels[m]!)),
+              ButtonSegment(
+                value: m,
+                label: Text(switch (m) {
+                  ThemeMode.system => l.settingsSystem,
+                  ThemeMode.light => l.themeLight,
+                  ThemeMode.dark => l.themeDark,
+                }),
+              ),
           ],
           selected: {mode},
           onSelectionChanged: (s) => controller.set(s.single),
@@ -42,15 +40,10 @@ class ThemeTile extends StatelessWidget {
 class LanguageTile extends StatelessWidget {
   const LanguageTile({super.key});
 
-  static const _names = {'ru': 'Русский', 'en': 'English'};
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final controller = DependencyProvider.of<AppContainer>(
-      context,
-      listen: false,
-    ).locale;
+    final controller = context.services.locale;
     return ValueListenableBuilder(
       valueListenable: controller,
       builder: (context, locale, _) => ListTile(
@@ -60,14 +53,27 @@ class LanguageTile extends StatelessWidget {
           onChanged: controller.set,
           items: [
             DropdownMenuItem(value: null, child: Text(l.settingsSystem)),
-            for (final x in controller.supported)
-              DropdownMenuItem(
-                value: x,
-                child: Text(_names[x.languageCode] ?? x.toLanguageTag()),
-              ),
+            for (final locale in controller.supportedLocales)
+              DropdownMenuItem(value: locale, child: _LanguageName(locale)),
           ],
         ),
       ),
     );
+  }
+}
+
+/// A language's own name: a user looks for "English", not "Английский".
+class _LanguageName extends StatelessWidget {
+  const _LanguageName(this.locale);
+
+  static const _names = {'ru': 'Русский', 'en': 'English'};
+
+  final Locale locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final code = locale.languageCode;
+    final name = _names[code] ?? code;
+    return Text(name);
   }
 }

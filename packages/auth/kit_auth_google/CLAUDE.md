@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-?wire('GoogleSignInProvider', env.googleServerClientId, () => GoogleSignInProvider(clientId: env.googleIosClientId, serverClientId: env.googleServerClientId), mobileOnly: true),
+?w.wire('GoogleSignInProvider', () => GoogleSignInProvider(clientId: env.googleIosClientId.isEmpty ? null : env.googleIosClientId, serverClientId: env.googleServerClientId), key: env.googleServerClientId, mobileOnly: true),
 ```
 
 ## Rules

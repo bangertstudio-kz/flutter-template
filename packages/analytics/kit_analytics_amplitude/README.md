@@ -38,7 +38,7 @@ It implements the interface from [`kit_analytics`](../../analytics/kit_analytics
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('AmplitudeAnalytics', env.amplitudeKey, () => AmplitudeAnalytics(apiKey: env.amplitudeKey)),  // inside MultiAnalytics([...])
+?w.wire('AmplitudeAnalytics', () => AmplitudeAnalytics(apiKey: env.amplitudeKey), key: env.amplitudeKey),  // inside MultiAnalytics([...])
 ```
 
 ### Step 2: Use it through the interface

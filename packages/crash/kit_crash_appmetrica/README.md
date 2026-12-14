@@ -39,7 +39,7 @@ It implements the interface from [`kit_crash`](../../crash/kit_crash), so add th
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('AppMetricaCrashReporter', env.appmetricaKey, () => AppMetricaCrashReporter(apiKey: env.appmetricaKey), mobileOnly: true),
+?w.wire('AppMetricaCrashReporter', () => AppMetricaCrashReporter(apiKey: env.appmetricaKey), key: env.appmetricaKey, mobileOnly: true),
 ```
 
 ### Step 2: Use it through the interface

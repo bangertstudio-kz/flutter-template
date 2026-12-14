@@ -18,7 +18,7 @@ review: ReviewService(storage: storage, store: const InAppReviewStoreReview()),
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 await c.review.maybeAsk();       // after a happy moment; at most once per cooldown
 await c.review.openStore(appStoreId: '123'); // a 'Rate us' row
 ```

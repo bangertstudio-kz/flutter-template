@@ -1,21 +1,30 @@
-import 'package:app/demo/demo_screen.dart';
+import 'package:app/demo/demo_tile.dart';
 import 'package:app/di/app_container.dart';
-import 'package:depend/depend.dart';
+import 'package:app/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Asks for a store review, at most once per cooldown.
 class ReviewTile extends StatelessWidget {
   const ReviewTile({super.key});
 
+  static const _package = 'kit_review';
+
   @override
-  Widget build(BuildContext context) => DemoTile(
-    title: 'kit_review',
-    subtitle: 'Asks for a review (once per 7 days)',
-    action: 'Ask',
-    onPressed: (context) async {
-      final c = DependencyProvider.of<AppContainer>(context, listen: false);
-      final can = await c.review.canAsk();
-      c.logger.info('Review: can ask = $can');
-      await c.review.maybeAsk();
-    },
-  );
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return DemoTile(
+      package: _package,
+      hint: l.reviewHint,
+      actions: [
+        (
+          label: l.actionAsk,
+          run: (context) async {
+            final c = context.services;
+            c.logger.info('Review: can ask = ${await c.review.canAsk()}');
+            await c.review.maybeAsk();
+          },
+        ),
+      ],
+    );
+  }
 }

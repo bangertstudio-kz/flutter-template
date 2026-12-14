@@ -43,7 +43,7 @@ logger: log  // a Logger from a provider package
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 c.logger.info('Loaded 3 items');
 c.logger.error('Save failed', error: e, stackTrace: s);
 const net = LogChannel('net', title: 'Network');

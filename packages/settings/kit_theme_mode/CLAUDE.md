@@ -24,4 +24,4 @@ themeMode: ThemeModeController(storage),
 
 ## Rules
 
-- `load()` runs in `initServices`.
+- `load()` runs in `AppContainerFactory`.

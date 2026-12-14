@@ -87,26 +87,28 @@ Claude Code loads a package's `CLAUDE.md` by itself when it works inside that fo
 make get                                   # flutter pub get for the whole workspace
 cp env/example.json env/dev.json           # fill in the keys you have; env/*.json is git-ignored
 cd apps/app && flutter run --dart-define-from-file=../../env/dev.json
-make analyze && make test
+make check                                 # format, analyze, test
 ```
 
 With every key empty the app still starts: each adapter whose key is missing is skipped with a
-warning in the log, and Firebase is not initialized. Mobile-only SDKs (AppMetrica, Apphud, Facebook,
+warning in the log, and Firebase is not initialized. Mobile-only SDKs (AppMetrica, Apphud, Facebook, Google Sign-In,
 Firebase, Huawei Push) are skipped on desktop and web.
 
 ---
 
 ## How it fits together
 
-- `apps/app/lib/di/app_container.dart` — `AppContainer` (a `depend` container) and
-  `buildAppContainer(env, isMobile:)`: **the only file that names providers**, one line each.
+- `apps/app/lib/di/app_container.dart` — `AppContainer` (a `depend` container),
+  `context.services`, and `buildAppContainer(env, platform:)`: **the only file that names
+  providers**, one entry each.
 - `apps/app/lib/env/app_env.dart` — every key, read from `--dart-define-from-file`.
-- `apps/app/lib/main.dart` — error zones (`runZonedGuarded`, `FlutterError.onError`,
-  `PlatformDispatcher.onError` → crash reporting), the debug overlay over every screen.
-- `apps/app/lib/bootstrap.dart` — `initServices`: every SDK `initialize` as an `optional(step, …)`
-  that logs a failure and lets the app start anyway.
-- `apps/app/lib/demo/` — one tile per package, listed in `demo_screen.dart`: your own widgets on
-  top of the packages' controllers.
+- `apps/app/lib/di/app_container_factory.dart` — `AppContainerFactory` for depend's
+  `DependencyScope`: builds the container, sends uncaught errors to crash reporting, and starts
+  every SDK as an `optional(step, …)` that logs a failure and lets the app start anyway.
+- `apps/app/lib/main.dart` — `runZonedGuarded` + `DependencyScope` (a startup error is shown on
+  screen), the theme, and the debug overlay over every screen.
+- `apps/app/lib/demo/` — one tile per concern, listed in `demo_screen.dart`: your own widgets on
+  top of the packages' services, every string from `lib/l10n/*.arb`.
 - State: `ChangeNotifier` + `kit_state` (`RequestNotifier`, `PaginatedListNotifier`, `NotifierScope`).
 
 ---
@@ -176,7 +178,7 @@ go only together with their providers.
 | [`kit_debug_map_route`](packages/debug/kit_debug_map_route) | Route map (map_route) as a kit_debug_tools tool - every screen as a list and a graph, opened with test arguments. | map_route, material_ui |
 | [`kit_debug_peek`](packages/debug/kit_debug_peek) | Network inspector (Peek) for kit_debug_tools, fed by a kit_http interceptor. | material_ui, peek |
 | [`kit_debug_talker`](packages/debug/kit_debug_talker) | Talker log screen as a kit_debug_tools tool. | material_ui, talker_flutter |
-| [`kit_debug_tools`](packages/debug/kit_debug_tools) | Debug menu - a draggable button over the app opening a screen of debug tools (logs, network...). | flutter_localizations, material_ui |
+| [`kit_debug_tools`](packages/debug/kit_debug_tools) | Debug menu - a draggable button over the app opening a screen of debug tools (logs, network...). | material_ui |
 | [`kit_firebase_init`](packages/firebase/kit_firebase_init) | Firebase.initializeApp from dart-define options; skipped when they are empty. | firebase_core |
 | [`kit_geo`](packages/geo/kit_geo) | Location interface - permission and current position. | — |
 | [`kit_geo_geolocator`](packages/geo/kit_geo_geolocator) | GeoService over geolocator. | geolocator |
@@ -190,17 +192,18 @@ go only together with their providers.
 | [`kit_logger_talker`](packages/logger/kit_logger_talker) | Logger over Talker. | talker |
 | [`kit_media_picker`](packages/media/kit_media_picker) | Photo picker interface (gallery, camera); files are cross_file XFile. | cross_file |
 | [`kit_media_picker_image_picker`](packages/media/kit_media_picker_image_picker) | MediaPicker over image_picker. | image_picker |
-| [`kit_notifications`](packages/notifications/kit_notifications) | Local notifications interface with a Noop. | — |
+| [`kit_notifications`](packages/notifications/kit_notifications) | Local notifications interface with a Noop implementation. Providers live in kit_notifications_* packages. | — |
 | [`kit_notifications_local`](packages/notifications/kit_notifications_local) | LocalNotifications over flutter_local_notifications, in the device time zone. | flutter_local_notifications, flutter_timezone, timezone |
 | [`kit_purchases`](packages/purchases/kit_purchases) | In-app purchase interface with a Noop implementation. Providers live in kit_purchases_* packages. | — |
 | [`kit_purchases_apphud`](packages/purchases/kit_purchases_apphud) | Apphud adapter for kit_purchases. | apphud |
 | [`kit_purchases_store`](packages/purchases/kit_purchases_store) | App Store / Google Play adapter for kit_purchases over in_app_purchase. | in_app_purchase |
-| [`kit_push_notification`](packages/push_notification/kit_push_notification) | Push notification interface with a Noop implementation. Providers live in kit_push_* packages. | — |
-| [`kit_firebase_push_notification`](packages/push_notification/kit_firebase_push_notification) | Firebase Cloud Messaging adapter for kit_push_notification. | firebase_messaging |
+| [`kit_firebase_push_notification`](packages/push_notification/kit_firebase_push_notification) | Firebase Cloud Messaging adapter for kit_push_notification. | firebase_core, firebase_messaging |
+| [`kit_hms_push_notification`](packages/push_notification/kit_hms_push_notification) | Huawei Push Kit (HMS) adapter for kit_push_notification - for Huawei phones without Google services. | huawei_push |
+| [`kit_push_notification`](packages/push_notification/kit_push_notification) | Push notification interface with a Noop implementation. Providers live in kit_<provider>_push_notification packages. | — |
 | [`kit_review`](packages/review/kit_review) | Asks for a store review at most once per cooldown; StoreReview interface. | — |
 | [`kit_review_in_app_review`](packages/review/kit_review_in_app_review) | StoreReview over in_app_review. | in_app_review |
-| [`kit_locale`](packages/settings/kit_locale) | Persisted app language controller (system by default) and settings row. | material_ui |
-| [`kit_theme_mode`](packages/settings/kit_theme_mode) | Persisted light/dark/system theme mode controller and settings row. | material_ui |
+| [`kit_locale`](packages/settings/kit_locale) | Persisted app language controller (system by default). | material_ui |
+| [`kit_theme_mode`](packages/settings/kit_theme_mode) | Persisted light/dark/system theme mode controller. | material_ui |
 | [`kit_share`](packages/share/kit_share) | Share interface (links, text, files) with a clipboard fallback. | — |
 | [`kit_share_plus`](packages/share/kit_share_plus) | ShareService over share_plus. | share_plus |
 | [`kit_socket`](packages/socket/kit_socket) | WebSocket interface with a mock. | — |

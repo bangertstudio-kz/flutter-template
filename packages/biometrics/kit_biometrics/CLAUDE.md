@@ -18,7 +18,7 @@ biometrics: LocalAuthBiometrics(),
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 if (await c.biometrics.isAvailable()) {
   final ok = await c.biometrics.authenticate('Unlock the app', allowDevicePasscode: true);
 }

@@ -37,7 +37,7 @@ It implements the interface from [`kit_auth`](../../auth/kit_auth), so add that 
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-if (isMobile && defaultTargetPlatform == TargetPlatform.iOS) const AppleSignInProvider(),
+if (isIos) const AppleSignInProvider(),  // inside signIn: [...]
 ```
 
 ### Step 2: Use it through the interface

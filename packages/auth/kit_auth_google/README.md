@@ -38,7 +38,7 @@ It implements the interface from [`kit_auth`](../../auth/kit_auth), so add that 
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('GoogleSignInProvider', env.googleServerClientId, () => GoogleSignInProvider(clientId: env.googleIosClientId, serverClientId: env.googleServerClientId), mobileOnly: true),
+?w.wire('GoogleSignInProvider', () => GoogleSignInProvider(clientId: env.googleIosClientId.isEmpty ? null : env.googleIosClientId, serverClientId: env.googleServerClientId), key: env.googleServerClientId, mobileOnly: true),
 ```
 
 ### Step 2: Use it through the interface
@@ -59,7 +59,7 @@ Call it as `c.<field>` through the interface: see the usage in [`kit_auth`](../.
 
 1. Delete `packages/auth/kit_auth_google`.
 2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove its `wire('GoogleSignInProvider', …)` entry in `apps/app/lib/di/app_container.dart`, the
+3. Remove its `w.wire('GoogleSignInProvider', …)` entry in `apps/app/lib/di/app_container.dart`, the
    `GOOGLE_*` keys and the URL scheme.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

@@ -42,7 +42,7 @@ socket: const ChannelSocketService(),
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 final conn = await c.socket.connect(Uri.parse('wss://example.com/ws'));
 final sub = conn.messages.listen((m) => ...);
 conn.send('{"type":"ping"}');

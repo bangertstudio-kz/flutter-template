@@ -39,7 +39,7 @@ It implements the interface from [`kit_crash`](../../crash/kit_crash), so add th
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('SentryCrashReporter', env.sentryDsn, () => SentryCrashReporter(dsn: env.sentryDsn)),  // inside MultiCrashReporter([...])
+?w.wire('SentryCrashReporter', () => SentryCrashReporter(dsn: env.sentryDsn), key: env.sentryDsn),  // inside MultiCrashReporter([...])
 ```
 
 ### Step 2: Use it through the interface

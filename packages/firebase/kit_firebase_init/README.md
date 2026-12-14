@@ -36,7 +36,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-final firebase = isMobile && firebaseEnv.isComplete && await optional('firebase', () => initFirebase(firebaseEnv), logger: log) == true;
+final firebase = (isIos || isAndroid) && await _initFirebase(isIos ? env.firebaseIos : env.firebaseAndroid, log);
 ```
 
 ---

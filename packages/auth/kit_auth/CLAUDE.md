@@ -12,13 +12,13 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-signIn: [const AppleSignInProvider(), ?wire('GoogleSignInProvider', ...)],  // List<SignInProvider>
+signIn: [if (isIos) const AppleSignInProvider(), ?w.wire('GoogleSignInProvider', ...)],  // List<SignInProvider>
 ```
 
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 for (final provider in c.signIn) { /* a button per provider.id */ }
 switch (await provider.signIn()) {
   case SignInSuccess(:final idToken, :final email):

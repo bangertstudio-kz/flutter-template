@@ -2,6 +2,7 @@ import 'package:app/di/app_container.dart';
 import 'package:app/env/app_env.dart';
 import 'package:app/main.dart';
 import 'package:depend/depend.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kit_debug_tools/kit_debug_tools.dart';
@@ -14,7 +15,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     FlutterSecureStorage.setMockInitialValues({});
     final c = (await tester.runAsync(
-      () => buildAppContainer(const AppEnv(), isMobile: false),
+      () => buildAppContainer(const AppEnv(), platform: TargetPlatform.macOS),
     ))!;
     await tester.pumpWidget(
       DependencyProvider<AppContainer>(dependency: c, child: const App()),

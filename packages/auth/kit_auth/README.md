@@ -36,13 +36,13 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-signIn: [const AppleSignInProvider(), ?wire('GoogleSignInProvider', ...)],  // List<SignInProvider>
+signIn: [if (isIos) const AppleSignInProvider(), ?w.wire('GoogleSignInProvider', ...)],  // List<SignInProvider>
 ```
 
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 for (final provider in c.signIn) { /* a button per provider.id */ }
 switch (await provider.signIn()) {
   case SignInSuccess(:final idToken, :final email):

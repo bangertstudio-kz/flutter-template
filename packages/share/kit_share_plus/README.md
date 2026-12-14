@@ -38,7 +38,7 @@ It implements the interface from [`kit_share`](../../share/kit_share), so add th
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-share: kIsWeb ? const ClipboardShareService() : const SharePlusShareService(),
+share: web ? const ClipboardShareService() : const SharePlusShareService(),
 ```
 
 ### Step 2: Use it through the interface

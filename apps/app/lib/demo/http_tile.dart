@@ -1,23 +1,27 @@
-import 'package:app/demo/demo_screen.dart';
+import 'package:app/demo/demo_tile.dart';
 import 'package:app/di/app_container.dart';
-import 'package:depend/depend.dart';
+import 'package:app/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// One GET to the backend; the call shows in the log and in Peek.
 class HttpTile extends StatelessWidget {
   const HttpTile({super.key});
 
+  static const _package = 'kit_http';
+
   @override
-  Widget build(BuildContext context) => DemoTile(
-    title: 'kit_http',
-    subtitle: 'GET / on API_BASE_URL, result in the log',
-    action: 'GET',
-    onPressed: (context) async {
-      final c = DependencyProvider.of<AppContainer>(context, listen: false);
-      try {
-        await c.http.get<Object?>('/', responseType: .plain);
-      } on Object catch (e) {
-        c.logger.warning('Demo GET failed: $e');
-      }
-    },
-  );
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return DemoTile(
+      package: _package,
+      hint: l.httpHint,
+      actions: [
+        (
+          label: l.actionGet,
+          run: (context) =>
+              context.services.http.get<Object?>('/', responseType: .plain),
+        ),
+      ],
+    );
+  }
 }

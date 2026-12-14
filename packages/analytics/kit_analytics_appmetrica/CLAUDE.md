@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-?wire('AppMetricaAnalytics', env.appmetricaKey, () => AppMetricaAnalytics(apiKey: env.appmetricaKey), mobileOnly: true),
+?w.wire('AppMetricaAnalytics', () => AppMetricaAnalytics(apiKey: env.appmetricaKey), key: env.appmetricaKey, mobileOnly: true),
 ```
 
 ## Rules

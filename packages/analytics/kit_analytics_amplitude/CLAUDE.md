@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-?wire('AmplitudeAnalytics', env.amplitudeKey, () => AmplitudeAnalytics(apiKey: env.amplitudeKey)),  // inside MultiAnalytics([...])
+?w.wire('AmplitudeAnalytics', () => AmplitudeAnalytics(apiKey: env.amplitudeKey), key: env.amplitudeKey),  // inside MultiAnalytics([...])
 ```
 
 ## Rules

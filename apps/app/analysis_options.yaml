@@ -16,7 +16,7 @@ plugins:
       adjacent_strings: error
       binary_expression: false
       binary_string_literal: error
-      prefixed_identifier: warning
-      method_invocation: warning
+      prefixed_identifier: false  # flags l.someKey too
+      method_invocation: false  # flags l.someMessage(x) too
       simple_identifier: false
       function_invocation: false

@@ -12,13 +12,13 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-share: kIsWeb ? const ClipboardShareService() : const SharePlusShareService(),
+share: web ? const ClipboardShareService() : const SharePlusShareService(),
 ```
 
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 final box = context.findRenderObject() as RenderBox?;
 final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
 final outcome = await c.share.shareLink(Uri.parse('https://example.com/x'), origin: origin);

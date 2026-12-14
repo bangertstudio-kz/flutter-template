@@ -1,72 +1,35 @@
 import 'dart:async';
 
-import 'package:app/bootstrap.dart';
 import 'package:app/demo/demo_screen.dart';
 import 'package:app/di/app_container.dart';
+import 'package:app/di/app_container_factory.dart';
+import 'package:app/di/uncaught_errors.dart';
 import 'package:app/env/app_env.dart';
 import 'package:app/generated/app_localizations.dart';
 import 'package:depend/depend.dart';
-import 'package:flutter/foundation.dart';
-import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Where uncaught errors go. Null until the container is built.
-CrashReporter? _crash;
-
 void main() {
-  runZonedGuarded(_main, (error, stack) {
-    final crash = _crash;
-    if (crash == null) {
-      debugPrint('Uncaught before startup finished: $error\n$stack');
-    } else {
-      crash.record(error, stack);
-    }
-  });
-}
-
-Future<void> _main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  final isMobile =
-      !kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.iOS ||
-          defaultTargetPlatform == TargetPlatform.android);
-  final AppContainer container;
-  try {
-    container = await buildAppContainer(
-      const AppEnv.fromDefines(),
-      isMobile: isMobile,
+  runZonedGuarded(() {
+    WidgetsFlutterBinding.ensureInitialized();
+    runApp(
+      DependencyScope<AppContainer, AppContainerFactory>(
+        factory: AppContainerFactory(const AppEnv.fromDefines()),
+        // Nothing to report to yet: say so on screen rather than a blank app.
+        errorBuilder: (error) => StartupErrorApp(error: error),
+        builder: (_) => const App(),
+      ),
     );
-  } on Object catch (e, s) {
-    // Nothing to report to yet: say so on screen rather than a blank app.
-    debugPrint('App container failed: $e\n$s');
-    runApp(StartupErrorApp(error: e));
-    return;
-  }
-  _crash = container.crash;
-
-  // Framework errors (build, layout, paint) never reach the zone.
-  FlutterError.onError = (details) {
-    FlutterError.presentError(details);
-    container.crash.record(details.exception, details.stack);
-  };
-  // Errors the engine catches outside any Dart zone, e.g. platform channels.
-  PlatformDispatcher.instance.onError = (error, stack) {
-    container.crash.record(error, stack);
-    return true;
-  };
-
-  await initServices(container);
-
-  runApp(
-    DependencyProvider<AppContainer>(dependency: container, child: const App()),
-  );
+  }, reportZoneError);
 }
 
 /// The brand color: the whole Material 3 scheme is generated from it.
 const _seed = Color(0xFF3B6EF5);
+final _light = ThemeData(colorSchemeSeed: _seed);
+final _dark = ThemeData(colorSchemeSeed: _seed, brightness: Brightness.dark);
 
+/// The app: theme and language from the container, the demo screen as home.
 class App extends StatelessWidget {
   const App({super.key});
 
@@ -75,16 +38,13 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = DependencyProvider.of<AppContainer>(context, listen: false);
+    final c = context.services;
     return ListenableBuilder(
       listenable: Listenable.merge([c.themeMode, c.locale]),
       builder: (context, _) => MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        theme: ThemeData(colorSchemeSeed: _seed),
-        darkTheme: ThemeData(
-          colorSchemeSeed: _seed,
-          brightness: Brightness.dark,
-        ),
+        theme: _light,
+        darkTheme: _dark,
         themeMode: c.themeMode.value,
         locale: c.locale.value,
         supportedLocales: supportedLocales,
@@ -110,19 +70,25 @@ class App extends StatelessWidget {
 
 /// Shown when the app could not even build its services.
 class StartupErrorApp extends StatelessWidget {
+  /// Shows [error] under a localized "failed to start" line.
   const StartupErrorApp({super.key, required this.error});
 
-  final Object error;
+  /// What `buildAppContainer` threw.
+  final Object? error;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    home: Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            'The app failed to start.\n\n$error',
-            textAlign: TextAlign.center,
+    supportedLocales: supportedLocales,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              AppLocalizations.of(context).startupFailed('$error'),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       ),

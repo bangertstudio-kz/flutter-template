@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-if (isMobile && defaultTargetPlatform == TargetPlatform.iOS) const AppleSignInProvider(),
+if (isIos) const AppleSignInProvider(),  // inside signIn: [...]
 ```
 
 ## Rules

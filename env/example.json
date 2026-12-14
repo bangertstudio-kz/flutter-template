@@ -1,4 +1,5 @@
 {
+  "FLAVOR": "dev",
   "APPMETRICA_KEY": "",
   "AMPLITUDE_KEY": "",
   "FACEBOOK_ENABLED": false,
@@ -12,6 +13,7 @@
   "FIREBASE_IOS_APP_ID": "",
   "FIREBASE_IOS_BUNDLE_ID": "",
   "API_BASE_URL": "https://example.com",
+  "SOCKET_URL": "",
   "APPHUD_KEY": "",
   "PRODUCT_IDS": "",
   "GOOGLE_IOS_CLIENT_ID": "",

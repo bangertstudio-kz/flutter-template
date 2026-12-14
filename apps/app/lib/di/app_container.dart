@@ -1,5 +1,5 @@
-import 'package:app/bootstrap.dart';
 import 'package:app/demo/demo_routes.dart';
+import 'package:app/di/optional.dart';
 import 'package:app/env/app_env.dart';
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
@@ -54,10 +54,11 @@ import 'package:kit_storage/kit_storage.dart';
 import 'package:kit_storage_secure/kit_storage_secure.dart';
 import 'package:kit_storage_shared_preferences/kit_storage_shared_preferences.dart';
 import 'package:kit_theme_mode/kit_theme_mode.dart';
-import 'package:material_ui/material_ui.dart' show Locale;
+import 'package:material_ui/material_ui.dart' show BuildContext, Locale;
 
-/// Every service the app uses. One field per kit_ package.
+/// Every service the app uses, built once by [buildAppContainer].
 class AppContainer extends DependencyContainer {
+  /// Creates the container; only [buildAppContainer] and tests call this.
   AppContainer({
     required this.logger,
     required this.analytics,
@@ -67,6 +68,7 @@ class AppContainer extends DependencyContainer {
     required this.push,
     required this.http,
     required this.socket,
+    required this.socketUrl,
     required this.review,
     required this.share,
     required this.biometrics,
@@ -74,6 +76,7 @@ class AppContainer extends DependencyContainer {
     required this.mediaPicker,
     required this.notifications,
     required this.purchases,
+    required this.productIds,
     required this.signIn,
     required this.llm,
     required this.localLlm,
@@ -86,10 +89,17 @@ class AppContainer extends DependencyContainer {
   final Analytics analytics;
   final CrashReporter crash;
   final KeyValueStorage storage;
+
+  /// For tokens and other secrets: Keychain / EncryptedSharedPreferences.
   final KeyValueStorage secureStorage;
   final PushService push;
+
+  /// The backend's client (`API_BASE_URL`).
   final AppHttpClient http;
   final SocketService socket;
+
+  /// Where the socket demo connects (`SOCKET_URL`), or null.
+  final Uri? socketUrl;
   final ReviewService review;
   final ShareService share;
   final Biometrics biometrics;
@@ -98,6 +108,9 @@ class AppContainer extends DependencyContainer {
   final LocalNotifications notifications;
   final PurchasesService purchases;
 
+  /// The store products the app sells (`PRODUCT_IDS`).
+  final Set<String> productIds;
+
   /// The sign-in buttons to show, in order.
   final List<SignInProvider> signIn;
 
@@ -105,212 +118,233 @@ class AppContainer extends DependencyContainer {
   final LlmEngine? llm;
 
   /// On-device LLM, or null without `LLM_LOCAL_MODEL_URL` (and on web).
-  final LocalLlmEngine? localLlm;
+  final LlmEngine? localLlm;
 
   final ThemeModeController themeMode;
   final LocaleController locale;
 
-  /// Rows of the debug screen (logs, network, routes); empty in release.
+  /// Rows of the debug menu; empty unless the menu is on.
   final List<DebugTool> debugTools;
+}
+
+/// `context.services.analytics...` in any widget under the
+/// `DependencyProvider<AppContainer>`. Does not rebuild on changes.
+extension AppServices on BuildContext {
+  /// The app's [AppContainer].
+  AppContainer get services =>
+      DependencyProvider.of<AppContainer>(this, listen: false);
 }
 
 /// Languages the app ships ARB files for (`lib/l10n`).
 const supportedLocales = [Locale('ru'), Locale('en')];
 
-/// The one place providers are wired: one line per adapter.
+/// The one place providers are wired: change a provider here, nowhere else.
 ///
-/// An adapter whose key in [env] is empty is skipped with a warning; one whose
-/// SDK is mobile-only is skipped when [isMobile] is false.
+/// An adapter whose key in [env] is empty, or that is turned off, is skipped
+/// with a warning; mobile-only SDKs are skipped off iOS and Android. The
+/// debug menu is on in debug builds and the dev flavor unless [debugMenu]
+/// says otherwise.
 Future<AppContainer> buildAppContainer(
   AppEnv env, {
-  required bool isMobile,
+  required TargetPlatform platform,
+  bool web = kIsWeb,
   Logger? logger,
-  bool? debug,
+  bool? debugMenu,
 }) async {
-  // Debug tools in debug builds and the dev flavor; never in a prod release.
-  final debugOn = debug ?? (kDebugMode || AppFlavor.current == AppFlavor.dev);
-  final talker = logger == null
-      ? Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode))
-      : null;
-  final log = logger ?? TalkerLogger(talker!);
+  final isIos = !web && platform == TargetPlatform.iOS;
+  final isAndroid = !web && platform == TargetPlatform.android;
+  final debugOn =
+      debugMenu ?? (kDebugMode || AppFlavor.current == AppFlavor.dev);
 
-  /// [make] when [key] is set (and the SDK runs here), else null + a warning.
-  T? wire<T>(
-    String name,
-    String key,
-    T Function() make, {
-    bool mobileOnly = false,
-  }) {
-    if (key.isEmpty) {
-      log.warning('$name skipped: empty key');
-      return null;
-    }
-    if (mobileOnly && !isMobile) {
-      log.warning('$name skipped: mobile-only SDK');
-      return null;
-    }
-    return make();
-  }
-
-  // Firebase: only on phones, and only with a complete env for this platform.
-  final firebaseEnv = defaultTargetPlatform == TargetPlatform.iOS
-      ? env.firebaseIos
-      : env.firebaseAndroid;
-  final firebase =
-      isMobile &&
-      firebaseEnv.isComplete &&
-      await optional(
-            'firebase',
-            () => initFirebase(firebaseEnv),
-            logger: log,
-          ) ==
-          true;
-  if (!firebase) {
-    log.warning('Firebase adapters skipped: Firebase not initialized');
-  }
-
-  /// [raw] as an absolute URL, or null + a warning: a typo in a define must
-  /// not stop the app from starting.
-  Uri? url(String name, String raw) {
-    final parsed = Uri.tryParse(raw);
-    if (parsed != null && parsed.hasScheme) return parsed;
-    log.warning('$name is not a valid URL: "$raw"');
-    return null;
-  }
-
-  final analytics = MultiAnalytics([
-    LoggerAnalytics(log),
-    ?wire(
-      'AppMetricaAnalytics',
-      env.appmetricaKey,
-      () => AppMetricaAnalytics(apiKey: env.appmetricaKey),
-      mobileOnly: true,
-    ),
-    ?wire(
-      'AmplitudeAnalytics',
-      env.amplitudeKey,
-      () => AmplitudeAnalytics(apiKey: env.amplitudeKey),
-    ),
-    ?wire(
-      'FacebookAnalytics',
-      env.facebookEnabled ? 'on' : '',
-      FacebookAnalytics.new,
-      mobileOnly: true,
-    ),
-    if (firebase) FirebaseAnalytics(),
-  ], logger: log);
-
-  final crash = MultiCrashReporter([
-    LoggerCrashReporter(log),
-    ?wire(
-      'AppMetricaCrashReporter',
-      env.appmetricaKey,
-      () => AppMetricaCrashReporter(apiKey: env.appmetricaKey),
-      mobileOnly: true,
-    ),
-    ?wire(
-      'SentryCrashReporter',
-      env.sentryDsn,
-      () => SentryCrashReporter(dsn: env.sentryDsn),
-    ),
-    if (firebase) FirebaseCrashReporter(),
-  ], logger: log);
-
-  // Every HTTP call, for the "Network" debug tool. Secrets are masked: a
-  // call can leave the phone as a cURL or HAR.
+  final talker = Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode));
+  final log = logger ?? TalkerLogger(talker);
+  // Every HTTP call for the debug menu. Secrets are masked: a call can leave
+  // the phone as a cURL or HAR.
   final peek = debugOn
       ? Peek(options: const PeekOptions(redaction: PeekRedactionPolicy()))
       : null;
+  final w = _Wiring(log, isMobile: isIos || isAndroid, peek: peek);
 
-  /// [client] with logging, and Peek last so it sees the final headers.
-  AppHttpClient observed(AppHttpClient client, String baseUrl) {
-    client.addInterceptor(LoggingInterceptor(log));
-    if (peek != null) {
-      client.addInterceptor(PeekHttpInterceptor(peek, baseUrl: baseUrl));
-    }
-    return client;
-  }
-
+  final firebase =
+      (isIos || isAndroid) &&
+      await _initFirebase(isIos ? env.firebaseIos : env.firebaseAndroid, log);
   final storage = await SharedPreferencesKeyValueStorage.create();
+  final llmBase = w.url('LLM_BASE_URL', env.llmBaseUrl);
+  final llmModel = w.url('LLM_LOCAL_MODEL_URL', env.llmLocalModelUrl);
 
   return AppContainer(
     logger: log,
-    analytics: analytics,
-    crash: crash,
+    analytics: MultiAnalytics([
+      LoggerAnalytics(log),
+      ?w.wire(
+        'AppMetricaAnalytics',
+        () => AppMetricaAnalytics(apiKey: env.appmetricaKey),
+        key: env.appmetricaKey,
+        mobileOnly: true,
+      ),
+      ?w.wire(
+        'AmplitudeAnalytics',
+        () => AmplitudeAnalytics(apiKey: env.amplitudeKey),
+        key: env.amplitudeKey,
+      ),
+      ?w.wire(
+        'FacebookAnalytics',
+        FacebookAnalytics.new,
+        enabled: env.facebookEnabled,
+        mobileOnly: true,
+      ),
+      if (firebase) const FirebaseAnalytics(),
+    ], logger: log),
+    crash: MultiCrashReporter([
+      LoggerCrashReporter(log),
+      ?w.wire(
+        'AppMetricaCrashReporter',
+        () => AppMetricaCrashReporter(apiKey: env.appmetricaKey),
+        key: env.appmetricaKey,
+        mobileOnly: true,
+      ),
+      ?w.wire(
+        'SentryCrashReporter',
+        () => SentryCrashReporter(dsn: env.sentryDsn),
+        key: env.sentryDsn,
+      ),
+      if (firebase) const FirebaseCrashReporter(),
+    ], logger: log),
     storage: storage,
-    secureStorage: SecureKeyValueStorage(),
+    secureStorage: const SecureKeyValueStorage(),
     push:
-        wire<PushService?>(
+        w.wire(
           'HmsPushService',
-          env.hmsPush && defaultTargetPlatform == TargetPlatform.android
-              ? 'on'
-              : '',
           HmsPushService.new,
-          mobileOnly: true,
+          enabled: env.hmsPush && isAndroid,
         ) ??
-        (firebase ? FirebasePushService() : const NoopPushService()),
-    http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),
+        (firebase ? const FirebasePushService() : const NoopPushService()),
+    http: w.observed(env.apiBaseUrl, (url) => DioHttpClient(baseUrl: url)),
     socket: const ChannelSocketService(),
-    review: ReviewService(storage, store: const InAppReviewStoreReview()),
-    share: kIsWeb
-        ? const ClipboardShareService()
-        : const SharePlusShareService(),
+    socketUrl: w.url('SOCKET_URL', env.socketUrl),
+    review: ReviewService(
+      storage: storage,
+      store: const InAppReviewStoreReview(),
+    ),
+    share: web ? const ClipboardShareService() : const SharePlusShareService(),
     biometrics: LocalAuthBiometrics(),
     geo: const GeolocatorGeoService(),
     mediaPicker: ImagePickerMediaPicker(),
-    notifications: FlutterLocalNotifications(),
+    notifications: web
+        ? const NoopLocalNotifications()
+        : FlutterLocalNotifications(),
     purchases:
-        wire(
+        w.wire(
           'ApphudPurchasesService',
-          env.apphudKey,
           () => ApphudPurchasesService(apiKey: env.apphudKey),
+          key: env.apphudKey,
           mobileOnly: true,
         ) ??
-        (isMobile ? StorePurchasesService() : const NoopPurchasesService()),
+        (isIos || isAndroid
+            ? StorePurchasesService()
+            : const NoopPurchasesService()),
+    productIds: env.productIdSet,
     signIn: [
-      if (isMobile && defaultTargetPlatform == TargetPlatform.iOS)
-        const AppleSignInProvider(),
-      ?wire(
+      if (isIos) const AppleSignInProvider(),
+      ?w.wire(
         'GoogleSignInProvider',
-        env.googleServerClientId,
         () => GoogleSignInProvider(
           clientId: env.googleIosClientId.isEmpty
               ? null
               : env.googleIosClientId,
           serverClientId: env.googleServerClientId,
         ),
+        key: env.googleServerClientId,
         mobileOnly: true,
       ),
     ],
-    llm: wire<LlmEngine?>(
+    // A client of its own: the backend's interceptors stay off it.
+    llm: w.wire(
       'RemoteLlmEngine',
-      env.llmApiKey,
-      () => switch (url('LLM_BASE_URL', env.llmBaseUrl)) {
-        // A client of its own: the backend's interceptors stay off it.
-        final base? => RemoteLlmEngine(
-          http: observed(DioHttpClient(baseUrl: '$base'), '$base'),
-          apiKey: env.llmApiKey,
-          model: env.llmModel,
-        ),
-        null => null,
-      },
+      () => RemoteLlmEngine(
+        http: w.observed('$llmBase', (url) => DioHttpClient(baseUrl: url)),
+        apiKey: env.llmApiKey,
+        model: env.llmModel,
+      ),
+      key: env.llmApiKey,
+      enabled: llmBase != null,
     ),
-    localLlm: kIsWeb
-        ? null
-        : wire<LocalLlmEngine?>(
-            'LocalLlmEngine',
-            env.llmLocalModelUrl,
-            () => switch (url('LLM_LOCAL_MODEL_URL', env.llmLocalModelUrl)) {
-              final model? => LocalLlmEngine(modelUrl: model),
-              null => null,
-            },
-          ),
+    localLlm: w.wire(
+      'LocalLlmEngine',
+      () => LocalLlmEngine(modelUrl: llmModel!),
+      key: env.llmLocalModelUrl,
+      enabled: !web && llmModel != null,
+    ),
     themeMode: ThemeModeController(storage),
     locale: LocaleController(storage, supportedLocales),
     debugTools: [
-      if (debugOn && talker != null) TalkerDebugTool(talker),
+      if (debugOn && logger == null) TalkerDebugTool(talker),
       if (peek != null) PeekDebugTool(peek),
       if (debugOn) MapRouteDebugTool(DemoRoutes()),
     ],
   );
+}
+
+/// Starts Firebase for this platform's [env]; false (and a warning) when the
+/// env is incomplete or the start failed.
+Future<bool> _initFirebase(FirebaseEnv env, Logger log) async {
+  final started =
+      await optional('firebase', () => initFirebase(env), logger: log) ?? false;
+  if (!started) log.warning('Firebase adapters skipped: Firebase not started');
+  return started;
+}
+
+/// The small rules [buildAppContainer] applies to every provider.
+final class _Wiring {
+  _Wiring(this.log, {required this.isMobile, this.peek});
+
+  final Logger log;
+  final bool isMobile;
+  final Peek? peek;
+
+  /// [make] unless [key] is empty, the provider is not [enabled], or it is
+  /// [mobileOnly] off a phone; then null and a warning.
+  T? wire<T extends Object>(
+    String name,
+    T Function() make, {
+    String? key,
+    bool enabled = true,
+    bool mobileOnly = false,
+  }) {
+    final String reason;
+    if (key != null && key.isEmpty) {
+      reason = 'empty key';
+    } else if (!enabled) {
+      reason = 'turned off';
+    } else if (mobileOnly && !isMobile) {
+      reason = 'mobile-only SDK';
+    } else {
+      return make();
+    }
+    log.warning('$name skipped: $reason');
+    return null;
+  }
+
+  /// [raw] as an absolute URL, or null: a typo in a define must not stop the
+  /// app from starting. Empty is null without a warning.
+  Uri? url(String name, String raw) {
+    if (raw.isEmpty) return null;
+    final parsed = Uri.tryParse(raw);
+    if (parsed != null && parsed.hasScheme) return parsed;
+    log.warning('$name is not a valid URL: "$raw"');
+    return null;
+  }
+
+  /// The client [make] builds for [baseUrl], with logging and, when the debug
+  /// menu is on, Peek last so it sees the final headers.
+  AppHttpClient observed(
+    String baseUrl,
+    AppHttpClient Function(String baseUrl) make,
+  ) {
+    final client = make(baseUrl)..addInterceptor(LoggingInterceptor(log));
+    if (peek case final peek?) {
+      client.addInterceptor(PeekHttpInterceptor(peek, baseUrl: baseUrl));
+    }
+    return client;
+  }
 }

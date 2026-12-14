@@ -5,5 +5,68 @@
   "settingsLanguage": "Язык",
   "settingsSystem": "Системная",
   "themeLight": "Светлая",
-  "themeDark": "Тёмная"
+  "themeDark": "Тёмная",
+  "startupFailed": "Приложение не запустилось.\n\n{error}",
+  "@startupFailed": {
+    "description": "Shown when the services could not be built.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "…",
+  "actionSend": "Отправить",
+  "actionRecord": "Записать",
+  "actionLog": "Записать",
+  "actionCheck": "Проверить",
+  "actionLocate": "Найти",
+  "actionGet": "GET",
+  "actionPick": "Выбрать",
+  "actionSchedule": "Через 10 с",
+  "actionLoad": "Загрузить",
+  "actionAsk": "Спросить",
+  "actionShare": "Поделиться",
+  "actionRun": "Запустить",
+  "actionRemote": "Сервер",
+  "actionLocal": "На устройстве",
+  "actionTry": "Проверить",
+  "analyticsHint": "Отправляет demo_tap во все подключённые сервисы",
+  "biometricsHint": "Проверка Face ID / Touch ID / отпечатка",
+  "biometricsReason": "Подтвердите, что это вы",
+  "crashHint": "Записывает тестовую обработанную ошибку",
+  "geoHint": "Определяет текущее местоположение",
+  "httpHint": "GET / на API_BASE_URL, результат в логе",
+  "llmHint": "Спрашивает модель на сервере или на устройстве, ответ в логе",
+  "llmMissing": "Задайте LLM_API_KEY или LLM_LOCAL_MODEL_URL",
+  "loggerHint": "Пишет строку в лог",
+  "mediaHint": "Выбирает до 3 фото из галереи",
+  "notificationsHint": "Планирует уведомление через 10 секунд",
+  "notificationsBody": "Запланировано из демо",
+  "purchasesHint": "Загружает PRODUCT_IDS и статус премиума",
+  "pushHint": "Запрашивает разрешение, пишет токен в лог",
+  "reviewHint": "Просит оценку (раз в 7 дней)",
+  "shareHint": "Делится ссылкой через системное меню",
+  "signInHint": "Входит, начало токена пишет в лог",
+  "signInMissing": "Нет провайдера (см. GOOGLE_SERVER_CLIENT_ID)",
+  "socketHint": "Отправляет сообщение на SOCKET_URL, ответ в логе",
+  "socketMissing": "Задайте SOCKET_URL",
+  "storageHint": "Пишет и читает ключ в обоих хранилищах",
+  "stateIdle": "RequestNotifier: ещё не запускался",
+  "stateLoading": "Загрузка… (было {previous})",
+  "@stateLoading": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "stateRan": "{count, plural, one{Запущен {count} раз} few{Запущен {count} раза} other{Запущен {count} раз}}",
+  "@stateRan": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

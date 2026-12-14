@@ -42,7 +42,7 @@ mediaPicker: ImagePickerMediaPicker(),
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 final photos = await c.mediaPicker.pickImages(limit: 5);  // [] when cancelled
 final photo = await c.mediaPicker.takePhoto();          // null when cancelled
 final bytes = await photos.first.readAsBytes();

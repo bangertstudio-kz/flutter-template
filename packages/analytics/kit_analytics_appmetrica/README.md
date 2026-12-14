@@ -39,7 +39,7 @@ It implements the interface from [`kit_analytics`](../../analytics/kit_analytics
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('AppMetricaAnalytics', env.appmetricaKey, () => AppMetricaAnalytics(apiKey: env.appmetricaKey), mobileOnly: true),
+?w.wire('AppMetricaAnalytics', () => AppMetricaAnalytics(apiKey: env.appmetricaKey), key: env.appmetricaKey, mobileOnly: true),
 ```
 
 ### Step 2: Use it through the interface

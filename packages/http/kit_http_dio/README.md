@@ -39,7 +39,7 @@ It implements the interface from [`kit_http`](../../http/kit_http), so add that 
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),  // observed() adds LoggingInterceptor
+http: w.observed(env.apiBaseUrl, (url) => DioHttpClient(baseUrl: url)),  // adds LoggingInterceptor (+ Peek in debug)
 // options: DioHttpClient(baseUrl: ..., headers: {'x-app': 'demo'}, timeout: const Duration(seconds: 30))
 ```
 

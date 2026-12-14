@@ -37,14 +37,14 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-purchases: wire('ApphudPurchasesService', env.apphudKey, () => ApphudPurchasesService(apiKey: env.apphudKey), mobileOnly: true) ?? (isMobile ? StorePurchasesService() : const NoopPurchasesService()),
+purchases: w.wire('ApphudPurchasesService', () => ApphudPurchasesService(apiKey: env.apphudKey), key: env.apphudKey, mobileOnly: true) ?? (isIos || isAndroid ? StorePurchasesService() : const NoopPurchasesService()),
 ```
 
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
-final products = await c.purchases.products(env.productIdSet);
+final c = context.services;
+final products = await c.purchases.products(c.productIds);
 switch (await c.purchases.buy(products.first.id)) {
   case PurchaseSuccess(): unlock();
   case PurchaseCancelled(): break;

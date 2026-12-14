@@ -37,13 +37,13 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-notifications: kIsWeb ? const NoopLocalNotifications() : FlutterLocalNotifications(onTap: (payload) => ...),
+notifications: web ? const NoopLocalNotifications() : FlutterLocalNotifications(onTap: (payload) => ...),
 ```
 
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 if (await c.notifications.requestPermission()) {
   await c.notifications.schedule(id: 1, title: 'Water', body: 'Time to drink',
       at: DateTime.now().add(const Duration(hours: 1)), payload: 'water');

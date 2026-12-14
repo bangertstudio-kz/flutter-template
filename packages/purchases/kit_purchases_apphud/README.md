@@ -38,7 +38,7 @@ It implements the interface from [`kit_purchases`](../../purchases/kit_purchases
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-wire('ApphudPurchasesService', env.apphudKey, () => ApphudPurchasesService(apiKey: env.apphudKey), mobileOnly: true)
+w.wire('ApphudPurchasesService', () => ApphudPurchasesService(apiKey: env.apphudKey), key: env.apphudKey, mobileOnly: true)
 ```
 
 ### Step 2: Use it through the interface
@@ -57,7 +57,7 @@ products and the App Store / Play keys in the Apphud dashboard; iOS In-App Purch
 
 1. Delete `packages/purchases/kit_purchases_apphud`.
 2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. In `apps/app/lib/di/app_container.dart` remove the `wire('ApphudPurchasesService', …) ??` part, and
+3. In `apps/app/lib/di/app_container.dart` remove the `w.wire('ApphudPurchasesService', …) ??` part, and
    `APPHUD_KEY` from `AppEnv` and `env/example.json`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

@@ -42,7 +42,7 @@ geo: const GeolocatorGeoService(),
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 final point = await c.geo.currentPosition();  // asks permission if undecided
 if (point == null) {
   // no permission or location off: offer c.geo.openSettings()

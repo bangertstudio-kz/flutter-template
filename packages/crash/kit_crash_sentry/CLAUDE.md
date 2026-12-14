@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-?wire('SentryCrashReporter', env.sentryDsn, () => SentryCrashReporter(dsn: env.sentryDsn)),  // inside MultiCrashReporter([...])
+?w.wire('SentryCrashReporter', () => SentryCrashReporter(dsn: env.sentryDsn), key: env.sentryDsn),  // inside MultiCrashReporter([...])
 ```
 
 ## Rules

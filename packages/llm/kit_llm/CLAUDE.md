@@ -18,7 +18,7 @@ llm: RemoteLlmEngine(...)  // LlmEngine?, null when no key
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 final llm = c.llm;
 if (llm != null) {
   await llm.prepare(onProgress: (f) => setState(() => progress = f));  // a local model downloads here

@@ -38,13 +38,13 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-analytics: MultiAnalytics([LoggerAnalytics(log), ?wire(...), ...], logger: log)
+analytics: MultiAnalytics([LoggerAnalytics(log), ?w.wire(...), ...], logger: log),
 ```
 
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 await c.analytics.logEvent('purchase_done', {'plan': 'year'});
 await c.analytics.setUser(const AnalyticsUser(userId: '42', email: 'a@b.c'));
 await c.analytics.logout();

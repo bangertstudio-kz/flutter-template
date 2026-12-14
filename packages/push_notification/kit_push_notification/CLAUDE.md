@@ -12,13 +12,13 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-push: wire(...HmsPushService...) ?? (firebase ? const FirebasePushService() : const NoopPushService()),  // HMS for AppGallery builds
+push: w.wire('HmsPushService', HmsPushService.new, enabled: env.hmsPush && isAndroid) ?? (firebase ? const FirebasePushService() : const NoopPushService()),
 ```
 
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 final p = await c.push.requestPermission();
 if (p == PushPermission.granted) {
   final token = await c.push.token();  // send to your backend with c.push.provider (fcm / hms)

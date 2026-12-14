@@ -1,19 +1,29 @@
-import 'package:app/demo/demo_screen.dart';
+import 'package:app/demo/demo_tile.dart';
 import 'package:app/di/app_container.dart';
-import 'package:depend/depend.dart';
+import 'package:app/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Records a handled error with every crash reporter.
 class CrashTile extends StatelessWidget {
   const CrashTile({super.key});
 
+  static const _package = 'kit_crash';
+
   @override
-  Widget build(BuildContext context) => DemoTile(
-    title: 'kit_crash',
-    subtitle: 'Records a handled test error',
-    action: 'Record',
-    onPressed: (context) => DependencyProvider.of<AppContainer>(
-      context,
-      listen: false,
-    ).crash.record(StateError('Demo error'), StackTrace.current),
-  );
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return DemoTile(
+      package: _package,
+      hint: l.crashHint,
+      actions: [
+        (
+          label: l.actionRecord,
+          run: (context) async => context.services.crash.record(
+            StateError('Demo error'),
+            StackTrace.current,
+          ),
+        ),
+      ],
+    );
+  }
 }

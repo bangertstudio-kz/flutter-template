@@ -38,13 +38,13 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-crash: MultiCrashReporter([LoggerCrashReporter(log), ?wire(...), ...], logger: log)
+crash: MultiCrashReporter([LoggerCrashReporter(log), ?w.wire(...), ...], logger: log),
 ```
 
 ### Step 2: Use it
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 try {
   await risky();
 } catch (e, s) {

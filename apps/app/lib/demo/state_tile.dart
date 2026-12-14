@@ -1,5 +1,5 @@
 import 'package:app/di/app_container.dart';
-import 'package:depend/depend.dart';
+import 'package:app/generated/app_localizations.dart';
 import 'package:kit_state/kit_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,8 +19,11 @@ class _DemoRequest extends RequestNotifier<int, Null> {
   }
 }
 
+/// A [RequestNotifier] driven by a button: loading, data, error.
 class StateTile extends StatefulWidget {
   const StateTile({super.key});
+
+  static const _package = 'kit_state';
 
   @override
   State<StateTile> createState() => _StateTileState();
@@ -32,7 +35,7 @@ class _StateTileState extends State<StateTile> {
   @override
   void initState() {
     super.initState();
-    final c = DependencyProvider.of<AppContainer>(context, listen: false);
+    final c = context.services;
     _request = _DemoRequest(analytics: c.analytics, crash: c.crash);
   }
 
@@ -43,20 +46,23 @@ class _StateTileState extends State<StateTile> {
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: _request,
-    builder: (context, state, _) => ListTile(
-      title: const Text('kit_state'),
-      subtitle: Text(switch (state) {
-        RequestInitial() => 'RequestNotifier: not run yet',
-        RequestLoading(:final data) => 'Loading… (was ${data ?? '-'})',
-        RequestSuccess(:final data) => 'Ran $data time(s)',
-        RequestError(:final message) => message,
-      }),
-      trailing: FilledButton(
-        onPressed: () => _request.request(null),
-        child: const Text('Run'),
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return ValueListenableBuilder(
+      valueListenable: _request,
+      builder: (context, state, _) => ListTile(
+        title: const Text(StateTile._package),
+        subtitle: Text(switch (state) {
+          RequestInitial() => l.stateIdle,
+          RequestLoading(:final data) => l.stateLoading('${data ?? '-'}'),
+          RequestSuccess(:final data) => l.stateRan(data),
+          RequestError(:final message) => message,
+        }),
+        trailing: FilledButton(
+          onPressed: () => _request.request(null),
+          child: Text(l.actionRun),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

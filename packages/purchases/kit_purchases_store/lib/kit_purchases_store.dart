@@ -11,14 +11,18 @@ import 'package:kit_purchases/kit_purchases.dart';
 /// your own backend) when that matters.
 final class StorePurchasesService implements PurchasesService {
   /// Creates the service; [iap] replaces `InAppPurchase.instance` in tests.
+  /// Nothing talks to the store until the first call.
   StorePurchasesService({this.consumableIds = const {}, InAppPurchase? iap})
-    : _iap = iap ?? InAppPurchase.instance;
+    : _injected = iap;
 
   /// Products bought with buyConsumable (coins, credits); the rest are
   /// non-consumables or subscriptions.
   final Set<String> consumableIds;
 
-  final InAppPurchase _iap;
+  final InAppPurchase? _injected;
+
+  // Lazy: `InAppPurchase.instance` connects to the store when first read.
+  InAppPurchase get _iap => _injected ?? InAppPurchase.instance;
   StreamSubscription<List<PurchaseDetails>>? _updates;
   final _details = <String, ProductDetails>{};
   final _pending = <String, Completer<PurchaseResult>>{};

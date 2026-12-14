@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),  // observed() adds LoggingInterceptor
+http: w.observed(env.apiBaseUrl, (url) => DioHttpClient(baseUrl: url)),  // adds LoggingInterceptor (+ Peek in debug)
 // options: DioHttpClient(baseUrl: ..., headers: {'x-app': 'demo'}, timeout: const Duration(seconds: 30))
 ```
 

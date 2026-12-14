@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-?wire('FacebookAnalytics', env.facebookEnabled ? 'on' : '', FacebookAnalytics.new, mobileOnly: true),
+?w.wire('FacebookAnalytics', FacebookAnalytics.new, enabled: env.facebookEnabled, mobileOnly: true),
 ```
 
 ## Rules

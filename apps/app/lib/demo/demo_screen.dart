@@ -14,13 +14,15 @@ import 'package:app/demo/review_tile.dart';
 import 'package:app/demo/settings_tiles.dart';
 import 'package:app/demo/share_tile.dart';
 import 'package:app/demo/sign_in_tile.dart';
+import 'package:app/demo/socket_tile.dart';
 import 'package:app/demo/state_tile.dart';
+import 'package:app/demo/storage_tile.dart';
 import 'package:app/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One tile per kit_ package. Removing a package: delete its tile file and
-/// its line here.
-const demoTiles = <Widget>[
+/// One tile per concern. Removing a package: delete its tile file and its
+/// line here.
+const _tiles = <Widget>[
   ThemeTile(),
   LanguageTile(),
   AppInfoTile(),
@@ -30,6 +32,8 @@ const demoTiles = <Widget>[
   StateTile(),
   PushTile(),
   HttpTile(),
+  SocketTile(),
+  StorageTile(),
   ShareTile(),
   ReviewTile(),
   BiometricsTile(),
@@ -41,6 +45,7 @@ const demoTiles = <Widget>[
   LlmTile(),
 ];
 
+/// Every package in action: one row each, results in the log.
 class DemoScreen extends StatelessWidget {
   const DemoScreen({super.key});
 
@@ -48,33 +53,7 @@ class DemoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context).appTitle)),
-      body: ListView(children: demoTiles),
+      body: ListView(children: _tiles),
     );
   }
-}
-
-/// A row with a title, a subtitle and one action button.
-class DemoTile extends StatelessWidget {
-  const DemoTile({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.action,
-    required this.onPressed,
-  });
-
-  final String title;
-  final String subtitle;
-  final String action;
-  final void Function(BuildContext context) onPressed;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    title: Text(title),
-    subtitle: Text(subtitle),
-    trailing: FilledButton(
-      onPressed: () => onPressed(context),
-      child: Text(action),
-    ),
-  );
 }

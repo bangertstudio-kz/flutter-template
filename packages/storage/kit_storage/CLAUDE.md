@@ -19,7 +19,7 @@ secureStorage: const SecureKeyValueStorage(),
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 await c.storage.setString('onboarding.done', 'yes');
 final done = await c.storage.getString('onboarding.done');
 await c.secureStorage.setString('auth.token', token);  // secrets only here

@@ -39,7 +39,7 @@ It implements the interface from [`kit_analytics`](../../analytics/kit_analytics
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('FacebookAnalytics', env.facebookEnabled ? 'on' : '', FacebookAnalytics.new, mobileOnly: true),
+?w.wire('FacebookAnalytics', FacebookAnalytics.new, enabled: env.facebookEnabled, mobileOnly: true),
 ```
 
 ### Step 2: Use it through the interface

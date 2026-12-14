@@ -12,13 +12,13 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-analytics: MultiAnalytics([LoggerAnalytics(log), ?wire(...), ...], logger: log)
+analytics: MultiAnalytics([LoggerAnalytics(log), ?w.wire(...), ...], logger: log),
 ```
 
 ## Use
 
 ```dart
-final c = DependencyProvider.of<AppContainer>(context, listen: false);
+final c = context.services;
 await c.analytics.logEvent('purchase_done', {'plan': 'year'});
 await c.analytics.setUser(const AnalyticsUser(userId: '42', email: 'a@b.c'));
 await c.analytics.logout();
@@ -28,7 +28,7 @@ await c.analytics.logout();
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
 - Always fan out through `MultiAnalytics`: a failing child is logged, never thrown.
-- `initialize()` runs in `initServices` (`apps/app/lib/bootstrap.dart`); do not call it again.
-- New provider = new package `kit_analytics_<name>` with `final class X implements Analytics`, added to the `MultiAnalytics` list via `?wire(...)`.
+- `initialize()` runs in `AppContainerFactory` (`apps/app/lib/di/app_container_factory.dart`); do not call it again.
+- New provider = new package `kit_analytics_<name>` with `final class X implements Analytics`, added to the `MultiAnalytics` list via `?w.wire(...)`.
 - Event params are `Map<String, Object>`: no null values.
 - Tests: `MockAnalytics()` keeps `events` and `user`.
