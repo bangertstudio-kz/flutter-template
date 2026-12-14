@@ -32,10 +32,18 @@ Future<void> _main() async {
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.android);
-  final container = await buildAppContainer(
-    const AppEnv.fromDefines(),
-    isMobile: isMobile,
-  );
+  final AppContainer container;
+  try {
+    container = await buildAppContainer(
+      const AppEnv.fromDefines(),
+      isMobile: isMobile,
+    );
+  } on Object catch (e, s) {
+    // Nothing to report to yet: say so on screen rather than a blank app.
+    debugPrint('App container failed: $e\n$s');
+    runApp(StartupErrorApp(error: e));
+    return;
+  }
   _crash = container.crash;
 
   // Framework errors (build, layout, paint) never reach the zone.
@@ -49,13 +57,7 @@ Future<void> _main() async {
     return true;
   };
 
-  await optional(
-    'analytics',
-    container.analytics.initialize,
-    logger: container.logger,
-    crash: container.crash,
-  );
-  await optional('crash', container.crash.initialize, logger: container.logger);
+  await initServices(container);
 
   runApp(
     DependencyProvider<AppContainer>(dependency: container, child: const App()),
@@ -88,4 +90,26 @@ class App extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Shown when the app could not even build its services.
+class StartupErrorApp extends StatelessWidget {
+  const StartupErrorApp({super.key, required this.error});
+
+  final Object error;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    home: Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            'The app failed to start.\n\n$error',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    ),
+  );
 }

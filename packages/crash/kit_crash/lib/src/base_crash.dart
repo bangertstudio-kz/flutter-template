@@ -18,7 +18,13 @@ class CrashUser {
 /// One crash reporting provider. Each kit_crash_* package implements this.
 abstract class BaseCrash {
   FutureOr<void> initialize();
-  void record(Object error, StackTrace? stack, [Map<String, Object?>? params]);
-  void setUser(CrashUser user);
-  void logout();
+
+  /// May complete asynchronously; callers need not await it.
+  FutureOr<void> record(
+    Object error,
+    StackTrace? stack, [
+    Map<String, Object?>? params,
+  ]);
+  FutureOr<void> setUser(CrashUser user);
+  FutureOr<void> logout();
 }

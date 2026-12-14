@@ -10,7 +10,7 @@ class FirebaseCrash extends BaseCrash {
   Future<void> initialize() => _fc.setCrashlyticsCollectionEnabled(true);
 
   @override
-  void record(
+  Future<void> record(
     Object error,
     StackTrace? stack, [
     Map<String, Object?>? params,
@@ -24,8 +24,8 @@ class FirebaseCrash extends BaseCrash {
   );
 
   @override
-  void setUser(CrashUser user) => _fc.setUserIdentifier(user.userId);
+  Future<void> setUser(CrashUser user) => _fc.setUserIdentifier(user.userId);
 
   @override
-  void logout() => _fc.setUserIdentifier('');
+  Future<void> logout() => _fc.setUserIdentifier('');
 }

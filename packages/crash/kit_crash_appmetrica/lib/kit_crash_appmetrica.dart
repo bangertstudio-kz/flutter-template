@@ -15,7 +15,7 @@ class AppMetricaCrash extends BaseCrash {
       AppMetrica.activate(AppMetricaConfig(apiKey, locationTracking: false));
 
   @override
-  void record(
+  Future<void> record(
     Object error,
     StackTrace? stack, [
     Map<String, Object?>? params,
@@ -28,8 +28,9 @@ class AppMetricaCrash extends BaseCrash {
   );
 
   @override
-  void setUser(CrashUser user) => AppMetrica.setUserProfileID(user.userId);
+  Future<void> setUser(CrashUser user) =>
+      AppMetrica.setUserProfileID(user.userId);
 
   @override
-  void logout() => AppMetrica.setUserProfileID(null);
+  Future<void> logout() => AppMetrica.setUserProfileID(null);
 }

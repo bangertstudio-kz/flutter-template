@@ -151,6 +151,15 @@ Future<AppContainer> buildAppContainer(
     log.warning('Firebase adapters skipped: Firebase not initialized');
   }
 
+  /// [raw] as an absolute URL, or null + a warning: a typo in a define must
+  /// not stop the app from starting.
+  Uri? url(String name, String raw) {
+    final parsed = Uri.tryParse(raw);
+    if (parsed != null && parsed.hasScheme) return parsed;
+    log.warning('$name is not a valid URL: "$raw"');
+    return null;
+  }
+
   final analytics = MultiAnalytics([
     LoggerAnalytics(log),
     ?wire(
@@ -226,21 +235,27 @@ Future<AppContainer> buildAppContainer(
         mobileOnly: true,
       ),
     ],
-    llm: wire(
+    llm: wire<LlmEngine?>(
       'RemoteLlm',
       env.llmApiKey,
-      () => RemoteLlm(
-        baseUrl: Uri.parse(env.llmBaseUrl),
-        apiKey: env.llmApiKey,
-        model: env.llmModel,
-      ),
+      () => switch (url('LLM_BASE_URL', env.llmBaseUrl)) {
+        final base? => RemoteLlm(
+          baseUrl: base,
+          apiKey: env.llmApiKey,
+          model: env.llmModel,
+        ),
+        null => null,
+      },
     ),
     localLlm: kIsWeb
         ? null
-        : wire(
+        : wire<LocalLlm?>(
             'LocalLlm',
             env.llmLocalModelUrl,
-            () => LocalLlm(modelUrl: Uri.parse(env.llmLocalModelUrl)),
+            () => switch (url('LLM_LOCAL_MODEL_URL', env.llmLocalModelUrl)) {
+              final model? => LocalLlm(modelUrl: model),
+              null => null,
+            },
           ),
     themeMode: ThemeModeController(storage),
     locale: LocaleController(storage, supportedLocales),

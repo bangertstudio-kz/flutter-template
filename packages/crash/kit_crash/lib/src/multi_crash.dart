@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:kit_logger/kit_logger.dart';
 
 import 'base_crash.dart';
@@ -10,16 +12,21 @@ class MultiCrash extends BaseCrash {
   final List<BaseCrash> children;
   final AppLogger? logger;
 
-  void _each(String what, void Function(BaseCrash) call) {
+  /// Calls every child; a failure, sync or async, is logged and dropped. An
+  /// async one must not escape: the zone handler would report it through
+  /// this same object again, and loop.
+  void _each(String what, FutureOr<void> Function(BaseCrash) call) {
     for (final child in children) {
+      void log(Object e, StackTrace s) => logger?.error(
+        '${child.runtimeType}.$what failed',
+        error: e,
+        stackTrace: s,
+      );
       try {
-        call(child);
+        final result = call(child);
+        if (result is Future<void>) result.catchError(log);
       } catch (e, s) {
-        logger?.error(
-          '${child.runtimeType}.$what failed',
-          error: e,
-          stackTrace: s,
-        );
+        log(e, s);
       }
     }
   }
