@@ -21,6 +21,9 @@ next to a `README.md` for people. Read the package's `CLAUDE.md` before using or
   a failing SDK is logged and the app still starts.
 - State: `ChangeNotifier` + `kit_state` (`RequestNotifier`, `PaginatedListNotifier`,
   `NotifierScope`). No riverpod/bloc. DI: `depend`.
+- No UI widgets in packages (except `kit_debug_*`): a package gives controllers and services, the
+  app builds its own widgets on them. Scopes that only pass data down (`NotifierScope`,
+  `LocationsScope`) are fine.
 - UI imports `package:material_ui/material_ui.dart` (not `flutter/material.dart`, deprecated in 3.50).
 
 ## Getting a service in a widget

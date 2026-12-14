@@ -1,5 +1,5 @@
 name: kit_theme_mode
-description: Persisted light/dark/system theme mode controller and settings row.
+description: Persisted light/dark/system theme mode controller.
 publish_to: none
 
 environment:

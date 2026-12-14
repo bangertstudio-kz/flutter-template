@@ -1,5 +1,5 @@
 name: kit_navigation
-description: LocationsScope for feature route interfaces, app links and a not-found screen.
+description: LocationsScope for feature route interfaces and app links.
 publish_to: none
 
 environment:

@@ -8,7 +8,6 @@ Router-agnostic navigation helpers: features open screens without knowing the ro
 
 - **`LocationsScope`:** a feature asks for its own "places I can open" interface.
 - **`appLink`:** shareable links.
-- **`NotFoundScreen`.**
 
 ---
 

@@ -37,31 +37,3 @@ class LocationsScope<T extends Object> extends InheritedWidget {
 Uri appLink(String location, {required String webAppUrl}) => kIsWeb
     ? Uri.base.replace(fragment: location)
     : Uri.parse('$webAppUrl/#$location');
-
-/// The screen for a route that does not exist.
-class NotFoundScreen extends StatelessWidget {
-  const NotFoundScreen({
-    super.key,
-    this.title = 'Page not found',
-    this.actionLabel = 'Go home',
-    required this.onHome,
-  });
-
-  final String title;
-  final String actionLabel;
-  final VoidCallback onHome;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: onHome, child: Text(actionLabel)),
-        ],
-      ),
-    ),
-  );
-}

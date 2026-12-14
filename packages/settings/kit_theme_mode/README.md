@@ -6,7 +6,7 @@ System / light / dark theme, remembered across launches.
 
 ## Features 🚀
 
-- **A controller and a ready settings row.**
+- **A controller only:** a `ValueNotifier<ThemeMode>`; the settings row is yours (see `apps/app/lib/demo/settings_tiles.dart`).
 
 ---
 
@@ -42,7 +42,7 @@ themeMode: ThemeModeController(storage),
 
 ```dart
 // MaterialApp: themeMode: c.themeMode.value (inside a ListenableBuilder on c.themeMode)
-ThemeModeTile(controller: c.themeMode, title: 'Theme', labels: {ThemeMode.light: 'Light'})
+// your own widget: ValueListenableBuilder(valueListenable: c.themeMode, ...), c.themeMode.set(ThemeMode.dark)
 ```
 
 ---

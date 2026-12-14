@@ -1,5 +1,5 @@
 name: kit_locale
-description: Persisted app language controller (system by default) and settings row.
+description: Persisted app language controller (system by default).
 publish_to: none
 
 environment:

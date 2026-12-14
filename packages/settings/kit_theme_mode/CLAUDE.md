@@ -19,7 +19,7 @@ themeMode: ThemeModeController(storage),
 
 ```dart
 // MaterialApp: themeMode: c.themeMode.value (inside a ListenableBuilder on c.themeMode)
-ThemeModeTile(controller: c.themeMode, title: 'Theme', labels: {ThemeMode.light: 'Light'})
+// your own widget: ValueListenableBuilder(valueListenable: c.themeMode, ...), c.themeMode.set(ThemeMode.dark)
 ```
 
 ## Rules

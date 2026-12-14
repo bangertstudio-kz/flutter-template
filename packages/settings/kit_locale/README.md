@@ -7,7 +7,7 @@ In-app language switch, remembered across launches.
 ## Features 🚀
 
 - **System or a fixed language.**
-- **A controller and a ready settings dropdown.**
+- **A controller only:** a `ValueNotifier<Locale?>`; the picker is yours (see `apps/app/lib/demo/settings_tiles.dart`).
 
 ---
 
@@ -43,7 +43,7 @@ locale: LocaleController(storage, supportedLocales),
 
 ```dart
 // MaterialApp: locale: c.locale.value (null = system)
-LocaleTile(controller: c.locale, title: 'Language', systemLabel: 'System', names: {'ru': 'Русский', 'en': 'English'})
+// your own widget: ValueListenableBuilder(valueListenable: c.locale, ...), c.locale.set(const Locale('en')), c.locale.supported
 ```
 
 ---
