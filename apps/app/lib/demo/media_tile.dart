@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Picks photos from the gallery.
 class MediaTile extends StatelessWidget {
+  /// Creates the tile.
   const MediaTile({super.key});
 
   static const _package = 'kit_media_picker';

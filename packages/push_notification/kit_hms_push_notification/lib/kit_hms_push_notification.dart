@@ -37,20 +37,26 @@ final class HmsPushService implements PushService {
   }
 
   /// Requests a token and waits for it on Push Kit's token stream. Null
-  /// without HMS Core or AppGallery config, or after [tokenTimeout].
+  /// without HMS Core or AppGallery config, when Push Kit fails, or after
+  /// [tokenTimeout].
   @override
   Future<String?> token() async {
-    final next = Push.getTokenStream.first.timeout(tokenTimeout);
-    Push.getToken('');
-    final String token;
+    final failed = Completer<String?>();
+    final next = Push.getTokenStream.first;
+    // Push.getToken drops the channel's future; in its own zone that error
+    // ends the wait instead of reaching the app's uncaught-error handler.
+    runZonedGuarded(() => Push.getToken(''), (_, _) {
+      if (!failed.isCompleted) failed.complete(null);
+    });
+    final String? token;
     try {
-      token = await next;
+      token = await Future.any([next, failed.future]).timeout(tokenTimeout);
     } on TimeoutException {
       return null;
     } on PlatformException {
       return null;
     }
-    return token.isEmpty ? null : token;
+    return token == null || token.isEmpty ? null : token;
   }
 
   /// New tokens; Push Kit errors on the stream are dropped.

@@ -31,6 +31,7 @@ final _dark = ThemeData(colorSchemeSeed: _seed, brightness: Brightness.dark);
 
 /// The app: theme and language from the container, the demo screen as home.
 class App extends StatelessWidget {
+  /// Creates the app.
   const App({super.key});
 
   /// The debug button floats above the navigator and pushes onto it.

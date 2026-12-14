@@ -9,10 +9,10 @@ void reportUncaughtErrors(CrashReporter crash) {
   _crash = crash;
   FlutterError.onError = (details) {
     FlutterError.presentError(details);
-    crash.record(details.exception, details.stack);
+    crash.record(details.exception, details.stack, fatal: true);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
-    crash.record(error, stack);
+    crash.record(error, stack, fatal: true);
     return true;
   };
 }
@@ -20,7 +20,7 @@ void reportUncaughtErrors(CrashReporter crash) {
 /// The root zone's error handler: the crash reporter once there is one.
 void reportZoneError(Object error, StackTrace stack) {
   if (_crash case final crash?) {
-    crash.record(error, stack);
+    crash.record(error, stack, fatal: true);
   } else {
     debugPrint('Uncaught before startup finished: $error\n$stack');
   }

@@ -48,7 +48,7 @@ final c = context.services;
 try {
   await risky();
 } catch (e, s) {
-  c.crash.record(e, s, {'screen': 'checkout'});
+  c.crash.record(e, s, params: {'screen': 'checkout'});  // fatal: true only for uncaught errors
 }
 ```
 

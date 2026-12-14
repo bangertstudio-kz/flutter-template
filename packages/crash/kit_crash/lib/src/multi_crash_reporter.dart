@@ -43,10 +43,15 @@ final class MultiCrashReporter implements CrashReporter {
   /// left to escape, it would reach the zone handler, which records it here
   /// again, and loop.
   @override
-  void record(Object error, StackTrace? stack, [Map<String, Object>? params]) {
+  void record(
+    Object error,
+    StackTrace? stack, {
+    Map<String, Object>? params,
+    bool fatal = false,
+  }) {
     for (final child in children) {
       try {
-        final result = child.record(error, stack, params);
+        final result = child.record(error, stack, params: params, fatal: fatal);
         if (result is Future<void>) {
           result.catchError(
             (Object e, StackTrace s) => _failed(child, 'record', e, s),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Loads the store products and the premium status.
 class PurchasesTile extends StatelessWidget {
+  /// Creates the tile.
   const PurchasesTile({super.key});
 
   static const _package = 'kit_purchases';

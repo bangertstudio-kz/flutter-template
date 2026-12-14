@@ -13,13 +13,20 @@ final class LoggerCrashReporter implements CrashReporter {
   Future<void> initialize() async {}
 
   @override
-  void record(Object error, StackTrace? stack, [Map<String, Object>? params]) =>
-      _logger.error(
-        params == null ? 'Recorded error' : 'Recorded error $params',
-        error: error,
-        stackTrace: stack,
-        channel: _channel,
-      );
+  void record(
+    Object error,
+    StackTrace? stack, {
+    Map<String, Object>? params,
+    bool fatal = false,
+  }) => _logger.error(
+    [
+      if (fatal) 'Fatal error' else 'Recorded error',
+      ?params?.toString(),
+    ].join(' '),
+    error: error,
+    stackTrace: stack,
+    channel: _channel,
+  );
 
   @override
   Future<void> setUser(CrashUser user) async =>

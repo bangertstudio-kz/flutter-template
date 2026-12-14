@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kit_auth/kit_auth.dart';
@@ -64,17 +66,20 @@ final class GoogleSignInProvider implements SignInProvider {
   }
 
   /// Initializes the SDK once; a failed attempt is retried on the next call.
-  Future<void> _initialize() => _init ??= _startSdk();
-
-  Future<void> _startSdk() async {
-    try {
-      await GoogleSignIn.instance.initialize(
-        clientId: clientId,
-        serverClientId: serverClientId,
-      );
-    } on Exception {
-      _init = null;
-      rethrow;
-    }
+  Future<void> _initialize() {
+    final run = _init ??= GoogleSignIn.instance.initialize(
+      clientId: clientId,
+      serverClientId: serverClientId,
+    );
+    // Forget a failed run, whatever it threw, so the next call retries.
+    unawaited(
+      run.then(
+        (_) {},
+        onError: (Object _) {
+          if (_init == run) _init = null;
+        },
+      ),
+    );
+    return run;
   }
 }

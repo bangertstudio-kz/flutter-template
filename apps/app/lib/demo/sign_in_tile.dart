@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// One button per wired sign-in provider; the token prefix goes to the log.
 class SignInTile extends StatelessWidget {
+  /// Creates the tile.
   const SignInTile({super.key});
 
   static const _package = 'kit_auth';

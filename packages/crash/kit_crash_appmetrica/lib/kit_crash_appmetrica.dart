@@ -20,15 +20,21 @@ final class AppMetricaCrashReporter implements CrashReporter {
   @override
   Future<void> record(
     Object error,
-    StackTrace? stack, [
+    StackTrace? stack, {
     Map<String, Object>? params,
-  ]) => AppMetrica.reportError(
-    message: error.toString(),
-    errorDescription: AppMetricaErrorDescription.fromObjectAndStackTrace(
+    bool fatal = false,
+  }) {
+    final description = AppMetricaErrorDescription.fromObjectAndStackTrace(
       error,
       stack ?? StackTrace.empty,
-    ),
-  );
+    );
+    return fatal
+        ? AppMetrica.reportUnhandledException(description)
+        : AppMetrica.reportError(
+            message: error.toString(),
+            errorDescription: description,
+          );
+  }
 
   @override
   Future<void> setUser(CrashUser user) =>

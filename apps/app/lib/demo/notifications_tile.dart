@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Schedules a local notification.
 class NotificationsTile extends StatelessWidget {
+  /// Creates the tile.
   const NotificationsTile({super.key});
 
   static const _package = 'kit_notifications';

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Sends one message to `SOCKET_URL` and logs the first answer.
 class SocketTile extends StatelessWidget {
+  /// Creates the tile.
   const SocketTile({super.key});
 
   static const _package = 'kit_socket';

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:kit_llm/kit_llm.dart';
 import 'package:llamadart/llamadart.dart';
 import 'package:path_provider/path_provider.dart';
@@ -24,34 +26,40 @@ final class LocalLlmEngine implements LlmEngine {
   /// Downloads (first time) and loads the model. Calls made while it is
   /// running share it, so only the first caller's [onProgress] is used.
   @override
-  Future<void> prepare({void Function(double fraction)? onProgress}) =>
-      _preparing ??= _load(onProgress);
+  Future<void> prepare({void Function(double fraction)? onProgress}) {
+    final run = _preparing ??= _load(onProgress);
+    // Forget a failed run, whatever it threw, so the user can retry.
+    unawaited(
+      run.then(
+        (_) {},
+        onError: (Object _) {
+          if (_preparing == run) _preparing = null;
+        },
+      ),
+    );
+    return run;
+  }
 
   Future<void> _load(void Function(double fraction)? onProgress) async {
-    try {
-      // '/' works on every io platform, Windows included; no dart:io for web.
-      final cache = '${(await getApplicationCacheDirectory()).path}/models';
-      final engine = _engine ??= LlamaEngine(
-        LlamaBackend(),
-        modelDownloadManager: DefaultModelDownloadManager.auto(
-          cacheDirectory: cache,
-        ),
-      );
-      await engine.setModel(
-        LlamaModel(ModelSource.url(modelUrl)),
-        params: ModelParams(contextSize: contextSize),
-        onProgress: onProgress == null
-            ? null
-            : (progress) {
-                final fraction = progress.fraction;
-                if (fraction != null) onProgress(fraction);
-              },
-      );
-      _prepared = true;
-    } on Exception {
-      _preparing = null; // let the user retry
-      rethrow;
-    }
+    // '/' works on every io platform, Windows included; no dart:io for web.
+    final cache = '${(await getApplicationCacheDirectory()).path}/models';
+    final engine = _engine ??= LlamaEngine(
+      LlamaBackend(),
+      modelDownloadManager: DefaultModelDownloadManager.auto(
+        cacheDirectory: cache,
+      ),
+    );
+    await engine.setModel(
+      LlamaModel(ModelSource.url(modelUrl)),
+      params: ModelParams(contextSize: contextSize),
+      onProgress: onProgress == null
+          ? null
+          : (progress) {
+              final fraction = progress.fraction;
+              if (fraction != null) onProgress(fraction);
+            },
+    );
+    _prepared = true;
   }
 
   @override

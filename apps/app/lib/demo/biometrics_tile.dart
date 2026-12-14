@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Asks for Face ID / Touch ID / a fingerprint.
 class BiometricsTile extends StatelessWidget {
+  /// Creates the tile.
   const BiometricsTile({super.key});
 
   static const _package = 'kit_biometrics';

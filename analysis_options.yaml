@@ -26,3 +26,4 @@ linter:
     - avoid_dynamic_calls
     - cascade_invocations
     - omit_local_variable_types
+    - public_member_api_docs

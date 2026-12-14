@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Writes, reads and removes a key in both storages.
 class StorageTile extends StatelessWidget {
+  /// Creates the tile.
   const StorageTile({super.key});
 
   static const _package = 'kit_storage';

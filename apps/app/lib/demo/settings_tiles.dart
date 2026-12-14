@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 /// The app's own row for kit_theme_mode: the package gives the controller,
 /// the look is yours.
 class ThemeTile extends StatelessWidget {
+  /// Creates the tile.
   const ThemeTile({super.key});
 
   @override
@@ -38,6 +39,7 @@ class ThemeTile extends StatelessWidget {
 
 /// The app's own row for kit_locale.
 class LanguageTile extends StatelessWidget {
+  /// Creates the tile.
   const LanguageTile({super.key});
 
   @override

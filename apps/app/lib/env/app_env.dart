@@ -5,6 +5,7 @@ import 'package:kit_firebase_init/kit_firebase_init.dart';
 /// Every field defaults to empty: an adapter whose key is empty is skipped,
 /// so the app runs with `env/example.json` as it is.
 class AppEnv {
+  /// Creates an env from values, for tests; the app uses [AppEnv.fromDefines].
   const AppEnv({
     this.appmetricaKey = '',
     this.amplitudeKey = '',
@@ -67,7 +68,10 @@ class AppEnv {
       ),
       llmLocalModelUrl = const String.fromEnvironment('LLM_LOCAL_MODEL_URL');
 
+  /// AppMetrica API key (analytics and crashes).
   final String appmetricaKey;
+
+  /// Amplitude API key.
   final String amplitudeKey;
 
   /// Facebook's App ID is native config; this only turns the adapter on.
@@ -76,10 +80,14 @@ class AppEnv {
   /// Push through Huawei Push Kit instead of FCM: AppGallery builds for
   /// Huawei phones without Google services.
   final bool hmsPush;
+
+  /// Sentry DSN.
   final String sentryDsn;
 
   /// Firebase values per platform: the console gives each its own key and id.
   final FirebaseEnv firebaseAndroid;
+
+  /// See [firebaseAndroid].
   final FirebaseEnv firebaseIos;
 
   /// Base URL of your backend.
@@ -97,17 +105,24 @@ class AppEnv {
   /// Google Sign-In: the iOS OAuth client, and your backend's web client
   /// (without it Android returns no id token).
   final String googleIosClientId;
+
+  /// See [googleIosClientId].
   final String googleServerClientId;
 
   /// Remote LLM: any OpenAI-compatible endpoint. A key in a shipped app is
   /// readable by anyone: use a proxy in production.
   final String llmBaseUrl;
+
+  /// The remote LLM's API key; empty turns the remote LLM off.
   final String llmApiKey;
+
+  /// The remote model name (`gpt-4o-mini` by default).
   final String llmModel;
 
   /// On-device LLM: a GGUF file URL, downloaded on first use.
   final String llmLocalModelUrl;
 
+  /// [productIds] split, trimmed, without empty entries.
   Set<String> get productIdSet => {
     for (final id in productIds.split(','))
       if (id.trim().isNotEmpty) id.trim(),

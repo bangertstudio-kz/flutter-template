@@ -47,6 +47,7 @@ const _tiles = <Widget>[
 
 /// Every package in action: one row each, results in the log.
 class DemoScreen extends StatelessWidget {
+  /// Creates the screen.
   const DemoScreen({super.key});
 
   @override

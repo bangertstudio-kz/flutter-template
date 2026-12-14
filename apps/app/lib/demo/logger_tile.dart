@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Writes one line to the log.
 class LoggerTile extends StatelessWidget {
+  /// Creates the tile.
   const LoggerTile({super.key});
 
   static const _package = 'kit_logger';

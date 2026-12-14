@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Shares a link through the system sheet.
 class ShareTile extends StatelessWidget {
+  /// Creates the tile.
   const ShareTile({super.key});
 
   static const _package = 'kit_share';

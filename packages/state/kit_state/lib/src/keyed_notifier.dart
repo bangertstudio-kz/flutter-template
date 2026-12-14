@@ -40,7 +40,9 @@ abstract class KeyedNotifier<T>
     try {
       publish(id, RequestSuccess<T>(await fetch(id)));
     } on Object catch (error, stackTrace) {
-      unawaited(Future.value(_crash?.record(error, stackTrace, {'id': id})));
+      unawaited(
+        Future.value(_crash?.record(error, stackTrace, params: {'id': id})),
+      );
       publish(id, RequestError<T>(_failureMessage(error), error));
     }
   }

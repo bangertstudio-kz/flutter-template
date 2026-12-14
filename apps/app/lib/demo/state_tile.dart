@@ -21,6 +21,7 @@ class _DemoRequest extends RequestNotifier<int, Null> {
 
 /// A [RequestNotifier] driven by a button: loading, data, error.
 class StateTile extends StatefulWidget {
+  /// Creates the tile.
   const StateTile({super.key});
 
   static const _package = 'kit_state';

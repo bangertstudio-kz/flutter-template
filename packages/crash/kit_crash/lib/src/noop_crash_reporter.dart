@@ -9,7 +9,12 @@ final class NoopCrashReporter implements CrashReporter {
   Future<void> initialize() async {}
 
   @override
-  void record(Object error, StackTrace? stack, [Map<String, Object>? params]) {}
+  void record(
+    Object error,
+    StackTrace? stack, {
+    Map<String, Object>? params,
+    bool fatal = false,
+  }) {}
 
   @override
   Future<void> setUser(CrashUser user) async {}

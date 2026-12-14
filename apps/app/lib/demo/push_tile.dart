@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Asks for push permission and logs the token.
 class PushTile extends StatelessWidget {
+  /// Creates the tile.
   const PushTile({super.key});
 
   static const _package = 'kit_push_notification';

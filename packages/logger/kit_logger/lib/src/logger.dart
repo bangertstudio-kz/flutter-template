@@ -19,7 +19,19 @@ abstract interface class Logger {
 }
 
 /// The severity of a log entry.
-enum LogLevel { debug, info, warning, error }
+enum LogLevel {
+  /// Details for the developer; noise in production.
+  debug,
+
+  /// A normal event worth keeping.
+  info,
+
+  /// Something odd that the app recovered from.
+  warning,
+
+  /// A failure.
+  error,
+}
 
 /// A named group of entries that a log viewer can filter on.
 class LogChannel {

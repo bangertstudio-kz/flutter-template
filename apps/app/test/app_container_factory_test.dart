@@ -1,5 +1,6 @@
 import 'package:app/di/app_container_factory.dart';
 import 'package:app/di/optional.dart';
+import 'package:app/di/uncaught_errors.dart';
 import 'package:app/env/app_env.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -50,5 +51,19 @@ void main() {
       expect(c.themeMode.value, ThemeMode.dark);
       expect(c.locale.value, const Locale('en'));
     });
+  });
+
+  test('uncaught errors are recorded as fatal', () {
+    final crash = MockCrashReporter();
+    final onError = FlutterError.onError;
+    final onPlatformError = PlatformDispatcher.instance.onError;
+    addTearDown(() {
+      FlutterError.onError = onError;
+      PlatformDispatcher.instance.onError = onPlatformError;
+    });
+    reportUncaughtErrors(crash);
+    reportZoneError('zone', StackTrace.current);
+    PlatformDispatcher.instance.onError!('engine', StackTrace.current);
+    expect(crash.fatalErrors, ['zone', 'engine']);
   });
 }

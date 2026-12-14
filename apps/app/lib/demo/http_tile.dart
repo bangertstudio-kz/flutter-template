@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// One GET to the backend; the call shows in the log and in Peek.
 class HttpTile extends StatelessWidget {
+  /// Creates the tile.
   const HttpTile({super.key});
 
   static const _package = 'kit_http';

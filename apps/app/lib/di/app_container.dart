@@ -85,27 +85,52 @@ class AppContainer extends DependencyContainer {
     this.debugTools = const [],
   });
 
+  /// Where the app and every package log.
   final Logger logger;
+
+  /// Every analytics provider at once (`MultiAnalytics`).
   final Analytics analytics;
+
+  /// Every crash provider at once (`MultiCrashReporter`).
   final CrashReporter crash;
+
+  /// Plain settings storage (SharedPreferences); nothing secret.
   final KeyValueStorage storage;
 
   /// For tokens and other secrets: Keychain / EncryptedSharedPreferences.
   final KeyValueStorage secureStorage;
+
+  /// Push tokens and taps: FCM, HMS, or a no-op without either.
   final PushService push;
 
   /// The backend's client (`API_BASE_URL`).
   final AppHttpClient http;
+
+  /// Opens WebSocket connections.
   final SocketService socket;
 
   /// Where the socket demo connects (`SOCKET_URL`), or null.
   final Uri? socketUrl;
+
+  /// Asks for a store review, at most as often as its rules allow.
   final ReviewService review;
+
+  /// The share sheet (clipboard on web).
   final ShareService share;
+
+  /// Face ID / Touch ID / fingerprint checks.
   final Biometrics biometrics;
+
+  /// The device position.
   final GeoService geo;
+
+  /// Picks photos from the gallery or the camera.
   final MediaPicker mediaPicker;
+
+  /// Shows and schedules notifications on the device.
   final LocalNotifications notifications;
+
+  /// In-app purchases: Apphud, the store directly, or a no-op.
   final PurchasesService purchases;
 
   /// The store products the app sells (`PRODUCT_IDS`).
@@ -120,7 +145,10 @@ class AppContainer extends DependencyContainer {
   /// On-device LLM, or null without `LLM_LOCAL_MODEL_URL` (and on web).
   final LlmEngine? localLlm;
 
+  /// The saved light / dark / system choice.
   final ThemeModeController themeMode;
+
+  /// The saved language, or null for the system one.
   final LocaleController locale;
 
   /// Rows of the debug menu; empty unless the menu is on.

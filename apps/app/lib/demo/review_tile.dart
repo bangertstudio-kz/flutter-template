@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Asks for a store review, at most once per cooldown.
 class ReviewTile extends StatelessWidget {
+  /// Creates the tile.
   const ReviewTile({super.key});
 
   static const _package = 'kit_review';

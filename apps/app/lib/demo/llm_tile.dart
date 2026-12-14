@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Asks the remote LLM, or the on-device one (downloading it first).
 class LlmTile extends StatelessWidget {
+  /// Creates the tile.
   const LlmTile({super.key});
 
   static const _package = 'kit_llm';

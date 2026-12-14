@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Reads the current position (asks for permission).
 class GeoTile extends StatelessWidget {
+  /// Creates the tile.
   const GeoTile({super.key});
 
   static const _package = 'kit_geo';

@@ -4,7 +4,16 @@
 library;
 
 /// Whether the user lets the app show notifications.
-enum PushPermission { granted, denied, notDetermined }
+enum PushPermission {
+  /// Notifications are allowed.
+  granted,
+
+  /// The user turned notifications off; only the system settings undo it.
+  denied,
+
+  /// The user was not asked yet.
+  notDetermined,
+}
 
 /// Which service a device token belongs to, so the backend knows how to
 /// deliver it. Send it with the token.

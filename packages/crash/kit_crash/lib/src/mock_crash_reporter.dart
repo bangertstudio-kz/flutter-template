@@ -8,12 +8,22 @@ final class MockCrashReporter implements CrashReporter {
   /// Every recorded error, oldest first.
   final errors = <Object>[];
 
+  /// The errors recorded with `fatal: true`, oldest first.
+  final fatalErrors = <Object>[];
+
   @override
   Future<void> initialize() async {}
 
   @override
-  void record(Object error, StackTrace? stack, [Map<String, Object>? params]) =>
-      errors.add(error);
+  void record(
+    Object error,
+    StackTrace? stack, {
+    Map<String, Object>? params,
+    bool fatal = false,
+  }) {
+    errors.add(error);
+    if (fatal) fatalErrors.add(error);
+  }
 
   @override
   Future<void> setUser(CrashUser user) async {}

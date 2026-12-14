@@ -15,7 +15,9 @@ Future<T?> optional<T>(
     return await run();
   } on Object catch (e, s) {
     logger.error('Startup: $step failed', error: e, stackTrace: s);
-    unawaited(Future.value(crash?.record(e, s, {'startup_step': step})));
+    unawaited(
+      Future.value(crash?.record(e, s, params: {'startup_step': step})),
+    );
     return null;
   }
 }

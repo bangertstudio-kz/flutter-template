@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -33,32 +35,39 @@ final class FlutterLocalNotifications implements LocalNotifications {
 
   /// Loads time zones, finds the device's, and initializes the plugin.
   @override
-  Future<void> initialize() => _init ??= _initialize();
+  Future<void> initialize() {
+    final run = _init ??= _initialize();
+    // Forget a failed run, whatever it threw, so the next call retries.
+    unawaited(
+      run.then(
+        (_) {},
+        onError: (Object _) {
+          if (_init == run) _init = null;
+        },
+      ),
+    );
+    return run;
+  }
 
   Future<void> _initialize() async {
-    try {
-      if (_location == null) {
-        tzdata.initializeTimeZones();
-        final zone = await FlutterTimezone.getLocalTimezone();
-        _location = tz.getLocation(zone.identifier);
-      }
-      const darwin = DarwinInitializationSettings(
-        requestAlertPermission: false,
-        requestBadgePermission: false,
-        requestSoundPermission: false,
-      );
-      await _plugin.initialize(
-        settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-          iOS: darwin,
-          macOS: darwin,
-        ),
-        onDidReceiveNotificationResponse: (r) => onTap?.call(r.payload),
-      );
-    } on Exception {
-      _init = null; // let the next call retry
-      rethrow;
+    if (_location == null) {
+      tzdata.initializeTimeZones();
+      final zone = await FlutterTimezone.getLocalTimezone();
+      _location = tz.getLocation(zone.identifier);
     }
+    const darwin = DarwinInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        iOS: darwin,
+        macOS: darwin,
+      ),
+      onDidReceiveNotificationResponse: (r) => onTap?.call(r.payload),
+    );
   }
 
   @override

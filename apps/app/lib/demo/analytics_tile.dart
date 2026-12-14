@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Sends one event to every analytics provider.
 class AnalyticsTile extends StatelessWidget {
+  /// Creates the tile.
   const AnalyticsTile({super.key});
 
   static const _package = 'kit_analytics';

@@ -21,7 +21,10 @@ abstract interface class CrashReporter {
   /// Starts the provider's SDK. Called once, at startup.
   Future<void> initialize();
 
-  /// Records [error] with its [stack] and optional [params] as a non-fatal
+  /// Records [error] with its [stack] and optional [params].
+  ///
+  /// [fatal] marks an error nothing caught (the app's zone, `FlutterError`
+  /// and `PlatformDispatcher` handlers); the default is a handled, non-fatal
   /// error.
   ///
   /// Returns `FutureOr`, not `Future`: the app's zone and `FlutterError`
@@ -29,9 +32,10 @@ abstract interface class CrashReporter {
   /// future that could fail into the same handler. Callers need not await it.
   FutureOr<void> record(
     Object error,
-    StackTrace? stack, [
+    StackTrace? stack, {
     Map<String, Object>? params,
-  ]);
+    bool fatal = false,
+  });
 
   /// Attaches the following reports to [user].
   Future<void> setUser(CrashUser user);

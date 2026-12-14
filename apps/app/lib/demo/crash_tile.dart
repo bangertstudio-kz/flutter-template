@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Records a handled error with every crash reporter.
 class CrashTile extends StatelessWidget {
+  /// Creates the tile.
   const CrashTile({super.key});
 
   static const _package = 'kit_crash';

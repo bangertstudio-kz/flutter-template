@@ -15,15 +15,17 @@ final class FirebaseCrashReporter implements CrashReporter {
   Future<void> initialize() =>
       _crashlytics.setCrashlyticsCollectionEnabled(true);
 
-  /// Records [error] as non-fatal, with [params] as `key: value` lines.
+  /// Records [error] (fatal or not), with [params] as `key: value` lines.
   @override
   Future<void> record(
     Object error,
-    StackTrace? stack, [
+    StackTrace? stack, {
     Map<String, Object>? params,
-  ]) => _crashlytics.recordError(
+    bool fatal = false,
+  }) => _crashlytics.recordError(
     error,
     stack,
+    fatal: fatal,
     information: [
       for (final MapEntry(:key, :value) in (params ?? {}).entries)
         '$key: $value',

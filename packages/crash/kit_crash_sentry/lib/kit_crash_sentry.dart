@@ -36,14 +36,16 @@ final class SentryCrashReporter implements CrashReporter {
   @override
   Future<void> record(
     Object error,
-    StackTrace? stack, [
+    StackTrace? stack, {
     Map<String, Object>? params,
-  ]) => Sentry.captureException(
+    bool fatal = false,
+  }) => Sentry.captureException(
     error,
     stackTrace: stack,
-    withScope: params == null
-        ? null
-        : (scope) => scope.setContexts('params', params),
+    withScope: (scope) {
+      if (fatal) scope.level = SentryLevel.fatal;
+      if (params != null) scope.setContexts('params', params);
+    },
   );
 
   @override

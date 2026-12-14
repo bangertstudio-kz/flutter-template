@@ -15,9 +15,10 @@ final class _Throwing implements CrashReporter {
   @override
   FutureOr<void> record(
     Object error,
-    StackTrace? stack, [
+    StackTrace? stack, {
     Map<String, Object>? params,
-  ]) => async
+    bool fatal = false,
+  }) => async
       ? Future.error(StateError('provider down later'))
       : throw StateError('provider down');
 
@@ -47,6 +48,14 @@ void main() {
       MultiCrashReporter([ok, other], logger: logger).record(err, null);
       expect(ok.errors, [err]);
       expect(other.errors, [err]);
+    });
+
+    test('forwards fatal to every child', () {
+      MultiCrashReporter([ok], logger: logger)
+        ..record('handled', null)
+        ..record('uncaught', null, fatal: true);
+      expect(ok.errors, ['handled', 'uncaught']);
+      expect(ok.fatalErrors, ['uncaught']);
     });
 
     test('logs a child throwing synchronously and reaches the others', () {

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Version, build and flavor.
 class AppInfoTile extends StatelessWidget {
+  /// Creates the tile.
   const AppInfoTile({super.key});
 
   static const _package = 'kit_app_info';
