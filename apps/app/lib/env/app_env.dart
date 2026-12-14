@@ -12,6 +12,7 @@ class AppEnv {
     this.sentryDsn = '',
     this.firebaseAndroid = const FirebaseEnv(),
     this.firebaseIos = const FirebaseEnv(),
+    this.apiBaseUrl = 'https://example.com',
   });
 
   /// The values passed at build time.
@@ -32,6 +33,10 @@ class AppEnv {
         messagingSenderId: String.fromEnvironment('FIREBASE_SENDER_ID'),
         projectId: String.fromEnvironment('FIREBASE_PROJECT_ID'),
         iosBundleId: String.fromEnvironment('FIREBASE_IOS_BUNDLE_ID'),
+      ),
+      apiBaseUrl = const String.fromEnvironment(
+        'API_BASE_URL',
+        defaultValue: 'https://example.com',
       );
 
   final String appmetricaKey;
@@ -44,4 +49,7 @@ class AppEnv {
   /// Firebase values per platform: the console gives each its own key and id.
   final FirebaseEnv firebaseAndroid;
   final FirebaseEnv firebaseIos;
+
+  /// Base URL of your backend.
+  final String apiBaseUrl;
 }

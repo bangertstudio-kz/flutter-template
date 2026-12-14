@@ -10,9 +10,11 @@ import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_firebase/kit_crash_firebase.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
 import 'package:kit_firebase_init/kit_firebase_init.dart';
+import 'package:kit_http/kit_http.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:kit_push_fcm/kit_push_fcm.dart';
+import 'package:kit_socket/kit_socket.dart';
 import 'package:kit_storage/kit_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker/talker.dart';
@@ -29,6 +31,8 @@ class AppContainer extends DependencyContainer {
     required this.storage,
     required this.secureStorage,
     required this.push,
+    required this.http,
+    required this.socket,
   });
 
   final AppLogger logger;
@@ -37,6 +41,8 @@ class AppContainer extends DependencyContainer {
   final KeyValueStorage storage;
   final KeyValueStorage secureStorage;
   final PushService push;
+  final AppHttpClient http;
+  final SocketService socket;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -130,5 +136,8 @@ Future<AppContainer> buildAppContainer(
     storage: SharedKeyValueStorage(await SharedPreferences.getInstance()),
     secureStorage: SecureKeyValueStorage(),
     push: firebase ? FcmPush() : const NoopPush(),
+    http: DioHttpClient(baseUrl: env.apiBaseUrl)
+      ..addInterceptor(LoggingInterceptor(log)),
+    socket: const WebSocketService(),
   );
 }

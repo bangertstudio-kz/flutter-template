@@ -5,6 +5,8 @@ environment:
   sdk: ^3.14.2
 
 workspace:
+  - packages/socket/kit_socket
+  - packages/http/kit_http
   - packages/push/kit_push_fcm
   - packages/push/kit_push
   - packages/crash/kit_crash_firebase

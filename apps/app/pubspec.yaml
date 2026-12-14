@@ -43,6 +43,10 @@ dependencies:
     path: ../../packages/push/kit_push
   kit_push_fcm:
     path: ../../packages/push/kit_push_fcm
+  kit_http:
+    path: ../../packages/http/kit_http
+  kit_socket:
+    path: ../../packages/socket/kit_socket
   kit_state:
     path: ../../packages/state/kit_state
 

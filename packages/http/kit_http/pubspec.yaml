@@ -1,0 +1,17 @@
+name: kit_http
+description: HTTP client interface over dio with interceptors, typed failures and a mock.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  dio: ^5.9.0
+  kit_logger:
+    path: ../../logger/kit_logger
+  meta: ^1.16.0
+
+dev_dependencies:
+  test: ^1.26.0
