@@ -1,5 +1,5 @@
 name: kit_logger_talker
-description: AppLogger over Talker.
+description: Logger over Talker.
 publish_to: none
 
 environment:

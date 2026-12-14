@@ -1,4 +1,4 @@
-/// In-app purchases: [PurchasesService] interface plus [NoopPurchases].
+/// In-app purchases: [PurchasesService] interface plus [NoopPurchasesService].
 library;
 
 /// A product as the store shows it.
@@ -53,8 +53,8 @@ abstract interface class PurchasesService {
 }
 
 /// Purchases that are never available: the fallback off-store.
-class NoopPurchases implements PurchasesService {
-  const NoopPurchases();
+class NoopPurchasesService implements PurchasesService {
+  const NoopPurchasesService();
 
   @override
   Future<void> initialize() async {}

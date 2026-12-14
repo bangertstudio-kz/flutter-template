@@ -18,7 +18,7 @@ class AnalyticsUser {
 }
 
 /// One analytics provider. Each kit_analytics_* package implements this.
-abstract class BaseAnalytics {
+abstract class Analytics {
   FutureOr<void> initialize();
   FutureOr<void> logEvent(String name, [Map<String, Object?>? params]);
   FutureOr<void> setUser(AnalyticsUser user);

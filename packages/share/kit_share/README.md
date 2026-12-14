@@ -37,7 +37,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-share: kIsWeb ? const ClipboardShareService() : const SystemShareService(),
+share: kIsWeb ? const ClipboardShareService() : const SharePlusShareService(),
 ```
 
 ### Step 2: Use it

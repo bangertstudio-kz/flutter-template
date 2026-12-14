@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-LocalLlm(modelUrl: Uri.parse(env.llmLocalModelUrl))
+LocalLlmEngine(modelUrl: Uri.parse(env.llmLocalModelUrl))
 ```
 
 ## Rules

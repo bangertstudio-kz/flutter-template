@@ -8,7 +8,7 @@ In-app purchases and subscriptions behind one interface.
 
 - **Clear results:** success, cancelled or failed, as a sealed type.
 - **Restore and premium check** in one call each.
-- **`NoopPurchases`:** for platforms without a store.
+- **`NoopPurchasesService`:** for platforms without a store.
 
 ---
 
@@ -37,7 +37,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-purchases: wire('ApphudPurchases', env.apphudKey, () => ApphudPurchases(apiKey: env.apphudKey), mobileOnly: true) ?? (isMobile ? StorePurchases() : const NoopPurchases()),
+purchases: wire('ApphudPurchasesService', env.apphudKey, () => ApphudPurchasesService(apiKey: env.apphudKey), mobileOnly: true) ?? (isMobile ? StorePurchasesService() : const NoopPurchasesService()),
 ```
 
 ### Step 2: Use it

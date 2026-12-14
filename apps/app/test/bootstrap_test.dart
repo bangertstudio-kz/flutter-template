@@ -2,18 +2,18 @@ import 'package:app/bootstrap.dart';
 import 'package:app/di/app_container.dart';
 import 'package:app/env/app_env.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:material_ui/material_ui.dart' show ThemeMode, Locale;
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_logger/kit_logger.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode, Locale;
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test(
     'optional() swallows a throw, logs it, records the crash, returns normally',
     () async {
-      final logger = MockAppLogger();
-      final crash = MockCrash();
+      final logger = MockLogger();
+      final crash = MockCrashReporter();
       final err = StateError('firebase down');
       await optional('firebase', () => throw err, logger: logger, crash: crash);
       expect(logger.entries.single.level, 'error');
@@ -22,7 +22,7 @@ void main() {
   );
 
   test('optional() returns the step result when it succeeds', () async {
-    final ok = await optional('x', () => true, logger: MockAppLogger());
+    final ok = await optional('x', () => true, logger: MockLogger());
     expect(ok, isTrue);
   });
 
@@ -33,7 +33,7 @@ void main() {
       'flutter.kit_locale.locale': 'en',
     });
     FlutterSecureStorage.setMockInitialValues({});
-    final logger = MockAppLogger();
+    final logger = MockLogger();
     // isMobile: false keeps store plugins (no channels in tests) out.
     final c = await buildAppContainer(
       const AppEnv(),
@@ -58,7 +58,7 @@ void main() {
           llmLocalModelUrl: 'http://[bad',
         ),
         isMobile: true,
-        logger: MockAppLogger(),
+        logger: MockLogger(),
       );
       expect(c.llm, isNull);
       expect(c.localLlm, isNull);

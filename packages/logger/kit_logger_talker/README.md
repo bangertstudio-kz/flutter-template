@@ -1,6 +1,6 @@
 # kit_logger_talker
 
-Talker as the `AppLogger` of `kit_logger`.
+Talker as the `Logger` of `kit_logger`.
 
 ---
 
@@ -40,7 +40,7 @@ In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 final talker = Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode));
-final log = TalkerAppLogger(talker);  // AppContainer.logger; keep `talker` for kit_debug_tools
+final log = TalkerLogger(talker);  // AppContainer.logger; keep `talker` for kit_debug_tools
 ```
 
 ### Step 2: Use it through the interface
@@ -51,7 +51,7 @@ Call it as `c.<field>` through the interface: see the usage in [`kit_logger`](..
 
 ## Removing
 
-1. Replace (or delete) the `TalkerAppLogger` line in `apps/app/lib/di/app_container.dart`.
+1. Replace (or delete) the `TalkerLogger` line in `apps/app/lib/di/app_container.dart`.
 2. Delete `packages/logger/kit_logger_talker`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

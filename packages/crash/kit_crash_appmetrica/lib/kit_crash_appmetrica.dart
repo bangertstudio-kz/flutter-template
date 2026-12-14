@@ -1,12 +1,12 @@
 import 'package:appmetrica_plugin/appmetrica_plugin.dart';
 import 'package:kit_crash/kit_crash.dart';
 
-/// [BaseCrash] over AppMetrica. iOS and Android only.
+/// [CrashReporter] over AppMetrica. iOS and Android only.
 ///
 /// Activates AppMetrica itself, so it works without kit_analytics_appmetrica;
 /// a second activation with the same key is harmless.
-class AppMetricaCrash extends BaseCrash {
-  AppMetricaCrash({required this.apiKey});
+class AppMetricaCrashReporter extends CrashReporter {
+  AppMetricaCrashReporter({required this.apiKey});
 
   final String apiKey;
 

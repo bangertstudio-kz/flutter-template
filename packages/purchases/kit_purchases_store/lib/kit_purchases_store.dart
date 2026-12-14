@@ -9,8 +9,8 @@ import 'package:kit_purchases/kit_purchases.dart';
 /// No server: [hasPremium] knows only what this session bought or restored,
 /// and receipts are not validated. Use kit_purchases_apphud (or your own
 /// backend) when that matters.
-class StorePurchases implements PurchasesService {
-  StorePurchases({this.consumableIds = const {}});
+class StorePurchasesService implements PurchasesService {
+  StorePurchasesService({this.consumableIds = const {}});
 
   /// Products bought with buyConsumable (coins, credits); the rest are
   /// non-consumables or subscriptions.

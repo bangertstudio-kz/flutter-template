@@ -1,9 +1,9 @@
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:kit_crash/kit_crash.dart';
 
-/// [BaseCrash] over Firebase Crashlytics. Construct only after
+/// [CrashReporter] over Firebase Crashlytics. Construct only after
 /// `initFirebase` returned true. iOS and Android only.
-class FirebaseCrash extends BaseCrash {
+class FirebaseCrashReporter extends CrashReporter {
   FirebaseCrashlytics get _fc => FirebaseCrashlytics.instance;
 
   @override

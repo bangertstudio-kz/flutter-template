@@ -6,7 +6,7 @@ Sentry for `kit_crash`.
 
 ## Features 🚀
 
-- **Drop-in reporter:** one line in the `MultiCrash` list.
+- **Drop-in reporter:** one line in the `MultiCrashReporter` list.
 - **No duplicates:** Sentry's own global hooks are disabled; the app's hooks already report.
 - **Off without a DSN.**
 
@@ -39,7 +39,7 @@ It implements the interface from [`kit_crash`](../../crash/kit_crash), so add th
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-?wire('SentryCrash', env.sentryDsn, () => SentryCrash(dsn: env.sentryDsn)),  // inside MultiCrash([...])
+?wire('SentryCrashReporter', env.sentryDsn, () => SentryCrashReporter(dsn: env.sentryDsn)),  // inside MultiCrashReporter([...])
 ```
 
 ### Step 2: Use it through the interface

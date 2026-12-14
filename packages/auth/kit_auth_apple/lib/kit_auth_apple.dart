@@ -2,8 +2,8 @@ import 'package:kit_auth/kit_auth.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 /// Sign in with Apple (iOS and macOS natively).
-class AppleSignIn implements SignInProvider {
-  const AppleSignIn();
+class AppleSignInProvider implements SignInProvider {
+  const AppleSignInProvider();
 
   @override
   String get id => 'apple';

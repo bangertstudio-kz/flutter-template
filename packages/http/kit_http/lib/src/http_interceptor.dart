@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'app_http_client.dart';
+import 'package:kit_http/src/app_http_client.dart';
 
 /// Sends a request again, through every interceptor — how one that has put
 /// something right tries once more.

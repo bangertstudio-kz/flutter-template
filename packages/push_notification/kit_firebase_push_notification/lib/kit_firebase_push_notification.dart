@@ -4,8 +4,8 @@ import 'package:kit_push_notification/kit_push_notification.dart';
 
 /// [PushService] over Firebase Cloud Messaging. Construct only after
 /// `initFirebase` returned true.
-class FcmPush implements PushService {
-  FcmPush({this.vapidKey});
+class FirebasePushService implements PushService {
+  FirebasePushService({this.vapidKey});
 
   /// Web Push key; ignored on phones.
   final String? vapidKey;

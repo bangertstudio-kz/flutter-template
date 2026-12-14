@@ -1,12 +1,12 @@
-import 'app_logger.dart';
+import 'package:kit_logger/src/app_logger.dart';
 
-/// One line written to a [MockAppLogger]: its level, what it said, and the
+/// One line written to a [MockLogger]: its level, what it said, and the
 /// channel it was on.
 typedef MockLogEntry = ({String level, String message, String? channel});
 
-/// [AppLogger] that keeps every entry in [entries] and writes nowhere.
-final class MockAppLogger implements AppLogger {
-  MockAppLogger();
+/// [Logger] that keeps every entry in [entries] and writes nowhere.
+final class MockLogger implements Logger {
+  MockLogger();
 
   final entries = <MockLogEntry>[];
 

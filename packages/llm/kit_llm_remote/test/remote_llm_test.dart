@@ -28,7 +28,7 @@ HttpResponse<Object?> _stream(HttpRequest r, int status, String body) {
 
 void main() {
   test(
-    'RemoteLlm streams SSE deltas through AppHttpClient, stops at [DONE]',
+    'RemoteLlmEngine streams SSE deltas through AppHttpClient, stops at [DONE]',
     () async {
       final http = MockHttpClient(
         answer: (r) => _stream(
@@ -38,7 +38,7 @@ void main() {
           '${_chunk('lo')}data: [DONE]\n\n${_chunk('ignored')}',
         ),
       );
-      final llm = RemoteLlm(http: http, apiKey: 'sk', model: 'm');
+      final llm = RemoteLlmEngine(http: http, apiKey: 'sk', model: 'm');
 
       expect(await llm.generate('hi', system: 'be brief').toList(), [
         'Hel',
@@ -54,9 +54,9 @@ void main() {
   );
 
   test(
-    'RemoteLlm turns a non-200 into a RemoteLlmException with the body',
+    'RemoteLlmEngine turns a non-200 into a RemoteLlmException with the body',
     () async {
-      final llm = RemoteLlm(
+      final llm = RemoteLlmEngine(
         http: MockHttpClient(
           answer: (r) => _stream(r, 401, '{"error":"bad key, very bad key"}'),
         ),

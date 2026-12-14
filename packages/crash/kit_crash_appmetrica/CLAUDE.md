@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-?wire('AppMetricaCrash', env.appmetricaKey, () => AppMetricaCrash(apiKey: env.appmetricaKey), mobileOnly: true),
+?wire('AppMetricaCrashReporter', env.appmetricaKey, () => AppMetricaCrashReporter(apiKey: env.appmetricaKey), mobileOnly: true),
 ```
 
 ## Rules

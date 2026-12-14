@@ -1,4 +1,4 @@
-import 'http_interceptor.dart';
+import 'package:kit_http/src/http_interceptor.dart';
 
 export 'http_failure.dart';
 export 'http_interceptor.dart';

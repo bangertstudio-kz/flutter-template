@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'app_http_client.dart';
-import 'intercepted_http_client.dart';
+import 'package:kit_http/src/app_http_client.dart';
+import 'package:kit_http/src/intercepted_http_client.dart';
 
 /// [AppHttpClient] with no network behind it: [answer] replies to every
 /// request, and [requests] keeps each one as it was sent — interceptors and

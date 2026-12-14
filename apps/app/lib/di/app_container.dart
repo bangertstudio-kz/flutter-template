@@ -1,16 +1,19 @@
+import 'package:app/bootstrap.dart';
+import 'package:app/demo/demo_routes.dart';
+import 'package:app/env/app_env.dart';
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kit_analytics/kit_analytics.dart';
-import 'package:kit_auth/kit_auth.dart';
-import 'package:kit_auth_apple/kit_auth_apple.dart';
-import 'package:kit_auth_google/kit_auth_google.dart';
-import 'package:kit_biometrics/kit_biometrics.dart';
-import 'package:kit_biometrics_local_auth/kit_biometrics_local_auth.dart';
 import 'package:kit_analytics_amplitude/kit_analytics_amplitude.dart';
 import 'package:kit_analytics_appmetrica/kit_analytics_appmetrica.dart';
 import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
 import 'package:kit_analytics_firebase/kit_analytics_firebase.dart';
 import 'package:kit_app_info/kit_app_info.dart';
+import 'package:kit_auth/kit_auth.dart';
+import 'package:kit_auth_apple/kit_auth_apple.dart';
+import 'package:kit_auth_google/kit_auth_google.dart';
+import 'package:kit_biometrics/kit_biometrics.dart';
+import 'package:kit_biometrics_local_auth/kit_biometrics_local_auth.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_firebase/kit_crash_firebase.dart';
@@ -21,8 +24,10 @@ import 'package:kit_debug_peek/kit_debug_peek.dart';
 import 'package:kit_debug_talker/kit_debug_talker.dart';
 import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:kit_firebase_init/kit_firebase_init.dart';
+import 'package:kit_firebase_push_notification/kit_firebase_push_notification.dart';
 import 'package:kit_geo/kit_geo.dart';
 import 'package:kit_geo_geolocator/kit_geo_geolocator.dart';
+import 'package:kit_hms_push_notification/kit_hms_push_notification.dart';
 import 'package:kit_http/kit_http.dart';
 import 'package:kit_http_dio/kit_http_dio.dart';
 import 'package:kit_llm/kit_llm.dart';
@@ -39,8 +44,6 @@ import 'package:kit_purchases/kit_purchases.dart';
 import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push_notification/kit_push_notification.dart';
-import 'package:kit_firebase_push_notification/kit_firebase_push_notification.dart';
-import 'package:kit_hms_push_notification/kit_hms_push_notification.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_review_in_app_review/kit_review_in_app_review.dart';
 import 'package:kit_share/kit_share.dart';
@@ -52,10 +55,6 @@ import 'package:kit_storage_secure/kit_storage_secure.dart';
 import 'package:kit_storage_shared_preferences/kit_storage_shared_preferences.dart';
 import 'package:kit_theme_mode/kit_theme_mode.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
-
-import '../bootstrap.dart';
-import '../demo/demo_routes.dart';
-import '../env/app_env.dart';
 
 /// Every service the app uses. One field per kit_ package.
 class AppContainer extends DependencyContainer {
@@ -83,9 +82,9 @@ class AppContainer extends DependencyContainer {
     this.debugTools = const [],
   });
 
-  final AppLogger logger;
-  final BaseAnalytics analytics;
-  final BaseCrash crash;
+  final Logger logger;
+  final Analytics analytics;
+  final CrashReporter crash;
   final KeyValueStorage storage;
   final KeyValueStorage secureStorage;
   final PushService push;
@@ -106,7 +105,7 @@ class AppContainer extends DependencyContainer {
   final LlmEngine? llm;
 
   /// On-device LLM, or null without `LLM_LOCAL_MODEL_URL` (and on web).
-  final LocalLlm? localLlm;
+  final LocalLlmEngine? localLlm;
 
   final ThemeModeController themeMode;
   final LocaleController locale;
@@ -125,7 +124,7 @@ const supportedLocales = [Locale('ru'), Locale('en')];
 Future<AppContainer> buildAppContainer(
   AppEnv env, {
   required bool isMobile,
-  AppLogger? logger,
+  Logger? logger,
   bool? debug,
 }) async {
   // Debug tools in debug builds and the dev flavor; never in a prod release.
@@ -133,7 +132,7 @@ Future<AppContainer> buildAppContainer(
   final talker = logger == null
       ? Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode))
       : null;
-  final log = logger ?? TalkerAppLogger(talker!);
+  final log = logger ?? TalkerLogger(talker!);
 
   /// [make] when [key] is set (and the SDK runs here), else null + a warning.
   T? wire<T>(
@@ -198,19 +197,23 @@ Future<AppContainer> buildAppContainer(
       FacebookAnalytics.new,
       mobileOnly: true,
     ),
-    if (firebase) FirebaseAnalyticsAdapter(),
+    if (firebase) FirebaseAnalytics(),
   ], logger: log);
 
-  final crash = MultiCrash([
-    LoggerCrash(log),
+  final crash = MultiCrashReporter([
+    LoggerCrashReporter(log),
     ?wire(
-      'AppMetricaCrash',
+      'AppMetricaCrashReporter',
       env.appmetricaKey,
-      () => AppMetricaCrash(apiKey: env.appmetricaKey),
+      () => AppMetricaCrashReporter(apiKey: env.appmetricaKey),
       mobileOnly: true,
     ),
-    ?wire('SentryCrash', env.sentryDsn, () => SentryCrash(dsn: env.sentryDsn)),
-    if (firebase) FirebaseCrash(),
+    ?wire(
+      'SentryCrashReporter',
+      env.sentryDsn,
+      () => SentryCrashReporter(dsn: env.sentryDsn),
+    ),
+    if (firebase) FirebaseCrashReporter(),
   ], logger: log);
 
   // Every HTTP call, for the "Network" debug tool. Secrets are masked: a
@@ -228,7 +231,7 @@ Future<AppContainer> buildAppContainer(
     return client;
   }
 
-  final storage = await SharedKeyValueStorage.create();
+  final storage = await SharedPreferencesKeyValueStorage.create();
 
   return AppContainer(
     logger: log,
@@ -238,33 +241,35 @@ Future<AppContainer> buildAppContainer(
     secureStorage: SecureKeyValueStorage(),
     push:
         wire<PushService?>(
-          'HmsPush',
+          'HmsPushService',
           env.hmsPush && defaultTargetPlatform == TargetPlatform.android
               ? 'on'
               : '',
-          HmsPush.new,
+          HmsPushService.new,
           mobileOnly: true,
         ) ??
-        (firebase ? FcmPush() : const NoopPush()),
+        (firebase ? FirebasePushService() : const NoopPushService()),
     http: observed(DioHttpClient(baseUrl: env.apiBaseUrl), env.apiBaseUrl),
-    socket: const WebSocketService(),
-    review: ReviewService(storage, store: const InAppStoreReview()),
-    share: kIsWeb ? const ClipboardShareService() : const SystemShareService(),
+    socket: const ChannelSocketService(),
+    review: ReviewService(storage, store: const InAppReviewStoreReview()),
+    share: kIsWeb
+        ? const ClipboardShareService()
+        : const SharePlusShareService(),
     biometrics: LocalAuthBiometrics(),
     geo: const GeolocatorGeoService(),
     mediaPicker: ImagePickerMediaPicker(),
     notifications: FlutterLocalNotifications(),
     purchases:
         wire(
-          'ApphudPurchases',
+          'ApphudPurchasesService',
           env.apphudKey,
-          () => ApphudPurchases(apiKey: env.apphudKey),
+          () => ApphudPurchasesService(apiKey: env.apphudKey),
           mobileOnly: true,
         ) ??
-        (isMobile ? StorePurchases() : const NoopPurchases()),
+        (isMobile ? StorePurchasesService() : const NoopPurchasesService()),
     signIn: [
       if (isMobile && defaultTargetPlatform == TargetPlatform.iOS)
-        const AppleSignIn(),
+        const AppleSignInProvider(),
       ?wire(
         'GoogleSignInProvider',
         env.googleServerClientId,
@@ -278,11 +283,11 @@ Future<AppContainer> buildAppContainer(
       ),
     ],
     llm: wire<LlmEngine?>(
-      'RemoteLlm',
+      'RemoteLlmEngine',
       env.llmApiKey,
       () => switch (url('LLM_BASE_URL', env.llmBaseUrl)) {
         // A client of its own: the backend's interceptors stay off it.
-        final base? => RemoteLlm(
+        final base? => RemoteLlmEngine(
           http: observed(DioHttpClient(baseUrl: '$base'), '$base'),
           apiKey: env.llmApiKey,
           model: env.llmModel,
@@ -292,11 +297,11 @@ Future<AppContainer> buildAppContainer(
     ),
     localLlm: kIsWeb
         ? null
-        : wire<LocalLlm?>(
-            'LocalLlm',
+        : wire<LocalLlmEngine?>(
+            'LocalLlmEngine',
             env.llmLocalModelUrl,
             () => switch (url('LLM_LOCAL_MODEL_URL', env.llmLocalModelUrl)) {
-              final model? => LocalLlm(modelUrl: model),
+              final model? => LocalLlmEngine(modelUrl: model),
               null => null,
             },
           ),

@@ -1,4 +1,4 @@
-/// Analytics interface: [BaseAnalytics] plus Multi, Noop and Logger.
+/// Analytics interface: [Analytics] plus Multi, Noop and Logger.
 library;
 
 export 'src/base_analytics.dart';

@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 void main() {
   test('joins base url and path, sends query and JSON, decodes JSON', () async {
     late http.Request sent;
-    final client = HttpPackageClient(
+    final client = HttpHttpClient(
       baseUrl: 'https://example.com/api/',
       client: MockClient((r) async {
         sent = r;
@@ -34,7 +34,7 @@ void main() {
   test(
     'a 401 is HttpFailure(badResponse, 401) with the decoded body',
     () async {
-      final client = HttpPackageClient(
+      final client = HttpHttpClient(
         baseUrl: 'https://example.com',
         client: MockClient(
           (_) async => http.Response('{"error":{"code":"auth"}}', 401),
@@ -53,7 +53,7 @@ void main() {
   );
 
   test('a ClientException is HttpFailure(connection)', () async {
-    final client = HttpPackageClient(
+    final client = HttpHttpClient(
       baseUrl: 'https://example.com',
       client: MockClient((_) async => throw http.ClientException('down')),
     );
@@ -70,7 +70,7 @@ void main() {
   });
 
   test('responseType stream hands back the body unread', () async {
-    final client = HttpPackageClient(
+    final client = HttpHttpClient(
       baseUrl: 'https://example.com',
       client: MockClient.streaming(
         (_, _) async => http.StreamedResponse(

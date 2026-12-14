@@ -38,7 +38,7 @@ It implements the interface from [`kit_llm`](../../llm/kit_llm), so add that one
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-RemoteLlm(http: DioHttpClient(baseUrl: env.llmBaseUrl)..addInterceptor(LoggingInterceptor(log)), apiKey: env.llmApiKey, model: env.llmModel)
+RemoteLlmEngine(http: DioHttpClient(baseUrl: env.llmBaseUrl)..addInterceptor(LoggingInterceptor(log)), apiKey: env.llmApiKey, model: env.llmModel)
 ```
 
 ### Step 2: Use it through the interface

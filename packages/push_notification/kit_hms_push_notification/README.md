@@ -41,12 +41,12 @@ In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
 push: wire<PushService?>(
-      'HmsPush',
+      'HmsPushService',
       env.hmsPush && defaultTargetPlatform == TargetPlatform.android ? 'on' : '',
-      HmsPush.new,
+      HmsPushService.new,
       mobileOnly: true,
     ) ??
-    (firebase ? FcmPush() : const NoopPush()),
+    (firebase ? FirebasePushService() : const NoopPushService()),
 ```
 
 ### Step 2: Turn it on for the AppGallery build
@@ -75,7 +75,7 @@ Push Kit has no permission prompt: on Android 13+ ask `POST_NOTIFICATIONS` throu
 
 ## Removing
 
-1. In `apps/app/lib/di/app_container.dart` replace the `push:` lines with `firebase ? FcmPush() : const NoopPush()`, and remove `hmsPush` from `AppEnv` and `HMS_PUSH` from `env/example.json`.
+1. In `apps/app/lib/di/app_container.dart` replace the `push:` lines with `firebase ? FirebasePushService() : const NoopPushService()`, and remove `hmsPush` from `AppEnv` and `HMS_PUSH` from `env/example.json`.
 2. Delete `packages/push_notification/kit_hms_push_notification`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

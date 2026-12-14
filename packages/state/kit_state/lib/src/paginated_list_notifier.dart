@@ -1,9 +1,7 @@
-import 'package:kit_crash/kit_crash.dart';
-
-import 'params.dart';
-import 'request_notifier.dart';
-
 import 'package:flutter/foundation.dart';
+import 'package:kit_crash/kit_crash.dart';
+import 'package:kit_state/src/params.dart';
+import 'package:kit_state/src/request_notifier.dart';
 
 /// The state of a paginated list. [ListLoading] carries the page that was on
 /// screen before the load started, so a list keeps painting the old items.
@@ -53,7 +51,7 @@ abstract class PaginatedListNotifier<T, P extends Params>
     : super(ListInitial<T>());
 
   /// Where a failed page is reported.
-  final BaseCrash? _crash;
+  final CrashReporter? _crash;
 
   final int limit;
 

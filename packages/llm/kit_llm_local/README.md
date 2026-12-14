@@ -39,7 +39,7 @@ It implements the interface from [`kit_llm`](../../llm/kit_llm), so add that one
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-LocalLlm(modelUrl: Uri.parse(env.llmLocalModelUrl))
+LocalLlmEngine(modelUrl: Uri.parse(env.llmLocalModelUrl))
 ```
 
 ### Step 2: Use it through the interface

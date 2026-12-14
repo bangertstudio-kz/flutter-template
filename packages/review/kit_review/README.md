@@ -37,7 +37,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-review: ReviewService(storage, store: const InAppStoreReview()),
+review: ReviewService(storage, store: const InAppReviewStoreReview()),
 ```
 
 ### Step 2: Use it

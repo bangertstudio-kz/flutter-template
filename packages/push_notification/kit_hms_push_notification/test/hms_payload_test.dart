@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kit_push_notification/kit_push_notification.dart';
 import 'package:kit_hms_push_notification/kit_hms_push_notification.dart';
+import 'package:kit_push_notification/kit_push_notification.dart';
 
 void main() {
   test('hmsPayload merges extras and the JSON data of the message', () {
@@ -25,7 +25,7 @@ void main() {
     );
   });
 
-  test('HmsPush tags its token with PushProvider.hms', () {
-    expect(HmsPush().provider, PushProvider.hms);
+  test('HmsPushService tags its token with PushProvider.hms', () {
+    expect(HmsPushService().provider, PushProvider.hms);
   });
 }

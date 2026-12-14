@@ -1,12 +1,11 @@
+import 'package:kit_analytics/src/base_analytics.dart';
 import 'package:kit_logger/kit_logger.dart';
 
-import 'base_analytics.dart';
-
 /// Events written to the log, so every event can be seen while it is added.
-class LoggerAnalytics extends BaseAnalytics {
+class LoggerAnalytics extends Analytics {
   LoggerAnalytics(this._logger);
 
-  final AppLogger _logger;
+  final Logger _logger;
   static const _channel = LogChannel('analytics', title: 'Analytics');
 
   @override

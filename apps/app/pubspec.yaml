@@ -73,8 +73,6 @@ dependencies:
     path: ../../packages/media/kit_media_picker
   kit_media_picker_image_picker:
     path: ../../packages/media/kit_media_picker_image_picker
-  kit_navigation:
-    path: ../../packages/navigation/kit_navigation
   kit_notifications:
     path: ../../packages/notifications/kit_notifications
   kit_notifications_local:

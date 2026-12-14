@@ -1,18 +1,17 @@
 import 'dart:async';
 
+import 'package:kit_analytics/src/base_analytics.dart';
 import 'package:kit_logger/kit_logger.dart';
-
-import 'base_analytics.dart';
 
 /// Sends every call to all [children] at once. A child that throws is logged
 /// and skipped: one broken provider never stops the others or the caller.
-class MultiAnalytics extends BaseAnalytics {
+class MultiAnalytics extends Analytics {
   MultiAnalytics(this.children, {this.logger});
 
-  final List<BaseAnalytics> children;
-  final AppLogger? logger;
+  final List<Analytics> children;
+  final Logger? logger;
 
-  Future<void> _all(String what, FutureOr<void> Function(BaseAnalytics) call) =>
+  Future<void> _all(String what, FutureOr<void> Function(Analytics) call) =>
       Future.wait(
         children.map((child) async {
           try {

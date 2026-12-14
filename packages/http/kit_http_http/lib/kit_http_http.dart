@@ -7,8 +7,8 @@ import 'package:kit_http/kit_http.dart';
 /// [AppHttpClient] over package:http. Like `DioHttpClient`, it only sends:
 /// interceptors are the base class's, and every failure leaves as an
 /// [HttpFailure].
-final class HttpPackageClient extends InterceptedHttpClient {
-  HttpPackageClient({
+final class HttpHttpClient extends InterceptedHttpClient {
+  HttpHttpClient({
     required this.baseUrl,
     this.headers = const {},
     this.timeout,

@@ -10,8 +10,8 @@ import 'package:kit_push_notification/kit_push_notification.dart';
 /// Push Kit has no permission prompt of its own: on Android 13+ the
 /// POST_NOTIFICATIONS prompt is the OS's (`kit_notifications_local` asks
 /// it). So [requestPermission] turns Push Kit on and reports [permission].
-class HmsPush implements PushService {
-  HmsPush({this.tokenTimeout = const Duration(seconds: 10)});
+class HmsPushService implements PushService {
+  HmsPushService({this.tokenTimeout = const Duration(seconds: 10)});
 
   /// How long [token] waits for Push Kit to answer.
   final Duration tokenTimeout;

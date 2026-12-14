@@ -1,9 +1,9 @@
 import 'package:kit_crash/kit_crash.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
-/// [BaseCrash] over Sentry.
-class SentryCrash extends BaseCrash {
-  SentryCrash({required this.dsn, this.tracesSampleRate = 0.2});
+/// [CrashReporter] over Sentry.
+class SentryCrashReporter extends CrashReporter {
+  SentryCrashReporter({required this.dsn, this.tracesSampleRate = 0.2});
 
   final String dsn;
   final double tracesSampleRate;

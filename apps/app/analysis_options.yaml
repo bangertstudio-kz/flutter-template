@@ -1,11 +1,22 @@
-include: package:flutter_lints/flutter.yaml
+include: ../../analysis_options.yaml
 
 analyzer:
   exclude:
     - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
+    - lib/generated/**
     - macos/**
-    - linux/**
+
+# Every user-visible string in a widget comes from AppLocalizations.
+plugins:
+  markup_analyzer:
+    version: ^4.1.3
+    diagnostics:
+      simple_string: error
+      string_interpolation: error
+      adjacent_strings: error
+      binary_expression: false
+      binary_string_literal: error
+      prefixed_identifier: warning
+      method_invocation: warning
+      simple_identifier: false
+      function_invocation: false

@@ -1,9 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_crash/kit_crash.dart';
-
-import 'params.dart';
-
-import 'package:flutter/foundation.dart';
+import 'package:kit_state/src/params.dart';
 
 /// The state of a single request. [RequestSuccess] always carries data;
 /// [RequestLoading] carries whatever was there before the run started, so a
@@ -61,10 +59,10 @@ abstract class RequestNotifier<T, P extends Params?>
   RequestNotifier({this._analytics, this._crash}) : super(RequestInitial<T>());
 
   /// Where [analyticsEvent] is reported. Null for requests nobody tracks.
-  final BaseAnalytics? _analytics;
+  final Analytics? _analytics;
 
   /// Where a failed [fetch] is reported.
-  final BaseCrash? _crash;
+  final CrashReporter? _crash;
 
   /// The event every [request] reports, or null to report nothing. Only the
   /// requests that matter name one.

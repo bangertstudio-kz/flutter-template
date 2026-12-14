@@ -2,7 +2,7 @@ import 'package:kit_analytics/kit_analytics.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:test/test.dart';
 
-class _Recording extends BaseAnalytics {
+class _Recording extends Analytics {
   final events = <String>[];
   @override
   void initialize() {}
@@ -32,7 +32,7 @@ void main() {
   test(
     'MultiAnalytics: a throwing child does not stop others or propagate',
     () async {
-      final logger = MockAppLogger();
+      final logger = MockLogger();
       final ok = _Recording();
       await MultiAnalytics([_Throwing(), ok], logger: logger).logEvent('open');
       expect(ok.events, ['open']);

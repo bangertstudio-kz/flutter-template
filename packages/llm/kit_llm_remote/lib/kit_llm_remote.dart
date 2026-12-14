@@ -21,8 +21,12 @@ class RemoteLlmException implements Exception {
 /// [http] is any [AppHttpClient] (dio, package:http…) whose base URL is the
 /// API's, e.g. `https://api.openai.com/v1`. Give it a client of its own:
 /// the backend's auth interceptors must not see these requests.
-class RemoteLlm implements LlmEngine {
-  RemoteLlm({required this.http, required this.apiKey, required this.model});
+class RemoteLlmEngine implements LlmEngine {
+  RemoteLlmEngine({
+    required this.http,
+    required this.apiKey,
+    required this.model,
+  });
 
   final AppHttpClient http;
   final String apiKey;

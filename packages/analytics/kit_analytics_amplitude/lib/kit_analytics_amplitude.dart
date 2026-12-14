@@ -4,8 +4,8 @@ import 'package:amplitude_flutter/events/base_event.dart';
 import 'package:amplitude_flutter/events/identify.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 
-/// [BaseAnalytics] over Amplitude.
-class AmplitudeAnalytics extends BaseAnalytics {
+/// [Analytics] over Amplitude.
+class AmplitudeAnalytics extends Analytics {
   AmplitudeAnalytics({required this.apiKey});
 
   final String apiKey;

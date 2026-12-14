@@ -1,9 +1,8 @@
+import 'package:kit_crash/src/base_crash.dart';
 import 'package:kit_logger/kit_logger.dart';
 
-import 'base_crash.dart';
-
 /// Crash reporting that does nothing: the fallback when no provider is wired.
-class NoopCrash extends BaseCrash {
+class NoopCrashReporter extends CrashReporter {
   @override
   void initialize() {}
   @override
@@ -19,10 +18,10 @@ class NoopCrash extends BaseCrash {
 }
 
 /// Errors written to the log as errors.
-class LoggerCrash extends BaseCrash {
-  LoggerCrash(this._logger);
+class LoggerCrashReporter extends CrashReporter {
+  LoggerCrashReporter(this._logger);
 
-  final AppLogger _logger;
+  final Logger _logger;
   static const _channel = LogChannel('crash', title: 'Crash');
 
   @override
@@ -49,7 +48,7 @@ class LoggerCrash extends BaseCrash {
 }
 
 /// Keeps every recorded error in [errors], for tests.
-class MockCrash extends BaseCrash {
+class MockCrashReporter extends CrashReporter {
   final errors = <Object>[];
 
   @override

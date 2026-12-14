@@ -1,16 +1,15 @@
 import 'package:kit_logger/kit_logger.dart';
-
-import 'package:talker/talker.dart';
+import 'package:talker/talker.dart' hide TalkerLogger;
 
 // The debug log screen needs the Talker itself.
 export 'package:talker/talker.dart' show Talker, TalkerSettings;
 
-/// [AppLogger] over Talker.
+/// [Logger] over Talker.
 ///
 /// An entry on a [LogChannel] goes under the channel's key and title, so a
 /// viewer can show the channel on its own.
-final class TalkerAppLogger implements AppLogger {
-  TalkerAppLogger(this.talker);
+final class TalkerLogger implements Logger {
+  TalkerLogger(this.talker);
 
   final Talker talker;
 

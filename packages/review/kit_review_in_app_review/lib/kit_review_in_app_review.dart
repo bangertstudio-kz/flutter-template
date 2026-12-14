@@ -2,8 +2,8 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:kit_review/kit_review.dart';
 
 /// [StoreReview] over in_app_review.
-class InAppStoreReview implements StoreReview {
-  const InAppStoreReview();
+class InAppReviewStoreReview implements StoreReview {
+  const InAppReviewStoreReview();
 
   @override
   Future<bool> isAvailable() => InAppReview.instance.isAvailable();

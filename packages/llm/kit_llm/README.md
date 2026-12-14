@@ -36,7 +36,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-llm: RemoteLlm(...)  // LlmEngine?, null when no key
+llm: RemoteLlmEngine(...)  // LlmEngine?, null when no key
 ```
 
 ### Step 2: Use it

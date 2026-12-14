@@ -1,4 +1,4 @@
-/// Crash reporting interface: [BaseCrash] plus Multi, Noop, Logger and Mock.
+/// Crash reporting interface: [CrashReporter] plus Multi, Noop, Logger and Mock.
 library;
 
 export 'src/base_crash.dart';

@@ -38,7 +38,6 @@ workspace:
   - packages/logger/kit_logger_talker
   - packages/media/kit_media_picker
   - packages/media/kit_media_picker_image_picker
-  - packages/navigation/kit_navigation
   - packages/notifications/kit_notifications
   - packages/notifications/kit_notifications_local
   - packages/purchases/kit_purchases

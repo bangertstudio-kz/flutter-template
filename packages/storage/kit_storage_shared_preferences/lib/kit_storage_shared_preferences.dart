@@ -1,14 +1,13 @@
+import 'package:kit_storage/kit_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:kit_storage/kit_storage.dart';
-
 /// [KeyValueStorage] over [SharedPreferences]: plain, unencrypted values.
-final class SharedKeyValueStorage extends KeyValueStorage {
-  SharedKeyValueStorage(this._prefs);
+final class SharedPreferencesKeyValueStorage extends KeyValueStorage {
+  SharedPreferencesKeyValueStorage(this._prefs);
 
   /// Over the app's [SharedPreferences] instance.
-  static Future<SharedKeyValueStorage> create() async =>
-      SharedKeyValueStorage(await SharedPreferences.getInstance());
+  static Future<SharedPreferencesKeyValueStorage> create() async =>
+      SharedPreferencesKeyValueStorage(await SharedPreferences.getInstance());
 
   final SharedPreferences _prefs;
 

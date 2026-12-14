@@ -18,4 +18,4 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Rules
 
 - Key: `AMPLITUDE_KEY` (`AppEnv.amplitudeKey`, `env/*.json`). Empty key = skipped with a warning.
-- Never call it directly: use `c.analytics` (`BaseAnalytics`).
+- Never call it directly: use `c.analytics` (`Analytics`).

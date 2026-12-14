@@ -1,4 +1,4 @@
-import 'key_value_storage.dart';
+import 'package:kit_storage/src/key_value_storage.dart';
 
 /// In-memory [KeyValueStorage] for tests and the mock container.
 final class MockKeyValueStorage extends KeyValueStorage {

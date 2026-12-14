@@ -36,7 +36,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-socket: const WebSocketService(),
+socket: const ChannelSocketService(),
 ```
 
 ### Step 2: Use it

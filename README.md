@@ -118,7 +118,7 @@ opens:
 
 | Row | Package | Shows |
 |---|---|---|
-| Logs | `kit_debug_talker` | everything written through `AppLogger`: HTTP, analytics, crashes, your lines |
+| Logs | `kit_debug_talker` | everything written through `Logger`: HTTP, analytics, crashes, your lines |
 | Network | `kit_debug_peek` | every HTTP call of every `kit_http` client, with bodies, timings, cURL / HAR export, secrets masked |
 | Routes | `kit_debug_map_route` | every screen as a list and a graph; open any one with test arguments |
 
@@ -186,11 +186,10 @@ go only together with their providers.
 | [`kit_llm`](packages/llm/kit_llm) | LLM engine interface that streams a reply to a prompt. | — |
 | [`kit_llm_local`](packages/llm/kit_llm_local) | On-device LLM engine for kit_llm over llamadart (llama.cpp), with model download and cache. | llamadart, path_provider |
 | [`kit_llm_remote`](packages/llm/kit_llm_remote) | OpenAI-compatible chat completions engine for kit_llm, streamed over SSE through kit_http. | — |
-| [`kit_logger`](packages/logger/kit_logger) | AppLogger interface with Noop and Mock implementations. | — |
-| [`kit_logger_talker`](packages/logger/kit_logger_talker) | AppLogger over Talker. | talker |
+| [`kit_logger`](packages/logger/kit_logger) | Logger interface with Noop and Mock implementations. | — |
+| [`kit_logger_talker`](packages/logger/kit_logger_talker) | Logger over Talker. | talker |
 | [`kit_media_picker`](packages/media/kit_media_picker) | Photo picker interface (gallery, camera); files are cross_file XFile. | cross_file |
 | [`kit_media_picker_image_picker`](packages/media/kit_media_picker_image_picker) | MediaPicker over image_picker. | image_picker |
-| [`kit_navigation`](packages/navigation/kit_navigation) | LocationsScope for feature route interfaces, app links and a not-found screen. | material_ui |
 | [`kit_notifications`](packages/notifications/kit_notifications) | Local notifications interface with a Noop. | — |
 | [`kit_notifications_local`](packages/notifications/kit_notifications_local) | LocalNotifications over flutter_local_notifications, in the device time zone. | flutter_local_notifications, flutter_timezone, timezone |
 | [`kit_purchases`](packages/purchases/kit_purchases) | In-app purchase interface with a Noop implementation. Providers live in kit_purchases_* packages. | — |

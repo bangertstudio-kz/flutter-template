@@ -6,7 +6,7 @@
 ///
 /// An entry may name a [LogChannel] - a part of the app a viewer can show on
 /// its own, such as the location stack. Without one it is an ordinary line.
-abstract interface class AppLogger {
+abstract interface class Logger {
   void debug(String message, {LogChannel? channel});
 
   void info(String message, {LogChannel? channel});

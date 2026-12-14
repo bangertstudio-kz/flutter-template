@@ -1,7 +1,6 @@
+import 'package:kit_debug_tools/src/debug_screen.dart';
+import 'package:kit_debug_tools/src/debug_tool.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'debug_screen.dart';
-import 'debug_tool.dart';
 
 /// Puts a [DebugButton] over [child] when there are [tools]; otherwise
 /// [child] alone. Meant for `MaterialApp.builder`, so the button floats over

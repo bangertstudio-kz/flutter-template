@@ -16,7 +16,7 @@ class CrashUser {
 }
 
 /// One crash reporting provider. Each kit_crash_* package implements this.
-abstract class BaseCrash {
+abstract class CrashReporter {
   FutureOr<void> initialize();
 
   /// May complete asynchronously; callers need not await it.

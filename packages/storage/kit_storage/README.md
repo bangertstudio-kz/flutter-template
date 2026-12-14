@@ -37,7 +37,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-storage: await SharedKeyValueStorage.create(),
+storage: await SharedPreferencesKeyValueStorage.create(),
 secureStorage: SecureKeyValueStorage(),
 ```
 

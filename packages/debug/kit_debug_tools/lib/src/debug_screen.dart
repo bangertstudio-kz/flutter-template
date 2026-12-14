@@ -1,6 +1,5 @@
+import 'package:kit_debug_tools/src/debug_tool.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'debug_tool.dart';
 
 /// What the debug button opens: a row per [DebugTool].
 class DebugScreen extends StatelessWidget {

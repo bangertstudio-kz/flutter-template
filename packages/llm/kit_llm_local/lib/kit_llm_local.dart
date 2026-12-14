@@ -7,8 +7,8 @@ import 'package:path_provider/path_provider.dart';
 ///
 /// Models are large (hundreds of MB to GB): call [load] behind a user action,
 /// show [onProgress], and keep a remote engine as the default.
-class LocalLlm implements LlmEngine {
-  LocalLlm({required this.modelUrl, this.contextSize = 2048});
+class LocalLlmEngine implements LlmEngine {
+  LocalLlmEngine({required this.modelUrl, this.contextSize = 2048});
 
   final Uri modelUrl;
   final int contextSize;

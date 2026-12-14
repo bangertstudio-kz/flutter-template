@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-push: wire(...HmsPush...) ?? (firebase ? FcmPush() : const NoopPush()),  // HMS for AppGallery builds
+push: wire(...HmsPushService...) ?? (firebase ? FirebasePushService() : const NoopPushService()),  // HMS for AppGallery builds
 ```
 
 ## Use
@@ -31,4 +31,4 @@ final launch = await c.push.initialNotification();  // app opened from a push
 ## Rules
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- `NoopPush` when Firebase is not configured: code must handle a null token.
+- `NoopPushService` when Firebase is not configured: code must handle a null token.

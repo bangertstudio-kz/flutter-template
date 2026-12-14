@@ -1,23 +1,22 @@
+import 'package:app/demo/analytics_tile.dart';
+import 'package:app/demo/app_info_tile.dart';
+import 'package:app/demo/biometrics_tile.dart';
+import 'package:app/demo/crash_tile.dart';
+import 'package:app/demo/geo_tile.dart';
+import 'package:app/demo/http_tile.dart';
+import 'package:app/demo/llm_tile.dart';
+import 'package:app/demo/logger_tile.dart';
+import 'package:app/demo/media_tile.dart';
+import 'package:app/demo/notifications_tile.dart';
+import 'package:app/demo/purchases_tile.dart';
+import 'package:app/demo/push_tile.dart';
+import 'package:app/demo/review_tile.dart';
+import 'package:app/demo/settings_tiles.dart';
+import 'package:app/demo/share_tile.dart';
+import 'package:app/demo/sign_in_tile.dart';
+import 'package:app/demo/state_tile.dart';
 import 'package:app/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'analytics_tile.dart';
-import 'app_info_tile.dart';
-import 'share_tile.dart';
-import 'sign_in_tile.dart';
-import 'review_tile.dart';
-import 'biometrics_tile.dart';
-import 'geo_tile.dart';
-import 'media_tile.dart';
-import 'notifications_tile.dart';
-import 'purchases_tile.dart';
-import 'crash_tile.dart';
-import 'http_tile.dart';
-import 'llm_tile.dart';
-import 'logger_tile.dart';
-import 'push_tile.dart';
-import 'settings_tiles.dart';
-import 'state_tile.dart';
 
 /// One tile per kit_ package. Removing a package: delete its tile file and
 /// its line here.

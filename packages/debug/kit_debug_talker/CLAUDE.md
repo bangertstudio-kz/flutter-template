@@ -17,4 +17,4 @@ if (debugOn && talker != null) TalkerDebugTool(talker),  // in debugTools
 
 ## Rules
 
-- Needs the `Talker` behind `TalkerAppLogger` (`kit_logger_talker`); with another logger provider there is no Logs row.
+- Needs the `Talker` behind `TalkerLogger` (`kit_logger_talker`); with another logger provider there is no Logs row.

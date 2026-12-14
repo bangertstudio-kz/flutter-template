@@ -1,4 +1,4 @@
-/// Logging: [AppLogger] interface plus Noop and Mock; providers live in `kit_logger_<provider>`.
+/// Logging: [Logger] interface plus Noop and Mock; providers live in `kit_logger_<provider>`.
 library;
 
 export 'src/app_logger.dart';

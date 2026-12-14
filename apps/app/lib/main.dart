@@ -1,19 +1,18 @@
 import 'dart:async';
 
+import 'package:app/bootstrap.dart';
+import 'package:app/demo/demo_screen.dart';
+import 'package:app/di/app_container.dart';
+import 'package:app/env/app_env.dart';
+import 'package:app/generated/app_localizations.dart';
 import 'package:depend/depend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_debug_tools/kit_debug_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'bootstrap.dart';
-import 'demo/demo_screen.dart';
-import 'di/app_container.dart';
-import 'env/app_env.dart';
-import 'generated/app_localizations.dart';
-
 /// Where uncaught errors go. Null until the container is built.
-BaseCrash? _crash;
+CrashReporter? _crash;
 
 void main() {
   runZonedGuarded(_main, (error, stack) {

@@ -1,10 +1,10 @@
 import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 
-/// [BaseAnalytics] over Facebook App Events. iOS and Android only.
+/// [Analytics] over Facebook App Events. iOS and Android only.
 ///
 /// The App ID and client token live in native config (see README), not here.
-class FacebookAnalytics extends BaseAnalytics {
+class FacebookAnalytics extends Analytics {
   final _events = FacebookAppEvents();
 
   @override

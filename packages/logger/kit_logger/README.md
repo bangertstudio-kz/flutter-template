@@ -8,7 +8,7 @@ Logging behind one interface: `debug`, `info`, `warning`, `error`, with optional
 
 - **No SDK inside:** pure Dart. The logger itself comes from `kit_logger_<provider>`.
 - **Channels:** group entries (network, navigation...) with `LogChannel`.
-- **Built-ins:** `NoopAppLogger`, and `MockAppLogger` that records entries for tests.
+- **Built-ins:** `NoopLogger`, and `MockLogger` that records entries for tests.
 
 ---
 
@@ -37,7 +37,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-logger: log  // an AppLogger from a provider package
+logger: log  // a Logger from a provider package
 ```
 
 ### Step 2: Use it

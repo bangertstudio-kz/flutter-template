@@ -1,8 +1,6 @@
-import 'package:kit_crash/kit_crash.dart';
-
-import 'request_notifier.dart';
-
 import 'package:flutter/foundation.dart';
+import 'package:kit_crash/kit_crash.dart';
+import 'package:kit_state/src/request_notifier.dart';
 
 /// A notifier that keeps one [RequestState] per id where [RequestNotifier]
 /// keeps one in all: a day's entries, a month's moods.
@@ -15,7 +13,7 @@ abstract class KeyedNotifier<T>
   KeyedNotifier({this._crash}) : super(const {});
 
   /// Where a failed [fetch] is reported.
-  final BaseCrash? _crash;
+  final CrashReporter? _crash;
 
   /// Reads [id]'s entry. The subclass forwards it to its repository.
   @protected

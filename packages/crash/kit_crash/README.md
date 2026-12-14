@@ -6,10 +6,10 @@ Crash and error reporting behind one interface: record an error once, every conn
 
 ## Features 🚀
 
-- **One call, every reporter:** `MultiCrash` fans out to Sentry, Crashlytics, AppMetrica...
+- **One call, every reporter:** `MultiCrashReporter` fans out to Sentry, Crashlytics, AppMetrica...
 - **Failure isolation:** a reporter failing (sync or async) is logged, never rethrown, so no error loops.
 - **Global hooks ready:** the app routes uncaught errors here.
-- **Built-ins:** `LoggerCrash`, `NoopCrash`, `MockCrash` for tests.
+- **Built-ins:** `LoggerCrashReporter`, `NoopCrashReporter`, `MockCrashReporter` for tests.
 
 ---
 
@@ -38,7 +38,7 @@ make get
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-crash: MultiCrash([LoggerCrash(log), ?wire(...), ...], logger: log)
+crash: MultiCrashReporter([LoggerCrashReporter(log), ?wire(...), ...], logger: log)
 ```
 
 ### Step 2: Use it

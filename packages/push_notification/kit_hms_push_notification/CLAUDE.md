@@ -12,8 +12,8 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-push: wire<PushService?>('HmsPush', env.hmsPush && defaultTargetPlatform == TargetPlatform.android ? 'on' : '', HmsPush.new, mobileOnly: true)
-    ?? (firebase ? FcmPush() : const NoopPush()),
+push: wire<PushService?>('HmsPushService', env.hmsPush && defaultTargetPlatform == TargetPlatform.android ? 'on' : '', HmsPushService.new, mobileOnly: true)
+    ?? (firebase ? FirebasePushService() : const NoopPushService()),
 ```
 
 ## Rules

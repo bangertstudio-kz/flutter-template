@@ -1,11 +1,11 @@
-import 'app_logger.dart';
+import 'package:kit_logger/src/app_logger.dart';
 
-/// An [AppLogger] that silently ignores all log entries.
+/// An [Logger] that silently ignores all log entries.
 ///
 /// Used in release builds so that no log messages are processed,
 /// stored in memory, or printed.
-final class NoopAppLogger implements AppLogger {
-  const NoopAppLogger();
+final class NoopLogger implements Logger {
+  const NoopLogger();
 
   @override
   void debug(String message, {LogChannel? channel}) {}

@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-logger: log  // an AppLogger from a provider package
+logger: log  // a Logger from a provider package
 ```
 
 ## Use
@@ -28,5 +28,5 @@ c.logger.debug('GET /me', channel: net);
 ## Rules
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
-- Never `print`/`debugPrint` in features: use `AppLogger`.
-- Tests: `MockAppLogger().entries` (records of level, message, channel).
+- Never `print`/`debugPrint` in features: use `Logger`.
+- Tests: `MockLogger().entries` (records of level, message, channel).

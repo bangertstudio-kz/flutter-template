@@ -1,7 +1,6 @@
+import 'package:app/demo/demo_screen.dart';
 import 'package:kit_debug_map_route/kit_debug_map_route.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'demo_screen.dart';
 
 /// Every screen of the app for the "Routes" debug tool (map_route). Add a
 /// line per screen, and an edge per way from one to another.

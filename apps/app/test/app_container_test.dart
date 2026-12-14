@@ -9,20 +9,20 @@ import 'package:kit_analytics_facebook/kit_analytics_facebook.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_crash_appmetrica/kit_crash_appmetrica.dart';
 import 'package:kit_crash_sentry/kit_crash_sentry.dart';
+import 'package:kit_hms_push_notification/kit_hms_push_notification.dart';
 import 'package:kit_http_dio/kit_http_dio.dart';
-import 'package:kit_notifications/kit_notifications.dart';
-import 'package:kit_share_plus/kit_share_plus.dart';
 import 'package:kit_llm_local/kit_llm_local.dart';
 import 'package:kit_llm_remote/kit_llm_remote.dart';
 import 'package:kit_locale/kit_locale.dart';
 import 'package:kit_logger/kit_logger.dart';
-import 'package:kit_review/kit_review.dart';
-import 'package:kit_theme_mode/kit_theme_mode.dart';
+import 'package:kit_notifications/kit_notifications.dart';
 import 'package:kit_purchases/kit_purchases.dart';
 import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
 import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push_notification/kit_push_notification.dart';
-import 'package:kit_hms_push_notification/kit_hms_push_notification.dart';
+import 'package:kit_review/kit_review.dart';
+import 'package:kit_share_plus/kit_share_plus.dart';
+import 'package:kit_theme_mode/kit_theme_mode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _allKeys = AppEnv(
@@ -45,7 +45,7 @@ void main() {
   test(
     'empty env: only log-backed providers, skipped adapters warn, no errors',
     () async {
-      final logger = MockAppLogger();
+      final logger = MockLogger();
       final c = await buildAppContainer(
         const AppEnv(),
         isMobile: true,
@@ -56,18 +56,18 @@ void main() {
         everyElement(isA<LoggerAnalytics>()),
       );
       expect(
-        (c.crash as MultiCrash).children,
-        everyElement(isA<LoggerCrash>()),
+        (c.crash as MultiCrashReporter).children,
+        everyElement(isA<LoggerCrashReporter>()),
       );
       expect(logger.entries.where((e) => e.level == 'warning'), isNotEmpty);
       expect(logger.entries.where((e) => e.level == 'error'), isEmpty);
-      expect(c.push, isA<NoopPush>());
+      expect(c.push, isA<NoopPushService>());
       expect(c.http, isA<DioHttpClient>());
       expect(c.review, isA<ReviewService>());
       expect(c.themeMode, isA<ThemeModeController>());
       expect(c.locale, isA<LocaleController>());
       expect(c.notifications, isA<LocalNotifications>());
-      expect(c.share, isA<SystemShareService>());
+      expect(c.share, isA<SharePlusShareService>());
     },
   );
 
@@ -75,15 +75,15 @@ void main() {
     final c = await buildAppContainer(
       _allKeys,
       isMobile: true,
-      logger: MockAppLogger(),
+      logger: MockLogger(),
     );
     expect(
       (c.analytics as MultiAnalytics).children.map((a) => a.runtimeType),
       containsAll([AppMetricaAnalytics, AmplitudeAnalytics, FacebookAnalytics]),
     );
     expect(
-      (c.crash as MultiCrash).children.map((a) => a.runtimeType),
-      containsAll([AppMetricaCrash, SentryCrash]),
+      (c.crash as MultiCrashReporter).children.map((a) => a.runtimeType),
+      containsAll([AppMetricaCrashReporter, SentryCrashReporter]),
     );
   });
 
@@ -91,29 +91,29 @@ void main() {
     final c = await buildAppContainer(
       _allKeys,
       isMobile: false,
-      logger: MockAppLogger(),
+      logger: MockLogger(),
     );
     final types = [
       ...(c.analytics as MultiAnalytics).children.map((a) => a.runtimeType),
-      ...(c.crash as MultiCrash).children.map((a) => a.runtimeType),
+      ...(c.crash as MultiCrashReporter).children.map((a) => a.runtimeType),
     ];
     expect(types, isNot(contains(AppMetricaAnalytics)));
     expect(types, isNot(contains(FacebookAnalytics)));
-    expect(types, isNot(contains(AppMetricaCrash)));
-    expect(types, containsAll([AmplitudeAnalytics, SentryCrash]));
+    expect(types, isNot(contains(AppMetricaCrashReporter)));
+    expect(types, containsAll([AmplitudeAnalytics, SentryCrashReporter]));
   });
 
   test(
     'purchases: Apphud with a key, store without, Noop off mobile',
     () async {
-      final log = MockAppLogger();
+      final log = MockLogger();
       expect(
         (await buildAppContainer(
           _allKeys,
           isMobile: true,
           logger: log,
         )).purchases,
-        isA<ApphudPurchases>(),
+        isA<ApphudPurchasesService>(),
       );
       expect(
         (await buildAppContainer(
@@ -121,7 +121,7 @@ void main() {
           isMobile: true,
           logger: log,
         )).purchases,
-        isA<StorePurchases>(),
+        isA<StorePurchasesService>(),
       );
       expect(
         (await buildAppContainer(
@@ -129,29 +129,29 @@ void main() {
           isMobile: false,
           logger: log,
         )).purchases,
-        isA<NoopPurchases>(),
+        isA<NoopPurchasesService>(),
       );
     },
   );
 
   test('push: HMS when HMS_PUSH is on (Android phones only)', () async {
-    final log = MockAppLogger();
+    final log = MockLogger();
     final hms = await buildAppContainer(
       const AppEnv(hmsPush: true),
       isMobile: true,
       logger: log,
     );
-    expect(hms.push, isA<HmsPush>()); // tests run as Android
+    expect(hms.push, isA<HmsPushService>()); // tests run as Android
     final desktop = await buildAppContainer(
       const AppEnv(hmsPush: true),
       isMobile: false,
       logger: log,
     );
-    expect(desktop.push, isA<NoopPush>());
+    expect(desktop.push, isA<NoopPushService>());
   });
 
   test('sign-in: Google with a server client id; nothing off mobile', () async {
-    final log = MockAppLogger();
+    final log = MockLogger();
     final mobile = await buildAppContainer(
       _allKeys,
       isMobile: true,
@@ -171,7 +171,7 @@ void main() {
   test(
     'llm: remote with a key, local with a model url, none with an empty env',
     () async {
-      final log = MockAppLogger();
+      final log = MockLogger();
       final empty = await buildAppContainer(
         const AppEnv(),
         isMobile: true,
@@ -184,8 +184,8 @@ void main() {
         isMobile: true,
         logger: log,
       );
-      expect(keyed.llm, isA<RemoteLlm>());
-      expect(keyed.localLlm, isA<LocalLlm>());
+      expect(keyed.llm, isA<RemoteLlmEngine>());
+      expect(keyed.localLlm, isA<LocalLlmEngine>());
     },
   );
 }

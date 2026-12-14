@@ -6,7 +6,7 @@ Firebase Crashlytics for `kit_crash`.
 
 ## Features 🚀
 
-- **Drop-in reporter:** one line in the `MultiCrash` list.
+- **Drop-in reporter:** one line in the `MultiCrashReporter` list.
 - **Safe without Firebase:** connected only when `kit_firebase_init` succeeded.
 
 ---
@@ -38,7 +38,7 @@ It implements the interface from [`kit_crash`](../../crash/kit_crash), so add th
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-if (firebase) FirebaseCrash(),  // inside MultiCrash([...])
+if (firebase) FirebaseCrashReporter(),  // inside MultiCrashReporter([...])
 ```
 
 ### Step 2: Use it through the interface
@@ -57,6 +57,6 @@ none for reporting; for symbolicated native crashes add the Crashlytics Gradle p
 
 1. Delete `packages/crash/kit_crash_firebase`.
 2. Drop `kit_crash_firebase` from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. Remove its `if (firebase) FirebaseCrash()` line in `apps/app/lib/di/app_container.dart`.
+3. Remove its `if (firebase) FirebaseCrashReporter()` line in `apps/app/lib/di/app_container.dart`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

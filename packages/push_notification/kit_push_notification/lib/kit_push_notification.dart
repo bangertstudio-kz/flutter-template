@@ -1,4 +1,4 @@
-/// Push notifications: [PushService] interface plus [NoopPush].
+/// Push notifications: [PushService] interface plus [NoopPushService].
 library;
 
 /// Whether the user lets the app show notifications.
@@ -32,8 +32,8 @@ abstract interface class PushService {
 }
 
 /// Push that does nothing: the fallback when no provider is wired.
-class NoopPush implements PushService {
-  const NoopPush();
+class NoopPushService implements PushService {
+  const NoopPushService();
 
   @override
   PushProvider get provider => PushProvider.none;

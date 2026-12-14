@@ -38,7 +38,7 @@ It implements the interface from [`kit_socket`](../../socket/kit_socket), so add
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-socket: const WebSocketService(),
+socket: const ChannelSocketService(),
 ```
 
 ### Step 2: Use it through the interface
@@ -49,7 +49,7 @@ Call it as `c.<field>` through the interface: see the usage in [`kit_socket`](..
 
 ## Removing
 
-1. Replace (or delete) the `WebSocketService` line in `apps/app/lib/di/app_container.dart`.
+1. Replace (or delete) the `ChannelSocketService` line in `apps/app/lib/di/app_container.dart`.
 2. Delete `packages/socket/kit_socket_channel`; drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.

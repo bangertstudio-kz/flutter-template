@@ -35,7 +35,7 @@ class _Pages extends PaginatedListNotifier<int, _Q> {
 
 void main() {
   test('RequestNotifier: fetch throws -> RequestError, crash recorded, loading kept old data', () async {
-    final crash = MockCrash();
+    final crash = MockCrashReporter();
     final n = _Counter(crash: crash);
     await n.request(null);
     expect(n.value, isA<RequestSuccess<int>>());

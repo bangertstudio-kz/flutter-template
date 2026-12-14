@@ -1,17 +1,16 @@
 import 'dart:async';
 
+import 'package:app/di/app_container.dart';
 import 'package:kit_crash/kit_crash.dart';
 import 'package:kit_logger/kit_logger.dart';
-
-import 'di/app_container.dart';
 
 /// Runs a startup step that the app can live without. A failure is logged and
 /// reported, and startup goes on; the result is null then.
 Future<T?> optional<T>(
   String step,
   FutureOr<T> Function() run, {
-  required AppLogger logger,
-  BaseCrash? crash,
+  required Logger logger,
+  CrashReporter? crash,
 }) async {
   try {
     return await run();

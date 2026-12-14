@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-crash: MultiCrash([LoggerCrash(log), ?wire(...), ...], logger: log)
+crash: MultiCrashReporter([LoggerCrashReporter(log), ?wire(...), ...], logger: log)
 ```
 
 ## Use
@@ -30,5 +30,5 @@ try {
 
 - Depend on this interface everywhere (features, other packages); only `app_container.dart` names a provider.
 - `main.dart` already routes zone errors, `FlutterError.onError` and `PlatformDispatcher.onError` to `crash.record`: record only errors you catch yourself.
-- `record` may be async; do not await it in hot paths. `MultiCrash` swallows sync and async child failures.
-- Tests: `MockCrash().errors`.
+- `record` may be async; do not await it in hot paths. `MultiCrashReporter` swallows sync and async child failures.
+- Tests: `MockCrashReporter().errors`.

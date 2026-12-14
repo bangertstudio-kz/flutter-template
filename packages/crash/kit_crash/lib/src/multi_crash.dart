@@ -1,21 +1,20 @@
 import 'dart:async';
 
+import 'package:kit_crash/src/base_crash.dart';
 import 'package:kit_logger/kit_logger.dart';
-
-import 'base_crash.dart';
 
 /// Sends every call to all [children]. A child that throws is logged and
 /// skipped: one broken provider never stops the others or the caller.
-class MultiCrash extends BaseCrash {
-  MultiCrash(this.children, {this.logger});
+class MultiCrashReporter extends CrashReporter {
+  MultiCrashReporter(this.children, {this.logger});
 
-  final List<BaseCrash> children;
-  final AppLogger? logger;
+  final List<CrashReporter> children;
+  final Logger? logger;
 
   /// Calls every child; a failure, sync or async, is logged and dropped. An
   /// async one must not escape: the zone handler would report it through
   /// this same object again, and loop.
-  void _each(String what, FutureOr<void> Function(BaseCrash) call) {
+  void _each(String what, FutureOr<void> Function(CrashReporter) call) {
     for (final child in children) {
       void log(Object e, StackTrace s) => logger?.error(
         '${child.runtimeType}.$what failed',

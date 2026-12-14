@@ -1,10 +1,10 @@
-import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/firebase_analytics.dart' as fb;
 import 'package:kit_analytics/kit_analytics.dart';
 
-/// [BaseAnalytics] over Firebase Analytics. Construct only after
+/// [Analytics] over Firebase Analytics. Construct only after
 /// `initFirebase` returned true.
-class FirebaseAnalyticsAdapter extends BaseAnalytics {
-  FirebaseAnalytics get _fa => FirebaseAnalytics.instance;
+class FirebaseAnalytics extends Analytics {
+  fb.FirebaseAnalytics get _fa => fb.FirebaseAnalytics.instance;
 
   @override
   Future<void> initialize() => _fa.setAnalyticsCollectionEnabled(true);

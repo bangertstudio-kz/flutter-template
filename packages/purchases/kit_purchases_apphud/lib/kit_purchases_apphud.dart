@@ -4,8 +4,8 @@ import 'package:kit_purchases/kit_purchases.dart';
 
 /// [PurchasesService] over Apphud: receipts validated server-side, premium
 /// status from Apphud. iOS and Android only.
-class ApphudPurchases implements PurchasesService {
-  ApphudPurchases({required this.apiKey, this.userId});
+class ApphudPurchasesService implements PurchasesService {
+  ApphudPurchasesService({required this.apiKey, this.userId});
 
   final String apiKey;
 

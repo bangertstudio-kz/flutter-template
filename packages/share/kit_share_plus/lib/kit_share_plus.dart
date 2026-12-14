@@ -5,8 +5,8 @@ import 'package:kit_share/kit_share.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// [ShareService] over share_plus.
-class SystemShareService implements ShareService {
-  const SystemShareService();
+class SharePlusShareService implements ShareService {
+  const SharePlusShareService();
 
   @override
   Future<ShareOutcome> shareLink(Uri link, {Rect? origin}) async {

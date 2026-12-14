@@ -12,7 +12,7 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 ## Wire (only in `apps/app/lib/di/app_container.dart`)
 
 ```dart
-llm: RemoteLlm(...)  // LlmEngine?, null when no key
+llm: RemoteLlmEngine(...)  // LlmEngine?, null when no key
 ```
 
 ## Use

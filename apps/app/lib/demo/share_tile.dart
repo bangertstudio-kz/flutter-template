@@ -1,8 +1,7 @@
+import 'package:app/demo/demo_screen.dart';
 import 'package:app/di/app_container.dart';
 import 'package:depend/depend.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'demo_screen.dart';
 
 class ShareTile extends StatelessWidget {
   const ShareTile({super.key});

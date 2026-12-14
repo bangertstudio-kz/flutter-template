@@ -2,8 +2,8 @@ import 'package:kit_socket/kit_socket.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 /// [SocketService] over web_socket_channel (all platforms).
-class WebSocketService implements SocketService {
-  const WebSocketService();
+class ChannelSocketService implements SocketService {
+  const ChannelSocketService();
 
   @override
   Future<SocketConnection> connect(Uri address) async {

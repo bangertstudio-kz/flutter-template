@@ -13,10 +13,10 @@ Workspace rules: `/AGENTS.md`. Human docs: `README.md` here.
 
 ```dart
 final talker = Talker(settings: TalkerSettings(useConsoleLogs: kDebugMode));
-final log = TalkerAppLogger(talker);  // AppContainer.logger; keep `talker` for kit_debug_tools
+final log = TalkerLogger(talker);  // AppContainer.logger; keep `talker` for kit_debug_tools
 ```
 
 ## Rules
 
 - `Talker`/`TalkerSettings` are re-exported: no direct talker dependency needed.
-- Elsewhere use `AppLogger`, not `Talker`.
+- Elsewhere use `Logger`, not `Talker`.

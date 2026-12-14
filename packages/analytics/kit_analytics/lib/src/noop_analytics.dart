@@ -1,7 +1,7 @@
-import 'base_analytics.dart';
+import 'package:kit_analytics/src/base_analytics.dart';
 
 /// Analytics that does nothing: the fallback when no provider is wired.
-class NoopAnalytics extends BaseAnalytics {
+class NoopAnalytics extends Analytics {
   @override
   void initialize() {}
   @override

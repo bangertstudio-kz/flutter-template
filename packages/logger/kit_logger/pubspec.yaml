@@ -1,5 +1,5 @@
 name: kit_logger
-description: AppLogger interface with Noop and Mock implementations.
+description: Logger interface with Noop and Mock implementations.
 publish_to: none
 
 environment:

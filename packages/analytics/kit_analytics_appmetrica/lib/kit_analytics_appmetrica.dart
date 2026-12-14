@@ -1,8 +1,8 @@
 import 'package:appmetrica_plugin/appmetrica_plugin.dart';
 import 'package:kit_analytics/kit_analytics.dart';
 
-/// [BaseAnalytics] over AppMetrica. iOS and Android only.
-class AppMetricaAnalytics extends BaseAnalytics {
+/// [Analytics] over AppMetrica. iOS and Android only.
+class AppMetricaAnalytics extends Analytics {
   AppMetricaAnalytics({required this.apiKey});
 
   final String apiKey;

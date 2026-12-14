@@ -38,7 +38,7 @@ It implements the interface from [`kit_purchases`](../../purchases/kit_purchases
 In `buildAppContainer` (`apps/app/lib/di/app_container.dart`):
 
 ```dart
-StorePurchases(consumableIds: {"coins_100"})
+StorePurchasesService(consumableIds: {"coins_100"})
 ```
 
 ### Step 2: Use it through the interface
@@ -57,6 +57,6 @@ products in App Store Connect / Play Console; iOS In-App Purchase capability.
 
 1. Delete `packages/purchases/kit_purchases_store`.
 2. Drop it from the root `pubspec.yaml` `workspace:` and `apps/app/pubspec.yaml`.
-3. In `apps/app/lib/di/app_container.dart` replace `StorePurchases()` with `const NoopPurchases()`.
+3. In `apps/app/lib/di/app_container.dart` replace `StorePurchasesService()` with `const NoopPurchasesService()`.
 
 Then delete its mentions in `apps/app/test/app_container_test.dart`, and run `make get && make analyze`.
