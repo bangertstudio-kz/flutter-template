@@ -14,6 +14,9 @@ import 'package:kit_local_notifications/kit_local_notifications.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_review/kit_review.dart';
 import 'package:kit_share/kit_share.dart';
+import 'package:kit_purchases/kit_purchases.dart';
+import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
+import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,6 +25,7 @@ const _allKeys = AppEnv(
   amplitudeKey: 'k',
   facebookEnabled: true,
   sentryDsn: 'https://k@example.com/1',
+  apphudKey: 'k',
 );
 
 void main() {
@@ -88,4 +92,35 @@ void main() {
     expect(types, isNot(contains(AppMetricaCrash)));
     expect(types, containsAll([AmplitudeAnalytics, SentryCrash]));
   });
+
+  test(
+    'purchases: Apphud with a key, store without, Noop off mobile',
+    () async {
+      final log = MockAppLogger();
+      expect(
+        (await buildAppContainer(
+          _allKeys,
+          isMobile: true,
+          logger: log,
+        )).purchases,
+        isA<ApphudPurchases>(),
+      );
+      expect(
+        (await buildAppContainer(
+          const AppEnv(),
+          isMobile: true,
+          logger: log,
+        )).purchases,
+        isA<StorePurchases>(),
+      );
+      expect(
+        (await buildAppContainer(
+          _allKeys,
+          isMobile: false,
+          logger: log,
+        )).purchases,
+        isA<NoopPurchases>(),
+      );
+    },
+  );
 }

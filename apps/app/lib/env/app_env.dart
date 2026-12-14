@@ -13,6 +13,8 @@ class AppEnv {
     this.firebaseAndroid = const FirebaseEnv(),
     this.firebaseIos = const FirebaseEnv(),
     this.apiBaseUrl = 'https://example.com',
+    this.apphudKey = '',
+    this.productIds = '',
   });
 
   /// The values passed at build time.
@@ -37,7 +39,9 @@ class AppEnv {
       apiBaseUrl = const String.fromEnvironment(
         'API_BASE_URL',
         defaultValue: 'https://example.com',
-      );
+      ),
+      apphudKey = const String.fromEnvironment('APPHUD_KEY'),
+      productIds = const String.fromEnvironment('PRODUCT_IDS');
 
   final String appmetricaKey;
   final String amplitudeKey;
@@ -52,4 +56,15 @@ class AppEnv {
 
   /// Base URL of your backend.
   final String apiBaseUrl;
+
+  /// With a key purchases go through Apphud; without, straight to the store.
+  final String apphudKey;
+
+  /// Store product ids, comma-separated, e.g. `pro_monthly,pro_yearly`.
+  final String productIds;
+
+  Set<String> get productIdSet => {
+    for (final id in productIds.split(','))
+      if (id.trim().isNotEmpty) id.trim(),
+  };
 }

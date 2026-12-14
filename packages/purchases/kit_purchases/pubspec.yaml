@@ -1,0 +1,11 @@
+name: kit_purchases
+description: In-app purchase interface with a Noop implementation. Providers live in kit_purchases_* packages.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dev_dependencies:
+  test: ^1.26.0

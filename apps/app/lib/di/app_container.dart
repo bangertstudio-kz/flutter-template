@@ -17,6 +17,9 @@ import 'package:kit_http/kit_http.dart';
 import 'package:kit_local_notifications/kit_local_notifications.dart';
 import 'package:kit_logger/kit_logger.dart';
 import 'package:kit_media_picker/kit_media_picker.dart';
+import 'package:kit_purchases/kit_purchases.dart';
+import 'package:kit_purchases_apphud/kit_purchases_apphud.dart';
+import 'package:kit_purchases_store/kit_purchases_store.dart';
 import 'package:kit_push/kit_push.dart';
 import 'package:kit_push_fcm/kit_push_fcm.dart';
 import 'package:kit_review/kit_review.dart';
@@ -46,6 +49,7 @@ class AppContainer extends DependencyContainer {
     required this.geo,
     required this.mediaPicker,
     required this.notifications,
+    required this.purchases,
   });
 
   final AppLogger logger;
@@ -62,6 +66,7 @@ class AppContainer extends DependencyContainer {
   final GeoService geo;
   final MediaPicker mediaPicker;
   final LocalNotifications notifications;
+  final PurchasesService purchases;
 }
 
 /// The one place providers are wired: one line per adapter.
@@ -166,5 +171,13 @@ Future<AppContainer> buildAppContainer(
     geo: const GeolocatorGeoService(),
     mediaPicker: ImagePickerMediaPicker(),
     notifications: LocalNotifications(FlutterLocalNotificationsPlugin()),
+    purchases:
+        wire(
+          'ApphudPurchases',
+          env.apphudKey,
+          () => ApphudPurchases(apiKey: env.apphudKey),
+          mobileOnly: true,
+        ) ??
+        (isMobile ? StorePurchases() : const NoopPurchases()),
   );
 }

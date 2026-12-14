@@ -1,0 +1,15 @@
+name: kit_purchases_store
+description: App Store / Google Play adapter for kit_purchases over in_app_purchase.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  in_app_purchase: ^3.3.1
+  kit_purchases:
+    path: ../kit_purchases

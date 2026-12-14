@@ -60,6 +60,12 @@ dependencies:
   kit_local_notifications:
     path: ../../packages/notifications/kit_local_notifications
   flutter_local_notifications: ^23.0.4
+  kit_purchases:
+    path: ../../packages/purchases/kit_purchases
+  kit_purchases_store:
+    path: ../../packages/purchases/kit_purchases_store
+  kit_purchases_apphud:
+    path: ../../packages/purchases/kit_purchases_apphud
   kit_state:
     path: ../../packages/state/kit_state
 
